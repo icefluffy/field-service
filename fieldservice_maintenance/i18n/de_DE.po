@@ -37,9 +37,8 @@ msgstr "Field-Service-Auftrag"
 
 #. module: fieldservice_maintenance
 #: model:ir.model,name:fieldservice_maintenance.model_fsm_order_type
-#, fuzzy
 msgid "Field Service Order Type"
-msgstr "Field-Service-Auftrag"
+msgstr "Field-Service-Auftragsart"
 
 #. module: fieldservice_maintenance
 #: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__id
@@ -68,7 +67,7 @@ msgstr "Service-Equipment"
 #: model:ir.model.fields,field_description:fieldservice_maintenance.field_maintenance_equipment____last_update
 #: model:ir.model.fields,field_description:fieldservice_maintenance.field_maintenance_request____last_update
 msgid "Last Modified on"
-msgstr ""
+msgstr "Zuletzt geändert am"
 
 #. module: fieldservice_maintenance
 #: model:ir.model.fields.selection,name:fieldservice_maintenance.selection__fsm_order_type__internal_type__maintenance
@@ -97,11 +96,13 @@ msgstr "Auftrag"
 #, python-format
 msgid "Order was not created because the equipment's location is not set"
 msgstr ""
+"Der Auftrag wurde nicht erstellt, weil der Standort der Ausrüstung nicht "
+"festgelegt ist"
 
 #. module: fieldservice_maintenance
 #: model_terms:ir.ui.view,arch_db:fieldservice_maintenance.hr_equipment_view_form
 msgid "Others"
-msgstr ""
+msgstr "Andere"
 
 #. module: fieldservice_maintenance
 #: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__maintenance_equipment_id
