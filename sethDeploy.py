@@ -3,6 +3,7 @@
 Deploy after restart: python3 /mnt/sethDeploy.py
 """
 import argparse
+import ast
 import base64
 import fcntl
 import getpass
@@ -21,13 +22,21 @@ DB = "DBNAME"
 USER = "USERNAME"
 PASSWORD = "PASSWORD"
 
-REPOSITORY = "https://github.com/icefluffy/field-service.git"
 BRANCH = os.environ.get("FSM_BRANCH", "")
+# Repositories whose installed modules are deployed. Module names must be
+# unique across them. "project" is an optional full copy of the checkout.
+REPOSITORIES = [
+    {"name": "field-service",
+     "url": "https://github.com/icefluffy/field-service.git",
+     "branch": BRANCH, "project": Path("/mnt/field-service")},
+    {"name": "stock-logistics-request",
+     "url": "https://github.com/icefluffy/stock-logistics-request.git",
+     "branch": "18.0", "project": None},
+]
 ADDONS = Path("/mnt/extra-addons")
 STATE = Path("/mnt/.fsmdeploy")
 BASELINE = STATE / "successful.json"
 PENDING = STATE / "pending.json"
-PROJECT = Path("/mnt/field-service")
 
 
 def load(path, default):
@@ -75,6 +84,14 @@ def digest(folder):
     return h.hexdigest()
 
 
+def version(folder):
+    try:
+        text = (folder / "__manifest__.py").read_text()
+        return ast.literal_eval(text).get("version", "?")
+    except Exception:
+        return "?"
+
+
 def installed(call):
     rows = call("ir.module.module", "search_read", [["state", "=", "installed"]], fields=["name"])
     return {r["name"]: r["id"] for r in rows}
@@ -104,15 +121,27 @@ def prepare():
     STATE.mkdir(parents=True, exist_ok=True)
 
     with tempfile.TemporaryDirectory(prefix="checkout-", dir=STATE) as temp:
-        checkout = Path(temp) / "field-service"
-        cmd = ["git", "clone", "--depth", "1"]
-        if BRANCH:
-            cmd += ["--branch", BRANCH]
-        subprocess.run(cmd + [REPOSITORY, str(checkout)], check=True)
-        commit = subprocess.check_output(["git", "-C", str(checkout), "rev-parse", "HEAD"], text=True).strip()
-        source = modules_in(checkout)
-        if not source:
-            raise RuntimeError("No module directories found at the repository root")
+        source = {}
+        checkouts = []
+        commits = {}
+        for repo in REPOSITORIES:
+            checkout = Path(temp) / repo["name"]
+            cmd = ["git", "clone", "--depth", "1"]
+            if repo["branch"]:
+                cmd += ["--branch", repo["branch"]]
+            subprocess.run(cmd + [repo["url"], str(checkout)], check=True)
+            commits[repo["name"]] = subprocess.check_output(
+                ["git", "-C", str(checkout), "rev-parse", "HEAD"], text=True
+            ).strip()
+            found = modules_in(checkout)
+            if not found:
+                raise RuntimeError(f"No module directories found at the root of {repo['name']}")
+            duplicate = sorted(set(found) & set(source))
+            if duplicate:
+                raise RuntimeError(f"Module(s) in more than one repository: {', '.join(duplicate)}")
+            source.update(found)
+            checkouts.append((repo, checkout))
+        commit = ", ".join(f"{n} {c[:12]}" for n, c in commits.items())
         removed = sorted((set(baseline["modules"]) & set(live)) - set(source))
         if removed:
             raise RuntimeError("Previously deployed installed modules disappeared from GitHub; review manually: " + ", ".join(removed))
@@ -142,27 +171,29 @@ def prepare():
                 continue
 
             reason = "RETRY" if name in unfinished else "CHANGED"
-            print(f"{reason}: {name}")
+            current = ADDONS / name
+            old = version(current) if current.is_dir() else "not present"
+            print(f"{reason}: {name} ({old} -> {version(source[name])})")
             wanted[name] = fingerprint
             
-        # Refresh the full repository, including root-level files.
-        if PROJECT.is_symlink():
-            raise RuntimeError(
-                f"Refusing to replace a symlink: {PROJECT}"
-            )
-
-        if PROJECT.exists():
-            shutil.rmtree(PROJECT)
-
-        shutil.copytree(checkout, PROJECT)
-        print(f"Full GitHub repository copied to {PROJECT}")
+        # Refresh full repository copies, including root-level files.
+        for repo, checkout in checkouts:
+            project = repo["project"]
+            if not project:
+                continue
+            if project.is_symlink():
+                raise RuntimeError(f"Refusing to replace a symlink: {project}")
+            if project.exists():
+                shutil.rmtree(project)
+            shutil.copytree(checkout, project)
+            print(f"Full GitHub repository copied to {project}")
 
         if not wanted:
             print("No changed installed modules. No restart or upgrade needed.")
             return 0
         backup = Path(
             tempfile.mkdtemp(
-                prefix=f"backup-{commit[:12]}-",
+                prefix=f"backup-{commits['field-service'][:12]}-",
                 dir=STATE,
             )
         )
