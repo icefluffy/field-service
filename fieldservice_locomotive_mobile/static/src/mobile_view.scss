@@ -19,3 +19,8 @@
     .o_inner_group { max-width: 100%; }
     .o_field_widget { max-width: 100%; }
 }
+.o_fsm_mobile_start {
+    display: flex;
+    margin: .75rem 0 1rem;
+    button { min-height: 44px; min-width: 110px; }
+}

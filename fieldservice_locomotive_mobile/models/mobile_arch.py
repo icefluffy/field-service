@@ -8,8 +8,13 @@ SECTIONS = (
     "planning_page",
     "execution_page",
     "activities_page",
+    "stock",  # Inventory tab (page id="stock" from fieldservice_stock)
     "release_wagon",
 )
+
+# Stock request columns shown on phones/tablets; the other columns stay
+# loaded (onchanges and required values still work) but are not shown.
+STOCK_REQUEST_COLUMNS = ("product_id", "product_uom_qty")
 
 # Fields of the order header area that are not shown on phones/tablets.
 HIDDEN_HEADER_FIELDS = (
@@ -74,6 +79,42 @@ def _stop_button(parent, label="Stop"):
     )
 
 
+def _page_key(page):
+    return page.get("name") or page.get("id") or ""
+
+
+def _start_button(parent, label="Start"):
+    return etree.SubElement(
+        parent, "button", name="action_mobile_record_start",
+        string=label, type="object", attrib={"class": "btn-success"},
+        invisible="date_start or date_end",
+    )
+
+
+def _adapt_stock_page(page):
+    """Inventory: only the material lines, product and quantity."""
+    for listing in page.xpath(".//field[@name='stock_request_ids']"):
+        # New lines are always material taken out (outbound), dated now
+        # (the expected date defaults to now in stock_request).
+        listing.set("context", "{'default_direction': 'outbound'}")
+        for sub in listing.xpath("./list"):
+            sub.set("editable", "bottom")
+            for field in sub.findall("field"):
+                if field.get("name") not in STOCK_REQUEST_COLUMNS:
+                    field.set("column_invisible", "True")
+                    # groups would drop the field from the view for some
+                    # users; keep it so its onchange values are saved.
+                    field.attrib.pop("groups", None)
+                elif field.get("name") == "product_id":
+                    field.set("options", "{'no_create': True, 'no_open': True}")
+    # Hide everything else of the tab (request buttons and stage,
+    # warehouse, stock moves); still loaded, not removed.
+    for child in list(page):
+        if child.tag == "field" and child.get("name") == "stock_request_ids":
+            continue
+        child.set("invisible", "True")
+
+
 def scroll_arch(arch, labels=None):
     # Labels are passed in already translated (the arch is built after
     # Odoo's own view translation step).
@@ -83,15 +124,28 @@ def scroll_arch(arch, labels=None):
     notebooks = root.xpath(".//sheet//notebook[not(ancestor::field) and not(ancestor::notebook)]")
     for notebook in notebooks:
         pages = list(notebook)
-        names = {p.get("name") for p in pages if p.tag == "page"}
+        names = {_page_key(p) for p in pages if p.tag == "page"}
         has_activities = "activities_page" in names
         has_execution = "execution_page" in names
+        has_stock = "stock" in names
+        # Start sits between Assigned To and Description when the
+        # Description block exists; otherwise in the Execution section.
+        description = root.xpath(
+            ".//sheet//group[@name='description_grp'][not(ancestor::notebook)]"
+        )
+        start_on_top = bool(description) and has_execution
+        if start_on_top:
+            start_box = etree.Element(
+                "div", attrib={"class": "o_fsm_mobile_time_buttons o_fsm_mobile_start"}
+            )
+            _start_button(start_box, labels["start"])
+            description[0].addprevious(start_box)
         notebook.tag = "div"
         notebook.set("class", "o_fsm_mobile_scroll")
         for page in pages:
             if page.tag != "page":
                 continue
-            name = page.get("name", "")
+            name = _page_key(page)
             title = page.get("string", "")
             page.tag = "div"
             page.attrib.pop("string", None)
@@ -129,7 +183,15 @@ def scroll_arch(arch, labels=None):
                     for button in listing.findall("button"):
                         if button.get("name") != "action_done":
                             button.set("invisible", "True")
-                # Stop comes after the Activities section.
+                # Stop comes after the Activities section (or after
+                # Inventory when that section follows).
+                if has_execution and not has_stock:
+                    stop_box = etree.SubElement(
+                        page, "div", attrib={"class": "o_fsm_mobile_time_buttons"}
+                    )
+                    _stop_button(stop_box, labels["stop"])
+            elif name == "stock":
+                _adapt_stock_page(page)
                 if has_execution:
                     stop_box = etree.SubElement(
                         page, "div", attrib={"class": "o_fsm_mobile_time_buttons"}
@@ -140,18 +202,22 @@ def scroll_arch(arch, labels=None):
                 for child in list(page):
                     hidden.append(child)
                 page.append(hidden)
+                stop_here = not has_activities and not has_stock
+                if start_on_top and not stop_here:
+                    # Nothing left to show in this section.
+                    page.set("invisible", "True")
+                    continue
                 buttons = etree.SubElement(page, "div", attrib={"class": "o_fsm_mobile_time_buttons"})
-                etree.SubElement(buttons, "button", name="action_mobile_record_start",
-                                 string=labels["start"], type="object", attrib={"class": "btn-success"},
-                                 invisible="date_start or date_end")
-                if not has_activities:
+                if not start_on_top:
+                    _start_button(buttons, labels["start"])
+                if stop_here:
                     _stop_button(buttons, labels["stop"])
             if title:
                 heading = etree.Element("h2", attrib={"class": "o_fsm_mobile_heading"})
                 heading.text = title
                 page.insert(0, heading)
-        ordered = sorted(pages, key=lambda p: SECTIONS.index(p.get("name"))
-                         if p.get("name") in SECTIONS else len(SECTIONS))
+        ordered = sorted(pages, key=lambda p: SECTIONS.index(_page_key(p))
+                         if _page_key(p) in SECTIONS else len(SECTIONS))
         for page in ordered:
             notebook.append(page)
     return etree.tostring(root, encoding="unicode")

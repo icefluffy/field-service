@@ -4,8 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 16.0\n"
+"Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 19:53+0000\n"
+"PO-Revision-Date: 2026-11-30 19:53+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -36,7 +38,6 @@ msgstr ""
 #. module: fieldservice_stock_request
 #: model:ir.model.fields,field_description:fieldservice_stock_request.field_stock_request__fsm_order_id
 #: model:ir.model.fields,field_description:fieldservice_stock_request.field_stock_request_order__fsm_order_id
-#: model_terms:ir.ui.view,arch_db:fieldservice_stock_request.stock_request_order_fsm_order_search
 msgid "FSM Order"
 msgstr ""
 
@@ -58,9 +59,6 @@ msgstr ""
 #. module: fieldservice_stock_request
 #. odoo-python
 #: code:addons/fieldservice_stock_request/models/fsm_order.py:0
-#: code:addons/fieldservice_stock_request/models/fsm_order.py:0
-#: code:addons/fieldservice_stock_request/models/fsm_order.py:0
-#, python-format
 msgid "Please create a stock request."
 msgstr ""
 
@@ -107,7 +105,6 @@ msgstr ""
 #. module: fieldservice_stock_request
 #. odoo-python
 #: code:addons/fieldservice_stock_request/models/stock_request.py:0
-#, python-format
 msgid ""
 "There is already a Stock Request Order                                   "
 "with the same Field Service Order and                                   "
@@ -118,7 +115,6 @@ msgstr ""
 #. module: fieldservice_stock_request
 #. odoo-python
 #: code:addons/fieldservice_stock_request/models/stock_request.py:0
-#, python-format
 msgid ""
 "There is no any inventory Operations Type:stock_request_order record for %s "
 "Warehouse."

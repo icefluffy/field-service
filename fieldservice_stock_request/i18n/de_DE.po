@@ -37,7 +37,6 @@ msgstr "Entwurf"
 #. module: fieldservice_stock_request
 #: model:ir.model.fields,field_description:fieldservice_stock_request.field_stock_request__fsm_order_id
 #: model:ir.model.fields,field_description:fieldservice_stock_request.field_stock_request_order__fsm_order_id
-#: model_terms:ir.ui.view,arch_db:fieldservice_stock_request.stock_request_order_fsm_order_search
 msgid "FSM Order"
 msgstr "Field-Service-Auftrag"
 
@@ -59,68 +58,66 @@ msgstr "Auftragspositionen"
 #. module: fieldservice_stock_request
 #. odoo-python
 #: code:addons/fieldservice_stock_request/models/fsm_order.py:0
-#: code:addons/fieldservice_stock_request/models/fsm_order.py:0
-#: code:addons/fieldservice_stock_request/models/fsm_order.py:0
-#, python-format
 msgid "Please create a stock request."
-msgstr ""
+msgstr "Bitte erstellen Sie eine Bestandsanforderung."
 
 #. module: fieldservice_stock_request
 #: model:ir.model,name:fieldservice_stock_request.model_stock_move_line
 msgid "Product Moves (Stock Move Line)"
-msgstr ""
+msgstr "Produktumbuchungen (Lagerbuchung)"
 
 #. module: fieldservice_stock_request
 #: model:ir.model.fields,field_description:fieldservice_stock_request.field_fsm_order__request_stage
 msgid "Request State"
-msgstr ""
+msgstr "Anforderungsstatus"
 
 #. module: fieldservice_stock_request
 #: model_terms:ir.ui.view,arch_db:fieldservice_stock_request.view_fsm_order_form_inherit_stock_request
 msgid "Set to Draft"
-msgstr ""
+msgstr "Auf Entwurf setzen"
 
 #. module: fieldservice_stock_request
 #: model:ir.model,name:fieldservice_stock_request.model_stock_request
 msgid "Stock Request"
-msgstr ""
+msgstr "Bestandsanforderung"
 
 #. module: fieldservice_stock_request
 #: model:ir.model,name:fieldservice_stock_request.model_stock_request_order
 msgid "Stock Request Order"
-msgstr ""
+msgstr "Bestandsanforderungsauftrag"
 
 #. module: fieldservice_stock_request
 #: model:ir.ui.menu,name:fieldservice_stock_request.menu_fsm_stock_request
 msgid "Stock Requests"
-msgstr ""
+msgstr "Bestandsanforderungen"
 
 #. module: fieldservice_stock_request
 #: model_terms:ir.ui.view,arch_db:fieldservice_stock_request.view_fsm_order_form_inherit_stock_request
 msgid "Submit"
-msgstr ""
+msgstr "Übermitteln"
 
 #. module: fieldservice_stock_request
 #: model:ir.model.fields.selection,name:fieldservice_stock_request.selection__fsm_order__request_stage__submitted
 msgid "Submitted"
-msgstr ""
+msgstr "Übermittelt"
 
 #. module: fieldservice_stock_request
 #. odoo-python
 #: code:addons/fieldservice_stock_request/models/stock_request.py:0
-#, python-format
 msgid ""
 "There is already a Stock Request Order                                   "
 "with the same Field Service Order and                                   "
 "Warehouse that is in Draft state. Please                                   "
 "add this Stock Request there.                                   (%s)"
 msgstr ""
+"Es gibt bereits einen Bestandsanforderungsauftrag im Entwurf für denselben "
+"Field-Service-Auftrag und dasselbe Lager. Bitte fügen Sie diese "
+"Bestandsanforderung dort hinzu. (%s)"
 
 #. module: fieldservice_stock_request
 #. odoo-python
 #: code:addons/fieldservice_stock_request/models/stock_request.py:0
-#, python-format
 msgid ""
 "There is no any inventory Operations Type:stock_request_order record for %s "
 "Warehouse."
-msgstr ""
+msgstr "Für das Lager %s gibt es keinen Vorgangstyp stock_request_order."

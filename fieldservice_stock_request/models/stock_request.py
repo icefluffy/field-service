@@ -80,6 +80,10 @@ class StockRequest(models.Model):
         """Link a stock request made from an FSM order to its stock
         request order (found or created). Updates vals in place."""
         if "fsm_order_id" in vals and vals["fsm_order_id"]:
+            # Lines added on an order without a date (e.g. on a phone, where
+            # the column is hidden) are needed now.
+            if not vals.get("expected_date"):
+                vals["expected_date"] = fields.Datetime.now()
             fsm_order = self.env["fsm.order"].browse(vals["fsm_order_id"])
             fsm_order.request_stage = "draft"
             vals["warehouse_id"] = fsm_order.warehouse_id.id
