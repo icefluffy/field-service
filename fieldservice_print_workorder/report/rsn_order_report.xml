@@ -178,7 +178,7 @@
                     <table class="materials" t-if="activities">
                         <thead>
                             <tr>
-                                <th style="width:38%;">Article number</th>
+                                <th style="width:38%;">Activity</th>
                                 <th style="width:47%;">Description</th>
                                 <th style="width:15%;">Quantity</th>
                             </tr>

@@ -250,7 +250,7 @@ class FSMOrder(models.Model):
                 [38, 47, 15],
                 [[a["code"], a["name"], self._format_report_qty(a["qty"])]
                  for a in activities],
-                header=[_("Article number"), _("Description"), _("Quantity")],
+                header=[_("Activity"), _("Description"), _("Quantity")],
             )
 
         # Materials used

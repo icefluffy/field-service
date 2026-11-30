@@ -56,6 +56,7 @@ class TestRsnReport(HttpCase):
         self.assertIn("31 84 6655 001 7", html)
         self.assertIn("lekbak leeg maken", html)
         self.assertIn(">Info<", html)
+        self.assertIn(">Activity</th>", html)
         self.assertNotIn("Type of work", html)
 
     def _document_xml(self, data):
