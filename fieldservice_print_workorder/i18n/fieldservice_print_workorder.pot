@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 17:51+0000\n"
-"PO-Revision-Date: 2026-11-06 17:51+0000\n"
+"POT-Creation-Date: 2026-11-30 19:23+0000\n"
+"PO-Revision-Date: 2026-11-30 19:23+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -107,17 +107,23 @@ msgid ""
 msgstr ""
 
 #. module: fieldservice_print_workorder
+#. odoo-python
+#: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
 msgid "Address code"
 msgstr ""
 
 #. module: fieldservice_print_workorder
+#. odoo-python
+#: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.workorder_layout
 msgid "Address:"
 msgstr ""
 
 #. module: fieldservice_print_workorder
+#. odoo-python
+#: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
 msgid "Article number"
 msgstr ""
@@ -148,6 +154,8 @@ msgid "Comment shown on the customer report..."
 msgstr ""
 
 #. module: fieldservice_print_workorder
+#. odoo-python
+#: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
 msgid "Comment:"
 msgstr ""
@@ -158,6 +166,8 @@ msgid "Completion date:"
 msgstr ""
 
 #. module: fieldservice_print_workorder
+#. odoo-python
+#: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
 msgid "Contact person:"
 msgstr ""
@@ -178,8 +188,15 @@ msgid "Customer:"
 msgstr ""
 
 #. module: fieldservice_print_workorder
+#. odoo-python
+#: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
 msgid "Description"
+msgstr ""
+
+#. module: fieldservice_print_workorder
+#: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.fsm_order_form_workorder_print
+msgid "Editable report"
 msgstr ""
 
 #. module: fieldservice_print_workorder
@@ -188,6 +205,8 @@ msgid "End:"
 msgstr ""
 
 #. module: fieldservice_print_workorder
+#. odoo-python
+#: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
 msgid "Execution date:"
 msgstr ""
@@ -218,6 +237,15 @@ msgid "Incl. country code e.g. F-"
 msgstr ""
 
 #. module: fieldservice_print_workorder
+#. odoo-python
+#: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
+#: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
+msgid "Info"
+msgstr ""
+
+#. module: fieldservice_print_workorder
+#. odoo-python
+#: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
 msgid "Invoice address:"
 msgstr ""
@@ -248,16 +276,22 @@ msgid "Logo"
 msgstr ""
 
 #. module: fieldservice_print_workorder
+#. odoo-python
+#: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
 msgid "Materials used:"
 msgstr ""
 
 #. module: fieldservice_print_workorder
+#. odoo-python
+#: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
 msgid "Name:"
 msgstr ""
 
 #. module: fieldservice_print_workorder
+#. odoo-python
+#: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
 msgid "No comment specified."
 msgstr ""
@@ -273,6 +307,13 @@ msgid "Object no.:"
 msgstr ""
 
 #. module: fieldservice_print_workorder
+#. odoo-python
+#: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
+#: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
+msgid "Object number:"
+msgstr ""
+
+#. module: fieldservice_print_workorder
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.workorder_layout
 msgid "Page 1 of 1"
 msgstr ""
@@ -283,6 +324,8 @@ msgid "Photo"
 msgstr ""
 
 #. module: fieldservice_print_workorder
+#. odoo-python
+#: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
 msgid "Postcode / city:"
 msgstr ""
@@ -308,16 +351,22 @@ msgid "Print:"
 msgstr ""
 
 #. module: fieldservice_print_workorder
+#. odoo-python
+#: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
 msgid "Quantity"
 msgstr ""
 
 #. module: fieldservice_print_workorder
+#. odoo-python
+#: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
 msgid "REPORT"
 msgstr ""
 
 #. module: fieldservice_print_workorder
+#. odoo-python
+#: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
 msgid "Reference:"
 msgstr ""
@@ -333,6 +382,8 @@ msgid "Remarks:"
 msgstr ""
 
 #. module: fieldservice_print_workorder
+#. odoo-python
+#: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
 #: model:ir.actions.report,name:fieldservice_print_workorder.action_report_rsn_order
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.fsm_order_form_workorder_print
 msgid "Report"
@@ -365,6 +416,8 @@ msgid "SO:"
 msgstr ""
 
 #. module: fieldservice_print_workorder
+#. odoo-python
+#: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
 msgid "Service location:"
 msgstr ""
@@ -410,11 +463,6 @@ msgid "The technician named on the left checks and signs after completion."
 msgstr ""
 
 #. module: fieldservice_print_workorder
-#: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
-msgid "Type of work:"
-msgstr ""
-
-#. module: fieldservice_print_workorder
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.workorder_layout
 msgid "UIC code:"
 msgstr ""
@@ -440,26 +488,29 @@ msgid "Work Order"
 msgstr ""
 
 #. module: fieldservice_print_workorder
+#. odoo-python
+#: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
 msgid "Work order number:"
 msgstr ""
 
 #. module: fieldservice_print_workorder
+#. odoo-python
+#: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
 msgid "Work performed:"
 msgstr ""
 
 #. module: fieldservice_print_workorder
+#. odoo-python
+#: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
 msgid "Work to be performed:"
 msgstr ""
 
 #. module: fieldservice_print_workorder
-#: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
-msgid "Worker"
-msgstr ""
-
-#. module: fieldservice_print_workorder
+#. odoo-python
+#: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
 msgid "Worker:"
 msgstr ""

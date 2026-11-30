@@ -25,6 +25,13 @@
                     icon="fa-file-text-o"
                     invisible="not show_report_button"
                 />
+                <button
+                    name="action_download_report_docx"
+                    string="Editable report"
+                    type="object"
+                    icon="fa-file-word-o"
+                    invisible="not show_report_button"
+                />
             </xpath>
             <xpath expr="//group[@name='resolution_grp']" position="after">
                 <group string="Report Comment" name="report_comment_grp">

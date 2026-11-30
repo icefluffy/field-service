@@ -85,25 +85,31 @@
                     </tr>
                 </table>
 
-                <!-- Worker / order data -->
+                <!-- Order data -->
                 <div class="nobreak">
-                    <h2>Worker</h2>
+                    <h2>Info</h2>
                     <table>
                         <tr>
-                            <td style="width:20%;" class="lbl">Worker:</td>
-                            <td style="width:40%;" t-esc="order._get_report_workers()"/>
-                            <td style="width:20%;" class="lbl">Type of work:</td>
-                            <td style="width:20%;" t-esc="order._get_report_work_type()"/>
+                            <td style="width:24%;" class="lbl">Worker:</td>
+                            <td style="width:36%;" t-esc="order._get_report_workers()"/>
+                            <td style="width:20%;" class="lbl">Reference:</td>
+                            <td style="width:20%;" t-esc="order._get_report_reference()"/>
                         </tr>
                         <tr>
                             <td class="lbl">Execution date:</td>
                             <td t-esc="order._get_report_execution_date()"/>
-                            <td class="lbl">Reference:</td>
-                            <td t-esc="order._get_report_reference()"/>
+                            <td/>
+                            <td/>
                         </tr>
                         <tr>
                             <td class="lbl">Work order number:</td>
                             <td t-esc="order.name"/>
+                            <td/>
+                            <td/>
+                        </tr>
+                        <tr>
+                            <td class="lbl">Object number:</td>
+                            <td t-esc="order._get_report_equipment_number()"/>
                             <td/>
                             <td/>
                         </tr>
@@ -172,8 +178,8 @@
                     <table class="materials" t-if="activities">
                         <thead>
                             <tr>
-                                <th style="width:23%;">Article number</th>
-                                <th style="width:62%;">Description</th>
+                                <th style="width:38%;">Article number</th>
+                                <th style="width:47%;">Description</th>
                                 <th style="width:15%;">Quantity</th>
                             </tr>
                         </thead>

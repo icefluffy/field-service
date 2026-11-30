@@ -1,5 +1,6 @@
 # Copyright 2026 TI-Consulting
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+import base64
 import json
 import re
 from urllib.parse import parse_qs, urlencode, urlparse
@@ -7,9 +8,11 @@ from urllib.parse import parse_qs, urlencode, urlparse
 from lxml import html as lxml_html
 from markupsafe import Markup
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import AccessError
 from odoo.tools import html2plaintext, is_html_empty
+
+from .report_docx import CONTENT_W_EMU, PHOTO_MAX_H_EMU, DocxBuilder
 
 
 class FSMOrder(models.Model):
@@ -139,6 +142,142 @@ class FSMOrder(models.Model):
             "target": "new",
         }
 
+    def action_download_report_docx(self):
+        """Download the customer report as an editable Word document."""
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_url",
+            "url": f"/fieldservice_print_workorder/report_docx/{self.id}",
+            "target": "self",
+        }
+
+    def _get_report_docx_filename(self):
+        self.ensure_one()
+        name = "%s - %s.docx" % (_("Report"), self.name or "")
+        return re.sub(r'[\\/:*?"<>|]+', "-", name)
+
+    @staticmethod
+    def _report_html_to_text(value):
+        """HTML to plain text keeping paragraphs and line breaks."""
+        if not value or is_html_empty(str(value)):
+            return ""
+        root = lxml_html.fragment_fromstring(str(value), create_parent="div")
+        blocks = {"p", "div", "li", "h1", "h2", "h3", "h4", "h5", "h6", "tr", "pre"}
+        for el in root.iter():
+            if not isinstance(el.tag, str):
+                continue
+            if el.tag == "br" or (el.tag in blocks and el is not root):
+                el.tail = "\n" + (el.tail or "")
+            if el.tag == "li":
+                el.text = "- " + (el.text or "")
+        lines = [line.strip() for line in root.text_content().split("\n")]
+        text = "\n".join(lines).strip()
+        return re.sub(r"\n{3,}", "\n\n", text)
+
+    def _render_report_docx(self):
+        """The customer report as .docx bytes, same content as the PDF."""
+        self.ensure_one()
+        company = self.company_id or self.env.company
+        location = self.location_id
+        loc_contact = self._get_report_location_contact()
+        invoice_partner = self._get_report_invoice_partner()
+        doc = DocxBuilder()
+
+        doc.title(_("REPORT"))
+
+        # Logo and company address
+        logo = ""
+        if company.logo:
+            logo = doc.image_run(
+                base64.b64decode(company.logo),
+                int(320 * 9525), int(95 * 9525),
+            )
+        address = [company.name, company.street, company.street2]
+        city = " ".join(filter(None, [company.zip, company.city]))
+        address = [a for a in address + [city] if a]
+        doc.table(
+            [60, 40],
+            [[[doc.para(logo)], [doc.para(doc.run(a)) for a in address]]],
+        )
+
+        # Info
+        doc.heading(_("Info"))
+        doc.table([24, 36, 20, 20], [
+            [(_("Worker:"), True), self._get_report_workers(),
+             (_("Reference:"), True), self._get_report_reference()],
+            [(_("Execution date:"), True), self._get_report_execution_date(), "", ""],
+            [(_("Work order number:"), True), self.name or "", "", ""],
+            [(_("Object number:"), True), self._get_report_equipment_number(), "", ""],
+        ])
+
+        # Location / invoice address
+        doc.table([60, 40], [[
+            [doc.para(doc.run(_("Service location:"), bold=True, color="E84C1F", size=17),
+                      space_before=300, space_after=120)],
+            [doc.para(doc.run(_("Invoice address:"), bold=True, color="E84C1F", size=17),
+                      space_before=300, space_after=120)],
+        ]])
+        street = "\n".join(filter(None, [location.street, location.street2]))
+        inv_street = "\n".join(
+            filter(None, [invoice_partner.street, invoice_partner.street2])
+        )
+        doc.table([20, 40, 40], [
+            [(_("Name:"), True), self.location_track_display or "",
+             invoice_partner.commercial_partner_id.name or invoice_partner.name or ""],
+            [(_("Contact person:"), True), loc_contact.name or "", ""],
+            [(_("Address:"), True), street, inv_street],
+            [(_("Address code"), True), location.ref or "", ""],
+            [(_("Postcode / city:"), True),
+             " ".join(filter(None, [location.zip, location.city])),
+             " ".join(filter(None, [invoice_partner.zip, invoice_partner.city]))],
+        ])
+
+        # Work to be performed
+        doc.heading(_("Work to be performed:"))
+        description = self._report_html_to_text(self.description)
+        if description:
+            doc.text(description)
+
+        # Work performed
+        doc.heading(_("Work performed:"))
+        resolution = self._report_html_to_text(self._get_report_resolution_html())
+        if resolution:
+            doc.text(resolution)
+            doc.add(doc.para(space_after=60))
+        activities = self._get_report_activities()
+        if activities:
+            doc.table(
+                [38, 47, 15],
+                [[a["code"], a["name"], self._format_report_qty(a["qty"])]
+                 for a in activities],
+                header=[_("Article number"), _("Description"), _("Quantity")],
+            )
+
+        # Materials used
+        doc.heading(_("Materials used:"))
+        materials = self._get_report_materials()
+        if materials:
+            doc.table(
+                [23, 62, 15],
+                [[m["code"], m["name"], self._format_report_qty(m["qty"])]
+                 for m in materials],
+                header=[_("Article number"), _("Description"), _("Quantity")],
+            )
+
+        # Comment
+        doc.heading(_("Comment:"))
+        doc.text(self.report_comment or _("No comment specified."))
+
+        # Photos from the Resolution field, one per page
+        for src in self._get_report_images():
+            run = doc.image_run(
+                doc.data_uri_bytes(src), CONTENT_W_EMU, PHOTO_MAX_H_EMU
+            )
+            if run:
+                doc.add(doc.para(run, page_break_before=True))
+
+        return doc.render()
+
     # Helpers used by the report template ------------------------------
 
     _REPORT_ATTACHMENT_URL_RE = re.compile(
@@ -158,6 +297,18 @@ class FSMOrder(models.Model):
         if "person_ids" in self._fields:
             workers |= self.person_ids
         return ", ".join(workers.mapped("name"))
+
+    def _get_report_equipment_number(self):
+        """Wagon (equipment) number, grouped like on the work order."""
+        self.ensure_one()
+        equipment = self.equipment_id or self.equipment_ids[:1]
+        if not equipment:
+            return ""
+        source = (equipment.lot_id.name if equipment.lot_id else equipment.name) or ""
+        raw = source.replace(" ", "").replace("-", "")
+        if len(raw) == 12 and raw.isdigit():
+            return " ".join((raw[0:2], raw[2:4], raw[4:8], raw[8:11], raw[11:]))
+        return source.strip()
 
     def _get_report_work_type(self):
         self.ensure_one()
@@ -186,8 +337,10 @@ class FSMOrder(models.Model):
         ).sorted(lambda a: (a.sequence, a.id))
         return [
             {
-                "code": a.product_id.default_code or "",
-                "name": a.product_id.name or a.name or "",
+                # The activity name typed in the Activities tab goes in the
+                # first column; the billable service in the description.
+                "code": a.name or a.product_id.default_code or "",
+                "name": a.product_id.name or "",
                 "qty": a.quantity,
             }
             for a in activities
