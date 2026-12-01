@@ -199,7 +199,8 @@
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="o">
                 <t t-call="web.basic_layout">
-                    <t t-call="fieldservice_wheelset_report.report_wheelset_report_document"/>
+                    <t t-call="fieldservice_wheelset_report.report_wheelset_report_document"
+                       t-lang="o.filled_by_id.lang or o.env.user.lang"/>
                 </t>
             </t>
         </t>
