@@ -3,7 +3,7 @@
 {
     "name": "Field Service",
     "summary": "Manage Field Service Locations, Workers and Orders",
-    "version": "18.0.5.7.3",
+    "version": "18.0.5.7.4",
     "license": "AGPL-3",
     "category": "Field Service",
     "author": "Open Source Integrators, Odoo Community Association (OCA)",
@@ -54,6 +54,9 @@
     "development_status": "Production/Stable",
     "maintainers": ["max3903", "brian10048"],
     "assets": {
+        "web.report_assets_common": [
+            "fieldservice/static/src/scss/report_handwriting.scss",
+        ],
         "web.assets_backend": [
             "fieldservice/static/src/scss/team_dashboard.scss",
             "fieldservice/static/src/js/wheelset_grid_field.js",

@@ -1,0 +1,24 @@
+// Handwriting style for values filled in by technicians on printed forms.
+// Font: Patrick Hand (SIL Open Font License 1.1, see static/fonts/PatrickHand-OFL.txt).
+// Use the class o_fsm_hand, or font-family: "RSN Hand" with color $o-fsm-hand-ink.
+@font-face {
+    font-family: "RSN Hand";
+    src: url("/fieldservice/static/fonts/PatrickHand-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+.o_fsm_hand {
+    font-family: "RSN Hand", "Patrick Hand", cursive !important;
+    color: #1a3a9a !important; // blue ballpoint ink
+    font-weight: normal !important;
+    font-style: normal !important;
+    // The handwriting font runs small: one size up from the printed text.
+    font-size: 125%;
+    letter-spacing: 0.02em;
+}
+
+// Check marks (X) in checklists.
+.o_fsm_hand.o_fsm_mark {
+    font-size: 150%;
+}

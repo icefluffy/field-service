@@ -34,7 +34,7 @@
                     <tr>
                         <td style="border:1px solid #000; padding:4px;">
                             <t t-if="equipment">
-                                <span t-field="o.wagennummer_formatted" />
+                                <span class="o_fsm_hand" t-field="o.wagennummer_formatted" />
                             </t>
                         </td>
                         <td style="border:1px solid #000; padding:4px;">
@@ -58,14 +58,14 @@
                     <tr>
                         <td style="border:1px solid #000; padding:4px;">
                             <t t-if="equipment and equipment.managed_by_id">
-                                <span t-field="equipment.managed_by_id.name" />
+                                <span class="o_fsm_hand" t-field="equipment.managed_by_id.name" />
                             </t>
                         </td>
                         <td style="border:1px solid #000; padding:4px;">
-                            <t t-out="o.fsm_order_id.sale_id.client_order_ref or o.fsm_order_id.customer_reference or o.fsm_order_id.x_customer_order_ref or ''" />
+                            <span class="o_fsm_hand" t-out="o.fsm_order_id.sale_id.client_order_ref or o.fsm_order_id.customer_reference or o.fsm_order_id.x_customer_order_ref or ''" />
                         </td>
                         <td style="border:1px solid #000; padding:4px;">
-                            <span t-field="o.actual_release_date" t-options="{&quot;widget&quot;: &quot;date&quot;}" />
+                            <span class="o_fsm_hand" t-field="o.actual_release_date" t-options="{&quot;widget&quot;: &quot;date&quot;}" />
                         </td>
                     </tr>
                 </table>
@@ -81,12 +81,12 @@
                     <tr>
                         <td style="border:1px solid #000; padding:4px;">
                             <t t-if="o.fsm_order_id.date_end">
-                                <span t-field="o.fsm_order_id.date_end" t-options="{&quot;widget&quot;: &quot;date&quot;}" />
+                                <span class="o_fsm_hand" t-field="o.fsm_order_id.date_end" t-options="{&quot;widget&quot;: &quot;date&quot;}" />
                             </t>
                         </td>
                         <td style="border:1px solid #000; padding:4px;">
                             <t t-if="o.maintenance_level">
-                                <span t-field="o.maintenance_level" />
+                                <span class="o_fsm_hand" t-field="o.maintenance_level" />
                             </t>
                         </td>
                     </tr>
@@ -107,31 +107,31 @@
                         <tr>
                             <td style="border:1px solid #000; padding:4px;">
                                 <t t-if="o.wagon_number_old">
-                                    <span t-field="o.wagon_number_old" />
+                                    <span class="o_fsm_hand" t-field="o.wagon_number_old" />
                                 </t>
                             </td>
                             <td style="border:1px solid #000; padding:4px;">
-                                <t t-out="o.fsm_order_id.tare_print or o.own_weight or ''" />
+                                <span class="o_fsm_hand" t-out="o.fsm_order_id.tare_print or o.own_weight or ''" />
                             </td>
                             <td style="border:1px solid #000; padding:4px; font-weight:bold; background:#f2f2f2;">Revision</td>
                             <td style="border:1px solid #000; padding:4px;">
                                 <t t-if="o.revision_type">
-                                    <span t-field="o.revision_type" />
+                                    <span class="o_fsm_hand" t-field="o.revision_type" />
                                 </t>
                             </td>
                             <td style="border:1px solid #000; padding:4px;">
                                 <t t-if="o.revision_cycle">
-                                    <span t-field="o.revision_cycle" />
+                                    <span class="o_fsm_hand" t-field="o.revision_cycle" />
                                 </t>
                             </td>
                             <td style="border:1px solid #000; padding:4px;">
                                 <t t-if="o.revision_date">
-                                    <span t-field="o.revision_date" t-options="{&quot;widget&quot;: &quot;date&quot;}" />
+                                    <span class="o_fsm_hand" t-field="o.revision_date" t-options="{&quot;widget&quot;: &quot;date&quot;}" />
                                 </t>
                             </td>
                             <td style="border:1px solid #000; padding:4px;">
                                 <t t-if="o.revision_extension">
-                                    <span t-field="o.revision_extension" />
+                                    <span class="o_fsm_hand" t-field="o.revision_extension" />
                                 </t>
                             </td>
                         </tr>
@@ -141,7 +141,7 @@
                             <td style="border:1px solid #000; padding:4px; font-weight:bold; background:#f2f2f2;">Brake Revision</td>
                             <td style="border:1px solid #000; padding:4px; font-weight:bold;">
                                 <t t-if="o.brake_type">
-                                    <span t-field="o.brake_type" />
+                                    <span class="o_fsm_hand" t-field="o.brake_type" />
                                 </t>
                             </td>
                             <td style="border:1px solid #000; padding:4px;" />
@@ -154,7 +154,7 @@
                             <td style="border:1px solid #000; padding:4px; font-weight:bold; background:#f2f2f2;">Due Date</td>
                             <td style="border:1px solid #000; padding:4px; font-weight:bold;">
                                 <t t-if="o.brake_deadline">
-                                    <span t-field="o.brake_deadline" t-options="{&quot;widget&quot;: &quot;date&quot;}" />
+                                    <span class="o_fsm_hand" t-field="o.brake_deadline" t-options="{&quot;widget&quot;: &quot;date&quot;}" />
                                 </t>
                             </td>
                             <td style="border:1px solid #000; padding:4px;" />
@@ -169,20 +169,20 @@
                 <div style="border:1px solid #000; padding:6px; min-height:120px; margin-bottom:6px;">
                     <t t-if="o.work_performed">
                         <div style="margin-bottom:6px;">
-                            <span t-field="o.work_performed" />
+                            <span class="o_fsm_hand" t-field="o.work_performed" />
                         </div>
                     </t>
                     <t t-foreach="o.contractor_cost_line_ids.filtered(lambda l: not l.is_material)" t-as="cost_line">
                         <div style="display:block; clear:both; margin-bottom:3px;">
-                            <span t-field="cost_line.product_id" />
+                            <span class="o_fsm_hand" t-field="cost_line.product_id" />
                             <span> — </span>
                             <strong>Qty:</strong>
-                            <span t-field="cost_line.quantity" />
+                            <span class="o_fsm_hand" t-field="cost_line.quantity" />
                         </div>
                     </t>
                     <t t-foreach="o.timesheet_line_ids" t-as="time_line">
                         <div style="margin-bottom:3px;">
-                            <span t-field="time_line.product_id" />
+                            <span class="o_fsm_hand" t-field="time_line.product_id" />
                         </div>
                     </t>
                 </div>
@@ -193,7 +193,7 @@
                     <div style="padding:6px; min-height:70px;">
                         <t t-if="o.postponed_work">
                             <div style="margin-bottom:6px;">
-                                <span t-field="o.postponed_work" />
+                                <span class="o_fsm_hand" t-field="o.postponed_work" />
                             </div>
                         </t>
                         <t t-if="o.fsm_order_id.order_activity_ids.filtered(lambda activity: activity.state != 'done')">
@@ -202,9 +202,9 @@
                                     <div style="margin-bottom:3px;">
                                         <t t-if="activity.ref">
                                             <strong>
-                                                <span t-field="activity.ref" />
+                                                <span class="o_fsm_hand" t-field="activity.ref" />
                                             </strong> — </t>
-                                        <span t-field="activity.name" />
+                                        <span class="o_fsm_hand" t-field="activity.name" />
                                         <t t-if="activity.state == 'cancel'">
                                             <span style="color:#b00020;"> (Cancelled)</span>
                                         </t>
@@ -225,19 +225,19 @@
                     <div style="padding:6px; min-height:60px;">
                         <t t-if="o.replaced_components">
                             <div style="margin-bottom:6px;">
-                                <span t-field="o.replaced_components" />
+                                <span class="o_fsm_hand" t-field="o.replaced_components" />
                             </div>
                         </t>
                         <t t-foreach="o.contractor_cost_line_ids.filtered(lambda l: l.is_material) if not o.replaced_components else []" t-as="cost_line">
                             <div style="display:block; clear:both; margin-bottom:3px;">
-                                <span t-field="cost_line.product_id" />
+                                <span class="o_fsm_hand" t-field="cost_line.product_id" />
                                 <span> — </span>
                                 <strong>Qty:</strong>
-                                <span t-field="cost_line.quantity" />
+                                <span class="o_fsm_hand" t-field="cost_line.quantity" />
                                 <t t-if="cost_line.lot_names">
                                     <span> — </span>
                                     <strong>S/N:</strong>
-                                    <span t-field="cost_line.lot_names" />
+                                    <span class="o_fsm_hand" t-field="cost_line.lot_names" />
                                 </t>
                             </div>
                         </t>
@@ -250,13 +250,13 @@
                     <tr>
                         <td style="border:1px solid #000; padding:6px; min-height:45px; white-space:pre-wrap;">
                             <t t-if="o.remarks">
-                                <span t-field="o.remarks" />
+                                <span class="o_fsm_hand" t-field="o.remarks" />
                             </t>
                             <t t-if="o.remarks and o.other_information">
                                 <br />
                             </t>
                             <t t-if="o.other_information">
-                                <span t-field="o.other_information" />
+                                <span class="o_fsm_hand" t-field="o.other_information" />
                             </t>
                         </td>
                     </tr>
@@ -267,7 +267,7 @@
                 <table style="width:100%; border-collapse:collapse; border:1px solid #000; margin-bottom:6px;">
                     <tr>
                         <td style="border:1px solid #000; padding:4px; width:25%;">
-                            <span t-if="o.state == 'released'" style="font-size:12px; font-weight:bold;">☒</span>
+                            <span class="o_fsm_hand" t-if="o.state == 'released'" style="font-size:12px; font-weight:bold;">☒</span>
                             <span t-else="" style="font-size:12px; font-weight:bold;">☐</span>
                                     Repair
                                 </td>
@@ -277,7 +277,7 @@
                     </tr>
                     <tr>
                         <td style="border:1px solid #000; padding:4px; width:25%;">
-                            <span t-if="o.state == 'released'" style="font-size:12px; font-weight:bold;">☒</span>
+                            <span class="o_fsm_hand" t-if="o.state == 'released'" style="font-size:12px; font-weight:bold;">☒</span>
                             <span t-else="" style="font-size:12px; font-weight:bold;">☐</span>
                                     Release to Service
                                 </td>
@@ -317,7 +317,7 @@
                                 <span t-field="o.fsm_order_id.company_id.zip" />
                                 <span t-field="o.fsm_order_id.company_id.city" />
                             </div>
-                            <span style="text-align:left;" t-field="o.create_uid.partner_id.name" />
+                            <span class="o_fsm_hand" style="text-align:left;" t-field="o.create_uid.partner_id.name" />
                             <br />
                             <i>(signed digitally)</i>
                         </td>
@@ -326,10 +326,10 @@
                         </td>
                         <td style="border:1px solid #000; padding:4px;">
                             <t t-if="o.issue_date">
-                                <span t-field="o.issue_date" t-options="{&quot;widget&quot;: &quot;date&quot;}" />
+                                <span class="o_fsm_hand" t-field="o.issue_date" t-options="{&quot;widget&quot;: &quot;date&quot;}" />
                             </t>
                             <t t-else="">
-                                <span t-field="o.create_date" t-options="{&quot;widget&quot;: &quot;date&quot;}" />
+                                <span class="o_fsm_hand" t-field="o.create_date" t-options="{&quot;widget&quot;: &quot;date&quot;}" />
                             </t>
                         </td>
                         <td style="border:1px solid #000; padding:4px;">
@@ -668,14 +668,14 @@
                                     <span class="vg-subtitle">Abkürzung / Short ID</span>
                                 </td>
                                 <td>
-                                    <div class="vg-value"><span t-field="o.vrijgave_short_id" /></div>
+                                    <div class="vg-value o_fsm_hand"><span t-field="o.vrijgave_short_id" /></div>
                                 </td>
                                 <td>
                                     <span class="vg-label">Locnr (volledig)</span>
                                     <span class="vg-subtitle">Vollständige Lok-Nr / EVN</span>
                                 </td>
                                 <td>
-                                    <div class="vg-value"><span t-field="o.vrijgave_evn" /></div>
+                                    <div class="vg-value o_fsm_hand"><span t-field="o.vrijgave_evn" /></div>
                                 </td>
                             </tr>
                             <tr>
@@ -684,14 +684,14 @@
                                     <span class="vg-subtitle">Date</span>
                                 </td>
                                 <td>
-                                    <div class="vg-value"><span t-field="o.vrijgave_date" /></div>
+                                    <div class="vg-value o_fsm_hand"><span t-field="o.vrijgave_date" /></div>
                                 </td>
                                 <td>
                                     <span class="vg-label">Plaats</span>
                                     <span class="vg-subtitle">Ort / Location</span>
                                 </td>
                                 <td>
-                                    <div class="vg-value"><span t-field="o.vrijgave_place" /></div>
+                                    <div class="vg-value o_fsm_hand"><span t-field="o.vrijgave_place" /></div>
                                 </td>
                             </tr>
                             <tr>
@@ -700,14 +700,14 @@
                                     <span class="vg-subtitle">Kunden Ref. / Customer ref.</span>
                                 </td>
                                 <td>
-                                    <div class="vg-value"><span t-field="o.vrijgave_customer_ref" /></div>
+                                    <div class="vg-value o_fsm_hand"><span t-field="o.vrijgave_customer_ref" /></div>
                                 </td>
                                 <td>
                                     <span class="vg-label">Werkbon nr.</span>
                                     <span class="vg-subtitle">Auftragsnr RSN / Order nr. RSN</span>
                                 </td>
                                 <td>
-                                    <div class="vg-value"><span t-field="o.vrijgave_order_ref" /></div>
+                                    <div class="vg-value o_fsm_hand"><span t-field="o.vrijgave_order_ref" /></div>
                                 </td>
                             </tr>
                             <tr>
@@ -716,7 +716,7 @@
                                     <span class="vg-subtitle">Techniker / Technicians</span>
                                 </td>
                                 <td colspan="3">
-                                    <div class="vg-value"><span t-field="o.vrijgave_technicians"/></div>
+                                    <div class="vg-value o_fsm_hand"><span t-field="o.vrijgave_technicians"/></div>
                                 </td>
                             </tr>
                         </table>
@@ -745,7 +745,7 @@
                                     <br />
                                     <span class="vg-label">Korte omschrijving</span>
                                     <span class="vg-subtitle">Kurzbeschreibung / Short description</span>
-                                    <div class="vg-value"
+                                    <div class="vg-value o_fsm_hand"
                                         style="margin-top: 8px; white-space: normal;">
                                         <t t-foreach="(o.vrijgave_description or '').splitlines()"
                                         t-as="task_line">
@@ -760,13 +760,13 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <span t-if="o.vrijgave_check_1 == 'ok'">X</span>
+                                    <span class="o_fsm_hand o_fsm_mark" t-if="o.vrijgave_check_1 == 'ok'">X</span>
                                 </td>
                                 <td>
-                                    <span t-if="o.vrijgave_check_1 == 'nok'">X</span>
+                                    <span class="o_fsm_hand o_fsm_mark" t-if="o.vrijgave_check_1 == 'nok'">X</span>
                                 </td>
                                 <td>
-                                    <span t-if="o.vrijgave_check_1 == 'na'">X</span>
+                                    <span class="o_fsm_hand o_fsm_mark" t-if="o.vrijgave_check_1 == 'na'">X</span>
                                 </td>
                             </tr>
                             <tr>
@@ -776,13 +776,13 @@
                                     <span class="vg-subtitle">Nachsicht Logbuch / Inspection of logbook</span>
                                 </td>
                                 <td>
-                                    <span t-if="o.vrijgave_check_2 == 'ok'">X</span>
+                                    <span class="o_fsm_hand o_fsm_mark" t-if="o.vrijgave_check_2 == 'ok'">X</span>
                                 </td>
                                 <td>
-                                    <span t-if="o.vrijgave_check_2 == 'nok'">X</span>
+                                    <span class="o_fsm_hand o_fsm_mark" t-if="o.vrijgave_check_2 == 'nok'">X</span>
                                 </td>
                                 <td>
-                                    <span t-if="o.vrijgave_check_2 == 'na'">X</span>
+                                    <span class="o_fsm_hand o_fsm_mark" t-if="o.vrijgave_check_2 == 'na'">X</span>
                                 </td>
                             </tr>
                             <tr>
@@ -792,13 +792,13 @@
                                     <span class="vg-subtitle">Allgemeine Visuelle Kontrolle des Fahrzeuges / General visual check of vehicle</span>
                                 </td>
                                 <td>
-                                    <span t-if="o.vrijgave_check_3 == 'ok'">X</span>
+                                    <span class="o_fsm_hand o_fsm_mark" t-if="o.vrijgave_check_3 == 'ok'">X</span>
                                 </td>
                                 <td>
-                                    <span t-if="o.vrijgave_check_3 == 'nok'">X</span>
+                                    <span class="o_fsm_hand o_fsm_mark" t-if="o.vrijgave_check_3 == 'nok'">X</span>
                                 </td>
                                 <td>
-                                    <span t-if="o.vrijgave_check_3 == 'na'">X</span>
+                                    <span class="o_fsm_hand o_fsm_mark" t-if="o.vrijgave_check_3 == 'na'">X</span>
                                 </td>
                             </tr>
                             <tr>
@@ -806,16 +806,16 @@
                                 <td>
                                     <span class="vg-label">Specifieke controles volgens </span>
                                     <span class="vg-subtitle">Kontrolle gemäß / Check according</span>
-                                    <div class="vg-value"><span t-field="o.vrijgave_specific_checks" /></div>
+                                    <div class="vg-value o_fsm_hand"><span t-field="o.vrijgave_specific_checks" /></div>
                                 </td>
                                 <td>
-                                    <span t-if="o.vrijgave_check_4 == 'ok'">X</span>
+                                    <span class="o_fsm_hand o_fsm_mark" t-if="o.vrijgave_check_4 == 'ok'">X</span>
                                 </td>
                                 <td>
-                                    <span t-if="o.vrijgave_check_4 == 'nok'">X</span>
+                                    <span class="o_fsm_hand o_fsm_mark" t-if="o.vrijgave_check_4 == 'nok'">X</span>
                                 </td>
                                 <td>
-                                    <span t-if="o.vrijgave_check_4 == 'na'">X</span>
+                                    <span class="o_fsm_hand o_fsm_mark" t-if="o.vrijgave_check_4 == 'na'">X</span>
                                 </td>
                             </tr>
                             <tr>
@@ -825,58 +825,58 @@
                                     <span class="vg-subtitle">Sicheres hinterlassen des Fahrzeuges (abgeschlossen, gebremst, Batterie abgeschaltet, …)<br />Leaving vehicle in safe condition (closed, braked, battery off, …)</span>
                                 </td>
                                 <td>
-                                    <span t-if="o.vrijgave_check_5 == 'ok'">X</span>
+                                    <span class="o_fsm_hand o_fsm_mark" t-if="o.vrijgave_check_5 == 'ok'">X</span>
                                 </td>
                                 <td>
-                                    <span t-if="o.vrijgave_check_5 == 'nok'">X</span>
+                                    <span class="o_fsm_hand o_fsm_mark" t-if="o.vrijgave_check_5 == 'nok'">X</span>
                                 </td>
                                 <td>
-                                    <span t-if="o.vrijgave_check_5 == 'na'">X</span>
+                                    <span class="o_fsm_hand o_fsm_mark" t-if="o.vrijgave_check_5 == 'na'">X</span>
                                 </td>
                             </tr>
                             <tr>
                                 <td>6</td>
                                 <td>
-                                    <div class="vg-value"><span t-field="o.vrijgave_check_6_label" /></div>
+                                    <div class="vg-value o_fsm_hand"><span t-field="o.vrijgave_check_6_label" /></div>
                                 </td>
                                 <td>
-                                    <span t-if="o.vrijgave_check_6 == 'ok'">X</span>
+                                    <span class="o_fsm_hand o_fsm_mark" t-if="o.vrijgave_check_6 == 'ok'">X</span>
                                 </td>
                                 <td>
-                                    <span t-if="o.vrijgave_check_6 == 'nok'">X</span>
+                                    <span class="o_fsm_hand o_fsm_mark" t-if="o.vrijgave_check_6 == 'nok'">X</span>
                                 </td>
                                 <td>
-                                    <span t-if="o.vrijgave_check_6 == 'na'">X</span>
+                                    <span class="o_fsm_hand o_fsm_mark" t-if="o.vrijgave_check_6 == 'na'">X</span>
                                 </td>
                             </tr>
                             <tr>
                                 <td>7</td>
                                 <td>
-                                    <div class="vg-value"><span t-field="o.vrijgave_check_7_label" /></div>
+                                    <div class="vg-value o_fsm_hand"><span t-field="o.vrijgave_check_7_label" /></div>
                                 </td>
                                 <td>
-                                    <span t-if="o.vrijgave_check_7 == 'ok'">X</span>
+                                    <span class="o_fsm_hand o_fsm_mark" t-if="o.vrijgave_check_7 == 'ok'">X</span>
                                 </td>
                                 <td>
-                                    <span t-if="o.vrijgave_check_7 == 'nok'">X</span>
+                                    <span class="o_fsm_hand o_fsm_mark" t-if="o.vrijgave_check_7 == 'nok'">X</span>
                                 </td>
                                 <td>
-                                    <span t-if="o.vrijgave_check_7 == 'na'">X</span>
+                                    <span class="o_fsm_hand o_fsm_mark" t-if="o.vrijgave_check_7 == 'na'">X</span>
                                 </td>
                             </tr>
                             <tr>
                                 <td>8</td>
                                 <td>
-                                    <div class="vg-value"><span t-field="o.vrijgave_check_8_label" /></div>
+                                    <div class="vg-value o_fsm_hand"><span t-field="o.vrijgave_check_8_label" /></div>
                                 </td>
                                 <td>
-                                    <span t-if="o.vrijgave_check_8 == 'ok'">X</span>
+                                    <span class="o_fsm_hand o_fsm_mark" t-if="o.vrijgave_check_8 == 'ok'">X</span>
                                 </td>
                                 <td>
-                                    <span t-if="o.vrijgave_check_8 == 'nok'">X</span>
+                                    <span class="o_fsm_hand o_fsm_mark" t-if="o.vrijgave_check_8 == 'nok'">X</span>
                                 </td>
                                 <td>
-                                    <span t-if="o.vrijgave_check_8 == 'na'">X</span>
+                                    <span class="o_fsm_hand o_fsm_mark" t-if="o.vrijgave_check_8 == 'na'">X</span>
                                 </td>
                             </tr>
                         </table>
@@ -885,7 +885,7 @@
                             <span class="vg-subtitle">Kommentare / Remarks</span>
                         </p>
                         <div class="vg-remarks-box">
-                            <div class="vg-value"><span t-field="o.vrijgave_remarks"/></div>
+                            <div class="vg-value o_fsm_hand"><span t-field="o.vrijgave_remarks"/></div>
                         </div>
                         <p class="vg-section-title">
                             Opgeloste storingen
@@ -897,7 +897,7 @@
                             </colgroup>
                             <tr>
                                 <td>
-                                    <div class="vg-value"><span t-field="o.vrijgave_resolved_defects" /></div>
+                                    <div class="vg-value o_fsm_hand"><span t-field="o.vrijgave_resolved_defects" /></div>
                                 </td>
                             </tr>
                         </table>
@@ -916,11 +916,11 @@
                             <tr>
                                 <td>Locnr <br />Vollständige Lok-Nr / EVN</td>
                                 <td>
-                                    <div class="vg-value"><span t-field="o.vrijgave_evn" /></div>
+                                    <div class="vg-value o_fsm_hand"><span t-field="o.vrijgave_evn" /></div>
                                 </td>
                                 <td>Werkbon nr. <br />Auftragsnr RSN / Order nr. RSN</td>
                                 <td>
-                                    <div class="vg-value"><span t-field="o.vrijgave_order_ref" /></div>
+                                    <div class="vg-value o_fsm_hand"><span t-field="o.vrijgave_order_ref" /></div>
                                 </td>
                             </tr>
                         </table>
@@ -950,7 +950,7 @@
                                     <span t-if="o.vrijgave_decision == 'unrestricted'">X</span>
                                 </td>
                                 <td>
-                                    <div class="vg-value"><span t-field="o.vrijgave_unrestricted_remarks" /></div>
+                                    <div class="vg-value o_fsm_hand"><span t-field="o.vrijgave_unrestricted_remarks" /></div>
                                 </td>
                             </tr>
                             <tr>
@@ -962,7 +962,7 @@
                                     <span t-if="o.vrijgave_decision == 'restricted'">X</span>
                                 </td>
                                 <td>
-                                    <div class="vg-value"><span t-field="o.vrijgave_restricted_remarks" /></div>
+                                    <div class="vg-value o_fsm_hand"><span t-field="o.vrijgave_restricted_remarks" /></div>
                                 </td>
                             </tr>
                             <tr>
@@ -974,7 +974,7 @@
                                     <span t-if="o.vrijgave_decision == 'refused'">X</span>
                                 </td>
                                 <td>
-                                    <div class="vg-value"><span t-field="o.vrijgave_refused_remarks" /></div>
+                                    <div class="vg-value o_fsm_hand"><span t-field="o.vrijgave_refused_remarks" /></div>
                                 </td>
                             </tr>
                             <tr>
@@ -986,7 +986,7 @@
                                     <span t-if="o.vrijgave_decision == 'work_only'">X</span>
                                 </td>
                                 <td>
-                                    <div class="vg-value"><span t-field="o.vrijgave_work_only_remarks" /></div>
+                                    <div class="vg-value o_fsm_hand"><span t-field="o.vrijgave_work_only_remarks" /></div>
                                 </td>
                             </tr>
                         </table>
@@ -999,13 +999,13 @@
                                 <td>
                                     <span class="vg-label">Naam + handtekening technieker <br /></span>
                                     <span class="vg-subtitle">Name und Unterschrift Techniker / Name and signature technician</span>
-                                    <div class="vg-value"><span t-field="o.vrijgave_technician_name" /></div>
+                                    <div class="vg-value o_fsm_hand"><span t-field="o.vrijgave_technician_name" /></div>
                                     <img t-if="o.vrijgave_technician_signature" t-att-src="image_data_uri(o.vrijgave_technician_signature)" style="max-height:70px;max-width:220px;" />
                                 </td>
                                 <td>
                                     <span class="vg-label">Naam+handtekening verantwoordelijke vrijgave<br /></span>
                                     <span class="vg-subtitle">Name und Unterschrift Verantwortliche Person für die Freigabe<br />Name and signature of responsible person</span>
-                                    <div class="vg-value"><span t-field="o.vrijgave_responsible_name" /></div>
+                                    <div class="vg-value o_fsm_hand"><span t-field="o.vrijgave_responsible_name" /></div>
                                     <img t-if="o.vrijgave_responsible_signature" t-att-src="image_data_uri(o.vrijgave_responsible_signature)" style="max-height:70px;max-width:220px;" />
                                 </td>
                             </tr>
