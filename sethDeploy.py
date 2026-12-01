@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Prepare: python3 /mnt/sethDeploy.py --prepare
 Deploy after restart: python3 /mnt/sethDeploy.py
+
+Installed modules that changed are staged and upgraded after a restart.
+Modules that are not installed (new on GitHub, or changed) are copied to the
+addons folder right away and the Apps list is updated, so they can be
+installed once from Apps. No restart is needed for those.
 """
 import argparse
 import ast
@@ -50,7 +55,7 @@ def save(path, value):
 
 
 def connect():
-    password = "P@ssword01+" or getpass.getpass(f"Odoo password for {USER}: ")
+    password = PASSWORD or getpass.getpass(f"Odoo password for {USER}: ")
     common = xmlrpc.client.ServerProxy(URL + "/xmlrpc/2/common")
     uid = common.authenticate(DB, USER, password, {})
     if not uid:
@@ -95,6 +100,41 @@ def version(folder):
 def installed(call):
     rows = call("ir.module.module", "search_read", [["state", "=", "installed"]], fields=["name"])
     return {r["name"]: r["id"] for r in rows}
+
+
+def copy_available(source, temp, baseline):
+    """Copy modules that are not installed: new ones and changed ones.
+
+    Returns the copied names. The fingerprint is stored in the baseline, so a
+    module installed later from Apps is not upgraded again on the next run
+    unless it changes on GitHub.
+    """
+    copied = []
+    backup_root = STATE / "backup-not-installed"
+    for name, folder in sorted(source.items()):
+        destination = ADDONS / name
+        if destination.is_symlink():
+            raise RuntimeError(f"Refusing to replace symlink: {destination}")
+        fingerprint = digest(folder)
+        if destination.exists() and digest(destination) == fingerprint:
+            baseline["modules"][name] = fingerprint
+            continue
+        label = "NEW"
+        if destination.exists():
+            label = "UPDATED not installed"
+            old = backup_root / name
+            if old.exists():
+                shutil.rmtree(old)
+            shutil.copytree(destination, old)
+        replacement = temp / (name + "-available")
+        shutil.copytree(folder, replacement)
+        if destination.exists():
+            shutil.rmtree(destination)
+        shutil.move(str(replacement), str(destination))
+        baseline["modules"][name] = fingerprint
+        copied.append(name)
+        print(f"{label}: {name} ({version(folder)})")
+    return copied
 
 
 def prepare():
@@ -158,7 +198,6 @@ def prepare():
 
         for name in sorted(source):
             if name not in live:
-                print(f"SKIP uninstalled: {name}")
                 continue
 
             fingerprint = digest(source[name])
@@ -187,6 +226,16 @@ def prepare():
                 shutil.rmtree(project)
             shutil.copytree(checkout, project)
             print(f"Full GitHub repository copied to {project}")
+
+        # Modules that are not installed: copy now and refresh the Apps list.
+        available = {n: p for n, p in source.items()
+                     if n not in live and n not in unfinished}
+        copied = copy_available(available, Path(temp), baseline)
+        save(BASELINE, baseline)
+        if copied:
+            call("ir.module.module", "update_list")
+            print("\nApps list updated. Install once from Apps (remove the 'Apps' filter): "
+                  + ", ".join(copied))
 
         if not wanted:
             print("No changed installed modules. No restart or upgrade needed.")
