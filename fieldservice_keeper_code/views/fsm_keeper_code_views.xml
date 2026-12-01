@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fsm_keeper_code_list" model="ir.ui.view">
+        <field name="name">fsm.keeper.code.list</field>
+        <field name="model">fsm.keeper.code</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="note" optional="show"/>
+                <field name="active" widget="boolean_toggle" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="fsm_keeper_code_form" model="ir.ui.view">
+        <field name="name">fsm.keeper.code.form</field>
+        <field name="model">fsm.keeper.code</field>
+        <field name="arch" type="xml">
+            <form string="Keeper code">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="partner_id"/>
+                        <field name="note"/>
+                        <field name="active" invisible="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="fsm_keeper_code_search" model="ir.ui.view">
+        <field name="name">fsm.keeper.code.search</field>
+        <field name="model">fsm.keeper.code</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="g_partner" string="Keeper" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_fsm_keeper_code" model="ir.actions.act_window">
+        <field name="name">Keeper codes</field>
+        <field name="res_model">fsm.keeper.code</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No keeper codes yet</p>
+            <p>Add the codes of each keeper here, on the keeper's contact or directly on a wagon.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_fsm_keeper_code" name="Keeper codes"
+              parent="fieldservice.data"
+              action="action_fsm_keeper_code" sequence="85"/>
+</odoo>

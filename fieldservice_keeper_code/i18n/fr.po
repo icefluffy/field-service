@@ -1,0 +1,134 @@
+#
+msgid ""
+msgstr ""
+
+#. module: fieldservice_keeper_code
+#: model:ir.model.fields,field_description:fieldservice_keeper_code.field_fsm_keeper_code__active
+msgid "Active"
+msgstr "Actif"
+
+#. module: fieldservice_keeper_code
+#: model_terms:ir.actions.act_window,help:fieldservice_keeper_code.action_fsm_keeper_code
+msgid ""
+"Add the codes of each keeper here, on the keeper's contact or directly on a "
+"wagon."
+msgstr ""
+"Ajoutez ici les codes de chaque détenteur, sur le contact du détenteur ou "
+"directement sur un wagon."
+
+#. module: fieldservice_keeper_code
+#: model_terms:ir.ui.view,arch_db:fieldservice_keeper_code.fsm_keeper_code_search
+msgid "Archived"
+msgstr "Archivé"
+
+#. module: fieldservice_keeper_code
+#: model:ir.model.fields,help:fieldservice_keeper_code.field_fsm_equipment__keeper_code_id
+msgid "Choosing a code fills in Managed By with its keeper."
+msgstr "Choisir un code remplit Géré par avec son détenteur."
+
+#. module: fieldservice_keeper_code
+#: model:ir.model,name:fieldservice_keeper_code.model_res_partner
+msgid "Contact"
+msgstr "Contact"
+
+#. module: fieldservice_keeper_code
+#: model:ir.model.fields,field_description:fieldservice_keeper_code.field_fsm_keeper_code__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: fieldservice_keeper_code
+#: model:ir.model.fields,field_description:fieldservice_keeper_code.field_fsm_keeper_code__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: fieldservice_keeper_code
+#: model:ir.model.fields,field_description:fieldservice_keeper_code.field_fsm_keeper_code__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: fieldservice_keeper_code
+#: model:ir.model,name:fieldservice_keeper_code.model_fsm_equipment
+msgid "Field Service Equipment"
+msgstr "Équipement Field Service"
+
+#. module: fieldservice_keeper_code
+#: model_terms:ir.ui.view,arch_db:fieldservice_keeper_code.fsm_keeper_code_search
+msgid "Group By"
+msgstr "Regrouper par"
+
+#. module: fieldservice_keeper_code
+#: model:ir.model.fields,field_description:fieldservice_keeper_code.field_fsm_keeper_code__id
+msgid "ID"
+msgstr "ID"
+
+#. module: fieldservice_keeper_code
+#: model:ir.model,name:fieldservice_keeper_code.model_fsm_wagon_intake
+msgid "Inbound wagon inspection"
+msgstr "Contrôle d'entrée du wagon"
+
+#. module: fieldservice_keeper_code
+#: model:ir.model.fields,field_description:fieldservice_keeper_code.field_fsm_keeper_code__partner_id
+#: model_terms:ir.ui.view,arch_db:fieldservice_keeper_code.fsm_keeper_code_search
+msgid "Keeper"
+msgstr "Détenteur"
+
+#. module: fieldservice_keeper_code
+#: model:ir.model,name:fieldservice_keeper_code.model_fsm_keeper_code
+#: model:ir.model.fields,field_description:fieldservice_keeper_code.field_fsm_equipment__keeper_code_id
+#: model:ir.model.fields,field_description:fieldservice_keeper_code.field_fsm_keeper_code__name
+#: model:ir.model.fields,field_description:fieldservice_keeper_code.field_fsm_wagon_intake__keeper_code_id
+#: model_terms:ir.ui.view,arch_db:fieldservice_keeper_code.fsm_keeper_code_form
+msgid "Keeper code"
+msgstr "Code détenteur"
+
+#. module: fieldservice_keeper_code
+#. odoo-python
+#: code:addons/fieldservice_keeper_code/models/fsm_equipment.py:0
+msgid "Keeper code %(code)s belongs to %(keeper)s, not to %(managed)s."
+msgstr ""
+"Le code détenteur %(code)s appartient à %(keeper)s, pas à %(managed)s."
+
+#. module: fieldservice_keeper_code
+#: model:ir.actions.act_window,name:fieldservice_keeper_code.action_fsm_keeper_code
+#: model:ir.model.fields,field_description:fieldservice_keeper_code.field_fsm_location__keeper_code_ids
+#: model:ir.model.fields,field_description:fieldservice_keeper_code.field_fsm_person__keeper_code_ids
+#: model:ir.model.fields,field_description:fieldservice_keeper_code.field_res_partner__keeper_code_ids
+#: model:ir.model.fields,field_description:fieldservice_keeper_code.field_res_users__keeper_code_ids
+#: model:ir.ui.menu,name:fieldservice_keeper_code.menu_fsm_keeper_code
+#: model_terms:ir.ui.view,arch_db:fieldservice_keeper_code.view_partner_form_keeper_code
+msgid "Keeper codes"
+msgstr "Codes détenteur"
+
+#. module: fieldservice_keeper_code
+#: model:ir.model.fields,field_description:fieldservice_keeper_code.field_fsm_keeper_code__write_uid
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: fieldservice_keeper_code
+#: model:ir.model.fields,field_description:fieldservice_keeper_code.field_fsm_keeper_code__write_date
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: fieldservice_keeper_code
+#: model_terms:ir.actions.act_window,help:fieldservice_keeper_code.action_fsm_keeper_code
+msgid "No keeper codes yet"
+msgstr "Pas encore de codes détenteur"
+
+#. module: fieldservice_keeper_code
+#: model:ir.model.fields,field_description:fieldservice_keeper_code.field_fsm_keeper_code__note
+msgid "Note"
+msgstr "Note"
+
+#. module: fieldservice_keeper_code
+#: model:ir.model.fields,help:fieldservice_keeper_code.field_fsm_wagon_intake__keeper_code_id
+msgid ""
+"Synchronised with the wagon's keeper code. Choosing a code fills in the "
+"keeper."
+msgstr ""
+"Synchronisé avec le code détenteur du wagon. Choisir un code remplit le "
+"détenteur."
+
+#. module: fieldservice_keeper_code
+#: model:ir.model.constraint,message:fieldservice_keeper_code.constraint_fsm_keeper_code_name_uniq
+msgid "This keeper code already exists."
+msgstr "Ce code détenteur existe déjà."

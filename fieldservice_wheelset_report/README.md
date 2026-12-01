@@ -20,8 +20,10 @@ On install, the dossier inspection type "Wielstelrapport" (xml id inspection_typ
 - On the dossier line "Opname Wielstellen", "Input wheelsets" opens the same record. The dossier line must be linked to a work order first; otherwise an error asks you to link one.
 - There is one active record per work order. When it is created, the rows (positions 1-8) are prefilled from the wagon's Wheelsets tab (number, type, ton). Tare, UIC and revision are taken from the wagon properties "Tare", "UIC code" and "Revision frame" if they exist.
 - The first saved change moves the record and the dossier line to In progress.
-- Complete requires a date, a filled-in-by person, instruments, at least one row and a wheelset number on every row.
-- Completing locks the record (the chatter stays available) and copies wheelset number, type and ton per position to the wagon's Wheelsets tab, setting the input date. Y/B and * are not changed, and empty values never overwrite existing data. The dossier line is set to Completed, result Not applicable, with the performed date.
+- The date is set to the completion day when it is left empty (an entered date is kept).
+- Each row has IS2 / IS3 (which revision the IS date belongs to), wheel disc 1 and 2 measurements, IS1 date and workshop, IL date and workshop, fault class (W0/W1/W2/F1/F2) and grease (D2/S3/S4/F3). They are printed as extra columns on the PDF.
+- Complete requires a filled-in-by person, instruments, at least one row and a wheelset number on every row.
+- Completing locks the record (the chatter stays available) and copies wheelset number, type, ton and Y/B (leaf spring = Y, coil spring = B) per position to the wagon's Wheelsets tab, with the report date as input date. Empty values never overwrite existing data. The dossier line is set to Completed, result Not applicable, with the performed date.
 - Correct (only on a completed record) marks it Replaced and creates an editable copy on the same work order. The replaced record stays as history.
 - Print produces the A4 landscape PDF in the paper layout, in the language of the person who filled it in.
 - The wagon gets a "Wheelset records" tab with all records for that serial number.

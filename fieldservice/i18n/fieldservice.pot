@@ -3392,3 +3392,26 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:fieldservice.fsm_person_form
 msgid "x"
 msgstr ""
+
+#. module: fieldservice
+#. odoo-javascript
+#: code:addons/fieldservice/static/src/xml/wheelset_grid_field.xml:0
+msgid "Coil spring"
+msgstr ""
+
+#. module: fieldservice
+#. odoo-javascript
+#: code:addons/fieldservice/static/src/xml/wheelset_grid_field.xml:0
+msgid "Leaf spring"
+msgstr ""
+
+#. module: fieldservice
+#. odoo-javascript
+#: code:addons/fieldservice/static/src/xml/wheelset_grid_field.xml:0
+msgid "Y = leaf spring, B = coil spring"
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_equipment_wheelset__y_b
+msgid "Y = leaf spring, B = coil spring."
+msgstr ""

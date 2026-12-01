@@ -18,6 +18,8 @@
                 .o_wsr .noborder td { border: none; }
                 .o_wsr .warn { border: 2px solid #c00; color: #c00; padding: 4px; margin-top: 4px; }
                 .o_wsr .rows td { height: 16px; }
+                .o_wsr .rows .val { font-size: 8.5pt; }
+                .o_wsr .rows th { font-size: 7pt; }
                 .o_wsr .mt { margin-top: 4px; }
             </style>
             <!-- Title block -->
@@ -66,24 +68,30 @@
             <table class="mt rows">
                 <thead>
                     <tr>
-                        <th style="width: 3%;">Pos.</th>
-                        <th style="width: 6%;">Keeper marking</th>
-                        <th style="width: 5%;">Type</th>
-                        <th style="width: 8%;">Wheelset no.</th>
-                        <th style="width: 6%;">Axle box / Bearing</th>
-                        <th style="width: 5%;">Mounting</th>
-                        <th style="width: 8%;">IS2/IS3 (mm/yy) + place, other IS</th>
-                        <th style="width: 5%;">Out-of-round (mm)</th>
-                        <th style="width: 5%;">White stripe?</th>
-                        <th style="width: 4%;">Ton</th>
-                        <th style="width: 9%;">Damage / remark</th>
-                        <th style="width: 5%;">Diam. (mm)</th>
-                        <th style="width: 7%;">Back-to-back (mm)</th>
-                        <th style="width: 6%;">Flange gauge (mm) E1+Eb1+Eb2</th>
-                        <th style="width: 5%;">Width (mm)</th>
-                        <th style="width: 4%;">qR (mm)</th>
-                        <th style="width: 4%;">Eb (thickness) (mm)</th>
-                        <th style="width: 5%;">Eh (height) (mm)</th>
+                        <th style="width: 2.5%;">Pos.</th>
+                        <th style="width: 5%;">Keeper marking</th>
+                        <th style="width: 4%;">Type</th>
+                        <th style="width: 7%;">Wheelset no.</th>
+                        <th style="width: 5%;">Axle box / Bearing</th>
+                        <th style="width: 4%;">Mounting</th>
+                        <th style="width: 7%;">IS2/IS3 (mm/yy) + place, other IS</th>
+                        <th style="width: 4%;">Out-of-round (mm)</th>
+                        <th style="width: 3.5%;">White stripe?</th>
+                        <th style="width: 3.5%;">Ton</th>
+                        <th style="width: 7%;">Damage / remark</th>
+                        <th style="width: 4%;">Diam. (mm)</th>
+                        <th style="width: 5%;">Back-to-back (mm)</th>
+                        <th style="width: 4.5%;">Flange gauge (mm) E1+Eb1+Eb2</th>
+                        <th style="width: 4%;">Width (mm)</th>
+                        <th style="width: 3.5%;">qR (mm)</th>
+                        <th style="width: 3.5%;">Eb (thickness) (mm)</th>
+                        <th style="width: 3.5%;">Eh (height) (mm)</th>
+                        <th style="width: 3.5%;">IS1 date</th>
+                        <th style="width: 3.5%;">Workshop IS1</th>
+                        <th style="width: 3.5%;">IL date</th>
+                        <th style="width: 3.5%;">Workshop IL</th>
+                        <th style="width: 3%;">Fault class</th>
+                        <th style="width: 2.5%;">Grease</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -96,7 +104,7 @@
                             <td class="val" rowspan="2" t-out="l.bearing or ''"/>
                             <td class="val" rowspan="2" t-out="l.mounting_date or ''"/>
                             <td class="val" rowspan="2">
-                                <t t-out="l.is_date or ''"/><br/><t t-out="l.is_place or ''"/>
+                                <t t-if="l.is_type"><t t-out="l.report_value('is_type')"/> </t><t t-out="l.is_date or ''"/><br/><t t-out="l.is_place or ''"/>
                             </td>
                             <td class="val r" rowspan="2" t-out="l.report_value('out_of_round')"/>
                             <td class="val c" rowspan="2" t-out="l.report_value('white_stripe')"/>
@@ -116,6 +124,12 @@
                             <td class="val r" t-out="l.report_value('qr_1')"/>
                             <td class="val r" t-out="l.report_value('eb_1')"/>
                             <td class="val r" t-out="l.report_value('eh_1')"/>
+                            <td class="val" rowspan="2" t-out="l.is1_date or ''"/>
+                            <td class="val" rowspan="2" t-out="l.is1_place or ''"/>
+                            <td class="val" rowspan="2" t-out="l.il_date or ''"/>
+                            <td class="val" rowspan="2" t-out="l.il_place or ''"/>
+                            <td class="val c" rowspan="2" t-out="l.fault_class or ''"/>
+                            <td class="val c" rowspan="2" t-out="l.grease or ''"/>
                         </tr>
                         <tr class="sub">
                             <td class="val r" t-out="l.report_value('width_2')"/>

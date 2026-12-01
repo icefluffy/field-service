@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 17:14+0000\n"
-"PO-Revision-Date: 2026-11-23 17:14+0000\n"
+"POT-Creation-Date: 2026-12-01 17:09+0000\n"
+"PO-Revision-Date: 2026-12-01 17:09+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -189,8 +189,15 @@ msgstr ""
 #. module: fieldservice_wheelset_report
 #: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_form
 msgid ""
-"After completing, the record is locked and number, type and ton are copied "
-"to the wagon. Continue?"
+"After completing, the record is locked and number, type, ton and Y/B are "
+"copied to the wagon. Continue?"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report__revision_text
+msgid ""
+"As written in the wagon's revision frame, e.g. 9R-AP-29.06.20. Shared with "
+"the wagon and its other forms; the wagon's revision date is taken from it."
 msgstr ""
 
 #. module: fieldservice_wheelset_report
@@ -365,6 +372,11 @@ msgid "D"
 msgstr ""
 
 #. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_line_form
+msgid "D2, S3, S4, F3"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
 #: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.report_wheelset_report_document
 msgid "Damage / remark"
 msgstr ""
@@ -425,8 +437,18 @@ msgid "Dossier inspection"
 msgstr ""
 
 #. module: fieldservice_wheelset_report
+#: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report__inspection_id
+msgid "Dossier inspection line"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
 #: model:ir.model.fields.selection,name:fieldservice_wheelset_report.selection__fsm_wheelset_report__load_regime__e
 msgid "E"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report__uic_type
+msgid "E.g. 6910B0. Shared with the wagon and its other forms."
 msgstr ""
 
 #. module: fieldservice_wheelset_report
@@ -500,8 +522,26 @@ msgid "Eh flange height wheel 2 (mm)"
 msgstr ""
 
 #. module: fieldservice_wheelset_report
+#: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report__date
+msgid ""
+"Execution date. Left empty, it is set to the day the record is completed."
+msgstr ""
+
+#. module: fieldservice_wheelset_report
 #: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.report_wheelset_report_document
 msgid "FG04-01_03-01.01"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report_line__fault_class
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.report_wheelset_report_document
+msgid "Fault class"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report_line__fault_class
+msgid ""
+"Fault class marked on the axle (W0, W1, W2, F1 or F2) and special markings."
 msgstr ""
 
 #. module: fieldservice_wheelset_report
@@ -562,6 +602,17 @@ msgid "Font awesome icon e.g. fa-tasks"
 msgstr ""
 
 #. module: fieldservice_wheelset_report
+#: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report_line__grease
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.report_wheelset_report_document
+msgid "Grease"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report_line__grease
+msgid "Grease used, e.g. D2, S3, S4, F3."
+msgstr ""
+
+#. module: fieldservice_wheelset_report
 #: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_search
 msgid "Group By"
 msgstr ""
@@ -578,8 +629,69 @@ msgid "ID"
 msgstr ""
 
 #. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_form
+msgid "IL"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.report_wheelset_report_document
+msgid "IL date"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report_line__il_date
+msgid "IL date (mm/yy)"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report_line__il_place
+msgid "IL workshop"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report_line__il_date
+msgid ""
+"IL: no revision date. Can occur together with IS1 (IS1+IL) or on its own."
+msgstr ""
+
+#. module: fieldservice_wheelset_report
 #: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report_line__is_place
 msgid "IS place / other IS"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_form
+msgid "IS1"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_line_form
+msgid "IS1 and IL"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.report_wheelset_report_document
+msgid "IS1 date"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report_line__is1_date
+msgid "IS1 date (mm/yy)"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report_line__is1_place
+msgid "IS1 workshop"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields.selection,name:fieldservice_wheelset_report.selection__fsm_wheelset_report_line__is_type__is2
+msgid "IS2"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report_line__is_type
+msgid "IS2 / IS3"
 msgstr ""
 
 #. module: fieldservice_wheelset_report
@@ -590,6 +702,11 @@ msgstr ""
 #. module: fieldservice_wheelset_report
 #: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.report_wheelset_report_document
 msgid "IS2/IS3 (mm/yy) + place, other IS"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields.selection,name:fieldservice_wheelset_report.selection__fsm_wheelset_report_line__is_type__is3
+msgid "IS3"
 msgstr ""
 
 #. module: fieldservice_wheelset_report
@@ -616,6 +733,13 @@ msgstr ""
 #. module: fieldservice_wheelset_report
 #: model:ir.model.fields.selection,name:fieldservice_wheelset_report.selection__fsm_wheelset_report__state__progress
 msgid "In progress"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report__uic
+msgid ""
+"Including the customer series, e.g. Sgns 107. Shared with the wagon's UIC "
+"code and its other forms."
 msgstr ""
 
 #. module: fieldservice_wheelset_report
@@ -679,6 +803,11 @@ msgstr ""
 #. module: fieldservice_wheelset_report
 #: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_form
 msgid "MW0069 / MW0007 / ..."
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_line_form
+msgid "Markings"
 msgstr ""
 
 #. module: fieldservice_wheelset_report
@@ -866,6 +995,11 @@ msgid "Print"
 msgstr ""
 
 #. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_form
+msgid "Print preview"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
 #: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report__product_id
 msgid "Product"
 msgstr ""
@@ -971,6 +1105,16 @@ msgstr ""
 #. odoo-python
 #: code:addons/fieldservice_wheelset_report/models/wheelset_report.py:0
 msgid "Select a wagon on work order %s before entering wheelsets."
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_form
+msgid "Set on completion"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report__tare_kg
+msgid "Shared with the wagon's tare and its other forms."
 msgstr ""
 
 #. module: fieldservice_wheelset_report
@@ -1094,6 +1238,11 @@ msgid "VTA?"
 msgstr ""
 
 #. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_line_form
+msgid "W0, W1, W2, F1, F2"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
 #: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report__equipment_id
 #: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_form
 #: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_search
@@ -1107,9 +1256,13 @@ msgid "Wagon number"
 msgstr ""
 
 #. module: fieldservice_wheelset_report
-#: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report__revision_text
 #: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.report_wheelset_report_document
 msgid "Wagon revision date"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report__revision_text
+msgid "Wagon revision frame"
 msgstr ""
 
 #. module: fieldservice_wheelset_report
@@ -1135,12 +1288,12 @@ msgstr ""
 
 #. module: fieldservice_wheelset_report
 #: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_line_form
-msgid "Wheel 1"
+msgid "Wheel disc 1"
 msgstr ""
 
 #. module: fieldservice_wheelset_report
 #: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_line_form
-msgid "Wheel 2"
+msgid "Wheel disc 2"
 msgstr ""
 
 #. module: fieldservice_wheelset_report
@@ -1214,6 +1367,13 @@ msgid "Wheelsets"
 msgstr ""
 
 #. module: fieldservice_wheelset_report
+#: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report_line__is_type
+msgid ""
+"Which revision the IS2/IS3 date is for: the plate shows a 2 or a 3. With an "
+"IS3 the wheel discs were also replaced."
+msgstr ""
+
+#. module: fieldservice_wheelset_report
 #: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report_line__white_stripe
 #: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.report_wheelset_report_document
 msgid "White stripe?"
@@ -1243,6 +1403,28 @@ msgstr ""
 #. odoo-python
 #: code:addons/fieldservice_wheelset_report/models/wheelset_report.py:0
 msgid "Work order %s already has a wheelset record."
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_form
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.report_wheelset_report_document
+msgid "Workshop IL"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_form
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.report_wheelset_report_document
+msgid "Workshop IS1"
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report_line__il_place
+msgid "Workshop that performed the IL."
+msgstr ""
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report_line__is1_place
+msgid "Workshop that performed the IS1."
 msgstr ""
 
 #. module: fieldservice_wheelset_report
@@ -1288,43 +1470,4 @@ msgstr ""
 #. module: fieldservice_wheelset_report
 #: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.report_wheelset_report_document
 msgid "t"
-msgstr ""
-
-#. module: fieldservice_wheelset_report
-#: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report__inspection_id
-msgid "Dossier inspection line"
-msgstr ""
-
-#. module: fieldservice_wheelset_report
-#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_form
-msgid "Print preview"
-msgstr ""
-
-#. module: fieldservice_wheelset_report
-#: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report__revision_text
-msgid "Wagon revision frame"
-msgstr ""
-
-#. module: fieldservice_wheelset_report
-#: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report__revision_text
-msgid ""
-"As written in the wagon's revision frame, e.g. 9R-AP-29.06.20. Shared with "
-"the wagon and its other forms; the wagon's revision date is taken from it."
-msgstr ""
-
-#. module: fieldservice_wheelset_report
-#: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report__tare_kg
-msgid "Shared with the wagon's tare and its other forms."
-msgstr ""
-
-#. module: fieldservice_wheelset_report
-#: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report__uic
-msgid ""
-"Including the customer series, e.g. Sgns 107. Shared with the wagon's UIC "
-"code and its other forms."
-msgstr ""
-
-#. module: fieldservice_wheelset_report
-#: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report__uic_type
-msgid "E.g. 6910B0. Shared with the wagon and its other forms."
 msgstr ""

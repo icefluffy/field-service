@@ -9,8 +9,7 @@
                         <th>Number</th>
                         <th>Type</th>
                         <th>Ton</th>
-                        <th>Y/B</th>
-                        <th>*</th>
+                        <th title="Y = leaf spring, B = coil spring">Y/B</th>
                         <th>Last input date</th>
                         <th>New input date</th>
                     </tr>
@@ -22,8 +21,7 @@
                             <td><input type="text" class="form-control form-control-sm" t-att-value="value(row, 'serial_number')" t-on-input="(ev) => updateCell(row, 'serial_number', ev.target.value)"/></td>
                             <td><input type="text" class="form-control form-control-sm" t-att-value="value(row, 'wheelset_type')" t-on-input="(ev) => updateCell(row, 'wheelset_type', ev.target.value)"/></td>
                             <td><input type="text" class="form-control form-control-sm" t-att-value="value(row, 'ton')" t-on-input="(ev) => updateCell(row, 'ton', ev.target.value)"/></td>
-                            <td><select class="form-select form-select-sm" t-att-value="value(row, 'y_b')" t-on-change="(ev) => updateCell(row, 'y_b', ev.target.value)"><option value=""> </option><option value="y">Y</option><option value="b">B</option></select></td>
-                            <td><input type="text" class="form-control form-control-sm" t-att-value="value(row, 'markings')" t-on-input="(ev) => updateCell(row, 'markings', ev.target.value)"/></td>
+                            <td><select class="form-select form-select-sm" t-att-value="value(row, 'y_b')" t-on-change="(ev) => updateCell(row, 'y_b', ev.target.value)"><option value=""> </option><option value="y" title="Leaf spring">Y</option><option value="b" title="Coil spring">B</option></select></td>
                             <td>
                                 <t t-if="row.record">
                                     <DateTimeField

@@ -31,6 +31,7 @@ class FSMEquipmentWheelset(models.Model):
             ("b", "B"),
         ],
         string="Y/B",
+        help="Y = leaf spring, B = coil spring.",
     )
 
     markings = fields.Char(string="Markings")

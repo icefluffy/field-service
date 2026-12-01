@@ -1146,7 +1146,6 @@ msgid "Wagon number"
 msgstr "Wagennummer"
 
 #. module: fieldservice_wheelset_report
-#: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report__revision_text
 #: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.report_wheelset_report_document
 msgid "Wagon revision date"
 msgstr "Revisionsdatum Wagen"
@@ -1376,3 +1375,173 @@ msgstr ""
 msgid "E.g. 6910B0. Shared with the wagon and its other forms."
 msgstr ""
 "Z. B. 6910B0. Wird mit dem Wagen und seinen anderen Formularen geteilt."
+
+#. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_form
+msgid ""
+"After completing, the record is locked and number, type, ton and Y/B are "
+"copied to the wagon. Continue?"
+msgstr ""
+"Nach dem Abschließen wird der Datensatz gesperrt und Nummer, Typ, Tonnen und"
+" Y/B werden auf den Wagen übernommen. Fortfahren?"
+
+#. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_line_form
+msgid "D2, S3, S4, F3"
+msgstr "D2, S3, S4, F3"
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report__date
+msgid ""
+"Execution date. Left empty, it is set to the day the record is completed."
+msgstr ""
+"Ausführungsdatum. Leer gelassen, wird der Tag des Abschließens eingetragen."
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report_line__fault_class
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.report_wheelset_report_document
+msgid "Fault class"
+msgstr "Fehlerklasse"
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report_line__fault_class
+msgid ""
+"Fault class marked on the axle (W0, W1, W2, F1 or F2) and special markings."
+msgstr ""
+"Auf der Radsatzwelle markierte Fehlerklasse (W0, W1, W2, F1 oder F2) und "
+"besondere Kennzeichnungen."
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report_line__grease
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.report_wheelset_report_document
+msgid "Grease"
+msgstr "Fett"
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report_line__grease
+msgid "Grease used, e.g. D2, S3, S4, F3."
+msgstr "Verwendetes Fett, z. B. D2, S3, S4, F3."
+
+#. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_form
+msgid "IL"
+msgstr "IL"
+
+#. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.report_wheelset_report_document
+msgid "IL date"
+msgstr "IL-Datum"
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report_line__il_date
+msgid "IL date (mm/yy)"
+msgstr "IL-Datum (MM/JJ)"
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report_line__il_place
+msgid "IL workshop"
+msgstr "Werkstatt IL"
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report_line__il_date
+msgid ""
+"IL: no revision date. Can occur together with IS1 (IS1+IL) or on its own."
+msgstr ""
+"IL: kein Revisionsdatum. Kann zusammen mit IS1 (IS1+IL) oder allein "
+"vorkommen."
+
+#. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_form
+msgid "IS1"
+msgstr "IS1"
+
+#. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_line_form
+msgid "IS1 and IL"
+msgstr "IS1 und IL"
+
+#. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.report_wheelset_report_document
+msgid "IS1 date"
+msgstr "IS1-Datum"
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report_line__is1_date
+msgid "IS1 date (mm/yy)"
+msgstr "IS1-Datum (MM/JJ)"
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report_line__is1_place
+msgid "IS1 workshop"
+msgstr "Werkstatt IS1"
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields.selection,name:fieldservice_wheelset_report.selection__fsm_wheelset_report_line__is_type__is2
+msgid "IS2"
+msgstr "IS2"
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report_line__is_type
+msgid "IS2 / IS3"
+msgstr "IS2 / IS3"
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields.selection,name:fieldservice_wheelset_report.selection__fsm_wheelset_report_line__is_type__is3
+msgid "IS3"
+msgstr "IS3"
+
+#. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_line_form
+msgid "Markings"
+msgstr "Kennzeichnungen"
+
+#. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_form
+msgid "Set on completion"
+msgstr "Beim Abschließen gesetzt"
+
+#. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_line_form
+msgid "W0, W1, W2, F1, F2"
+msgstr "W0, W1, W2, F1, F2"
+
+#. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_line_form
+msgid "Wheel disc 1"
+msgstr "Radscheibe 1"
+
+#. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_line_form
+msgid "Wheel disc 2"
+msgstr "Radscheibe 2"
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report_line__is_type
+msgid ""
+"Which revision the IS2/IS3 date is for: the plate shows a 2 or a 3. With an "
+"IS3 the wheel discs were also replaced."
+msgstr ""
+"Für welche Revision das IS2/IS3-Datum gilt: auf dem Schild steht eine 2 oder"
+" eine 3. Bei einer IS3 wurden auch die Radscheiben ersetzt."
+
+#. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_form
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.report_wheelset_report_document
+msgid "Workshop IL"
+msgstr "Werkst. IL"
+
+#. module: fieldservice_wheelset_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.fsm_wheelset_report_form
+#: model_terms:ir.ui.view,arch_db:fieldservice_wheelset_report.report_wheelset_report_document
+msgid "Workshop IS1"
+msgstr "Werkst. IS1"
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report_line__il_place
+msgid "Workshop that performed the IL."
+msgstr "Werkstatt, die die IL ausgeführt hat."
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report_line__is1_place
+msgid "Workshop that performed the IS1."
+msgstr "Werkstatt, die die IS1 ausgeführt hat."

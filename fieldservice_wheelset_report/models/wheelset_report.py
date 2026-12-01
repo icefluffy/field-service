@@ -15,7 +15,8 @@ OPEN_STATES = ("draft", "progress")
 LOCKED_STATES = ("done", "replaced")
 
 # Header fields that must be filled in before the form can be completed.
-COMPLETION_FIELDS = ["date", "filled_by_id", "instruments"]
+# The date is not asked: it is set to the completion day when it is empty.
+COMPLETION_FIELDS = ["filled_by_id", "instruments"]
 
 # Workflow fields: only set by the buttons, never by normal edits.
 WORKFLOW_FIELDS = {
@@ -40,11 +41,16 @@ MAX_DIAMETER_DIFF_TOTAL = 20.0
 # Fields of a row that are copied to the copy of the row on a correction.
 LINE_COPY_FIELDS = [
     "position", "holder_mark", "wheelset_type", "wheelset_number", "bearing",
-    "mounting_date", "is_date", "is_place", "out_of_round", "white_stripe",
+    "mounting_date", "is_type", "is_date", "is_place", "out_of_round", "white_stripe",
     "ton", "damage_code_ids", "damage_note", "diameter",
     "gauge_1", "gauge_2", "gauge_3", "track_gauge",
     "width_1", "width_2", "qr_1", "qr_2", "eb_1", "eb_2", "eh_1", "eh_2",
+    "is1_date", "is1_place", "il_date", "il_place", "fault_class", "grease",
 ]
+
+# Spring type on the form -> Y/B on the wagon's Wheelsets tab.
+# Y = leaf spring, B = coil spring.
+SPRING_TO_Y_B = {(True, False): "y", (False, True): "b"}
 
 
 def _to_float(value):
@@ -162,7 +168,10 @@ class FsmWheelsetReport(models.Model):
         "res.users", string="Filled in by",
         default=lambda self: self.env.user,
     )
-    date = fields.Date(default=fields.Date.context_today)
+    date = fields.Date(
+        help="Execution date. Left empty, it is set to the day the record "
+        "is completed.",
+    )
     tare_kg = fields.Float(
         string="Tare (kg)", digits=(16, 0),
         compute="_compute_wagon_data", inverse="_inverse_wagon_data",
@@ -522,11 +531,14 @@ class FsmWheelsetReport(models.Model):
                     _("Fill in these fields before completing the record:\n%s")
                     % "\n".join("- %s" % item for item in missing)
                 )
-            report._workflow_write({
+            vals = {
                 "state": "done",
                 "completed_by_id": self.env.user.id,
                 "completed_at": fields.Datetime.now(),
-            })
+            }
+            if not report.date:
+                vals["date"] = fields.Date.context_today(report)
+            report._workflow_write(vals)
             report._copy_to_wagon()
             line = report.inspection_id
             if line and line.dossier_id.state not in ("closed", "cancelled"):
@@ -543,14 +555,18 @@ class FsmWheelsetReport(models.Model):
         return True
 
     def _copy_to_wagon(self):
-        """Copy number, type and ton of every row to the wagon's Wheelsets tab.
+        """Copy the latest values of every row to the wagon's Wheelsets tab.
 
-        Y/B and markings are not copied. Empty values on the form do not
-        clear values on the wagon.
+        Number, type and ton per row, and Y/B from the spring type of the
+        form (Y = leaf spring, B = coil spring; not set when both or neither
+        are ticked). The input date is the date of the record, i.e. the
+        completion day unless another date was entered. Empty values on the
+        form do not clear values on the wagon.
         """
         self.ensure_one()
         wheelset_model = self.env["fsm.equipment.wheelset"]
         existing = {w.position: w for w in self.equipment_id.wheelset_ids}
+        y_b = SPRING_TO_Y_B.get((bool(self.leaf_spring), bool(self.coil_spring)))
         for line in self.line_ids:
             vals = {}
             if line.wheelset_number:
@@ -561,6 +577,8 @@ class FsmWheelsetReport(models.Model):
                 vals["ton"] = _format_number(line.ton)
             if not vals:
                 continue
+            if y_b:
+                vals["y_b"] = y_b
             vals["new_input_date"] = self.date or fields.Date.context_today(self)
             wheelset = existing.get(line.position)
             if wheelset:
@@ -653,8 +671,33 @@ class FsmWheelsetReportLine(models.Model):
     wheelset_number = fields.Char(string="Wheelset no.")
     bearing = fields.Char(string="Axle box / Bearing")
     mounting_date = fields.Char(string="Mounting", help="mm/yy")
+    is_type = fields.Selection(
+        [("is2", "IS2"), ("is3", "IS3")], string="IS2 / IS3",
+        help="Which revision the IS2/IS3 date is for: the plate shows a 2 "
+        "or a 3. With an IS3 the wheel discs were also replaced.",
+    )
     is_date = fields.Char(string="IS2/IS3 (mm/yy)")
     is_place = fields.Char(string="IS place / other IS")
+    is1_date = fields.Char(string="IS1 date (mm/yy)")
+    is1_place = fields.Char(
+        string="IS1 workshop", help="Workshop that performed the IS1.",
+    )
+    il_date = fields.Char(
+        string="IL date (mm/yy)",
+        help="IL: no revision date. Can occur together with IS1 (IS1+IL) "
+        "or on its own.",
+    )
+    il_place = fields.Char(
+        string="IL workshop", help="Workshop that performed the IL.",
+    )
+    fault_class = fields.Char(
+        string="Fault class",
+        help="Fault class marked on the axle (W0, W1, W2, F1 or F2) and "
+        "special markings.",
+    )
+    grease = fields.Char(
+        string="Grease", help="Grease used, e.g. D2, S3, S4, F3.",
+    )
     out_of_round = fields.Float(string="Out-of-round (mm)", digits=(16, 2))
     white_stripe = fields.Selection(YES_NO, string="White stripe?")
     ton = fields.Float(string="Ton", digits=(16, 1))

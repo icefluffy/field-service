@@ -1416,10 +1416,15 @@ msgstr "Wenn aktiviert, erfordern neue Nachrichten Ihre Aufmerksamkeit."
 
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_equipment__message_has_error
+#: model:ir.model.fields,help:fieldservice.field_fsm_equipment__message_has_sms_error
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__message_has_error
+#: model:ir.model.fields,help:fieldservice.field_fsm_location__message_has_sms_error
 #: model:ir.model.fields,help:fieldservice.field_fsm_order__message_has_error
+#: model:ir.model.fields,help:fieldservice.field_fsm_order__message_has_sms_error
 #: model:ir.model.fields,help:fieldservice.field_fsm_person__message_has_error
+#: model:ir.model.fields,help:fieldservice.field_fsm_person__message_has_sms_error
 #: model:ir.model.fields,help:fieldservice.field_fsm_team__message_has_error
+#: model:ir.model.fields,help:fieldservice.field_fsm_team__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "Wenn aktiviert, haben einige Nachrichten einen Zustellfehler."
 
@@ -3483,3 +3488,26 @@ msgstr "Mitarbeiterphase 2"
 #: model:fsm.stage,name:fieldservice.worker_stage_3
 msgid "Worker Stage 3"
 msgstr "Mitarbeiterphase 3"
+
+#. module: fieldservice
+#. odoo-javascript
+#: code:addons/fieldservice/static/src/xml/wheelset_grid_field.xml:0
+msgid "Coil spring"
+msgstr "Schraubenfeder"
+
+#. module: fieldservice
+#. odoo-javascript
+#: code:addons/fieldservice/static/src/xml/wheelset_grid_field.xml:0
+msgid "Leaf spring"
+msgstr "Blattfeder"
+
+#. module: fieldservice
+#. odoo-javascript
+#: code:addons/fieldservice/static/src/xml/wheelset_grid_field.xml:0
+msgid "Y = leaf spring, B = coil spring"
+msgstr "Y = Blattfeder, B = Schraubenfeder"
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_equipment_wheelset__y_b
+msgid "Y = leaf spring, B = coil spring."
+msgstr "Y = Blattfeder, B = Schraubenfeder."

@@ -15,6 +15,7 @@
                         <field name="wheelset_number"/>
                         <field name="bearing"/>
                         <field name="mounting_date" placeholder="mm/yy"/>
+                        <field name="is_type" widget="radio" options="{'horizontal': true}"/>
                         <field name="is_date" placeholder="mm/yy"/>
                         <field name="is_place"/>
                     </group>
@@ -37,17 +38,29 @@
                     <group/>
                 </group>
                 <group>
-                    <group string="Wheel 1">
+                    <group string="Wheel disc 1">
                         <field name="width_1" string="Rim width (mm)"/>
                         <field name="qr_1" string="qR (mm)"/>
                         <field name="eb_1" string="Eb flange thickness (mm)"/>
                         <field name="eh_1" string="Eh flange height (mm)"/>
                     </group>
-                    <group string="Wheel 2">
+                    <group string="Wheel disc 2">
                         <field name="width_2" string="Rim width (mm)"/>
                         <field name="qr_2" string="qR (mm)"/>
                         <field name="eb_2" string="Eb flange thickness (mm)"/>
                         <field name="eh_2" string="Eh flange height (mm)"/>
+                    </group>
+                </group>
+                <group>
+                    <group string="IS1 and IL">
+                        <field name="is1_date" placeholder="mm/yy"/>
+                        <field name="is1_place"/>
+                        <field name="il_date" placeholder="mm/yy"/>
+                        <field name="il_place"/>
+                    </group>
+                    <group string="Markings">
+                        <field name="fault_class" placeholder="W0, W1, W2, F1, F2"/>
+                        <field name="grease" placeholder="D2, S3, S4, F3"/>
                     </group>
                 </group>
             </form>
@@ -62,7 +75,7 @@
                 <header>
                     <button name="action_complete" string="Complete" type="object"
                             class="btn-primary" invisible="state not in ('draft', 'progress')"
-                            confirm="After completing, the record is locked and number, type and ton are copied to the wagon. Continue?"/>
+                            confirm="After completing, the record is locked and number, type, ton and Y/B are copied to the wagon. Continue?"/>
                     <button name="action_correct" string="Correct" type="object"
                             invisible="state != 'done'"
                             confirm="A new, editable copy is made and this record is marked Replaced. Continue?"/>
@@ -104,7 +117,7 @@
                             <field name="wagon_number" readonly="state in ('done', 'replaced')"/>
                             <field name="revision_text" readonly="state in ('done', 'replaced')"/>
                             <field name="filled_by_id" readonly="state in ('done', 'replaced')"/>
-                            <field name="date" readonly="state in ('done', 'replaced')"/>
+                            <field name="date" readonly="state in ('done', 'replaced')" placeholder="Set on completion"/>
                             <field name="tare_kg" readonly="state in ('done', 'replaced')"/>
                         </group>
                         <group>
@@ -128,6 +141,7 @@
                             <field name="wheelset_number"/>
                             <field name="bearing"/>
                             <field name="mounting_date" optional="show"/>
+                            <field name="is_type"/>
                             <field name="is_date"/>
                             <field name="is_place"/>
                             <field name="out_of_round" optional="show"/>
@@ -148,6 +162,12 @@
                             <field name="eb_2" string="Eb 2" optional="show"/>
                             <field name="eh_1" string="Eh 1" optional="show"/>
                             <field name="eh_2" string="Eh 2" optional="show"/>
+                            <field name="is1_date" string="IS1" optional="show"/>
+                            <field name="is1_place" string="Workshop IS1" optional="show"/>
+                            <field name="il_date" string="IL" optional="show"/>
+                            <field name="il_place" string="Workshop IL" optional="show"/>
+                            <field name="fault_class" optional="show"/>
+                            <field name="grease" optional="show"/>
                         </list>
                         <kanban>
                             <field name="position"/>
@@ -199,7 +219,7 @@
                     <div class="mt-4 mb-2" invisible="state not in ('draft', 'progress')">
                         <button name="action_complete" string="Complete" type="object"
                                 class="btn btn-primary btn-lg w-100"
-                                confirm="After completing, the record is locked and number, type and ton are copied to the wagon. Continue?"/>
+                                confirm="After completing, the record is locked and number, type, ton and Y/B are copied to the wagon. Continue?"/>
                     </div>
                 </sheet>
                 <chatter/>

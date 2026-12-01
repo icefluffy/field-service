@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fsm_equipment_form_keeper_code" model="ir.ui.view">
+        <field name="name">fsm.equipment.form.keeper.code</field>
+        <field name="model">fsm.equipment</field>
+        <field name="inherit_id" ref="fieldservice.fsm_equipment_form_view"/>
+        <field name="arch" type="xml">
+            <field name="managed_by_id" position="after">
+                <field name="keeper_code_id"
+                       options="{'no_quick_create': True}"
+                       context="{'default_partner_id': managed_by_id}"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="fsm_equipment_search_keeper_code" model="ir.ui.view">
+        <field name="name">fsm.equipment.search.keeper.code</field>
+        <field name="model">fsm.equipment</field>
+        <field name="inherit_id" ref="fieldservice.fsm_equipment_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="keeper_code_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

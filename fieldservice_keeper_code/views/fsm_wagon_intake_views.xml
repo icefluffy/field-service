@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="intake_form_keeper_code" model="ir.ui.view">
+        <field name="name">fsm.wagon.intake.form.keeper.code</field>
+        <field name="model">fsm.wagon.intake</field>
+        <field name="inherit_id" ref="fieldservice_dossier_wagon_intake.intake_form"/>
+        <field name="arch" type="xml">
+            <field name="keeper_id" position="before">
+                <field name="keeper_code_id"
+                       readonly="state not in ('draft','progress')"
+                       options="{'no_quick_create': True}"
+                       context="{'default_partner_id': keeper_id}"/>
+            </field>
+        </field>
+    </record>
+</odoo>
