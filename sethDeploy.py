@@ -22,10 +22,35 @@ import sys
 import tempfile
 import xmlrpc.client
 
-URL = "http://localhost:8069"
-DB = "DBNAME"
-USER = "USERNAME"
-PASSWORD = "PASSWORD"
+# Login settings live outside this script, so a new copy from GitHub never
+# overwrites them. Create once on the server (chmod 600):
+#   /mnt/.fsmdeploy/settings.json
+#   {"db": "20260921", "user": "vanherck.s", "password": "...",
+#    "url": "http://localhost:8069"}
+# Leave "password" empty to be asked for it. Environment variables FSM_DB,
+# FSM_USER, FSM_PASSWORD and FSM_URL override the file.
+SETTINGS = Path(os.environ.get("FSM_SETTINGS", "/mnt/.fsmdeploy/settings.json"))
+
+
+def _settings():
+    values = {}
+    if SETTINGS.is_file():
+        try:
+            values = json.loads(SETTINGS.read_text())
+        except ValueError as exc:
+            raise SystemExit(f"ERROR: {SETTINGS} is not valid JSON: {exc}")
+    for key in ("url", "db", "user", "password"):
+        env = os.environ.get("FSM_" + key.upper())
+        if env is not None:
+            values[key] = env
+    return values
+
+
+_S = _settings()
+URL = _S.get("url") or "http://localhost:8069"
+DB = _S.get("db", "")
+USER = _S.get("user", "")
+PASSWORD = _S.get("password", "")
 
 BRANCH = os.environ.get("FSM_BRANCH", "")
 # Repositories whose installed modules are deployed. Module names must be
@@ -358,6 +383,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prepare", action="store_true", help="Fetch GitHub and stage changed installed modules")
     args = parser.parse_args()
+    if not DB or not USER:
+        raise RuntimeError(
+            f"Database and user are not set. Create {SETTINGS} with "
+            '{"db": "...", "user": "...", "password": "..."} (see the top of this script)'
+        )
     STATE.mkdir(parents=True, exist_ok=True)
     ADDONS.mkdir(parents=True, exist_ok=True)
     with (STATE / "lock").open("a") as lock:
