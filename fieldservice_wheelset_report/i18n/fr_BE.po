@@ -310,6 +310,7 @@ msgstr "Contrôler la différence de diamètre (HUPAC / Mercitalia)"
 
 #. module: fieldservice_wheelset_report
 #: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report__coil_spring
+#: model:ir.model.fields.selection,name:fieldservice_wheelset_report.selection__fsm_wheelset_report__spring_type__coil
 msgid "Coil spring"
 msgstr "Ressort hélicoïdal"
 
@@ -667,6 +668,7 @@ msgstr "Dernière mise à jour le"
 
 #. module: fieldservice_wheelset_report
 #: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report__leaf_spring
+#: model:ir.model.fields.selection,name:fieldservice_wheelset_report.selection__fsm_wheelset_report__spring_type__leaf
 msgid "Leaf spring"
 msgstr "Ressort à lames"
 
@@ -1540,3 +1542,15 @@ msgstr "Atelier qui a effectué l'IL."
 #: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report_line__is1_place
 msgid "Workshop that performed the IS1."
 msgstr "Atelier qui a effectué l'IS1."
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report__spring_type
+msgid "Leaf spring = Y, coil spring = B on the wagon's Wheelsets tab."
+msgstr ""
+"Ressort à lames = Y, ressort hélicoïdal = B dans l'onglet Essieux montés du "
+"wagon."
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report__spring_type
+msgid "Spring type"
+msgstr "Type de ressort"

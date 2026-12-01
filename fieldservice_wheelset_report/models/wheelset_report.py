@@ -16,7 +16,7 @@ LOCKED_STATES = ("done", "replaced")
 
 # Header fields that must be filled in before the form can be completed.
 # The date is not asked: it is set to the completion day when it is empty.
-COMPLETION_FIELDS = ["filled_by_id", "instruments"]
+COMPLETION_FIELDS = ["filled_by_id", "instruments", "spring_type"]
 
 # Workflow fields: only set by the buttons, never by normal edits.
 WORKFLOW_FIELDS = {
@@ -50,7 +50,7 @@ LINE_COPY_FIELDS = [
 
 # Spring type on the form -> Y/B on the wagon's Wheelsets tab.
 # Y = leaf spring, B = coil spring.
-SPRING_TO_Y_B = {(True, False): "y", (False, True): "b"}
+SPRING_TO_Y_B = {"leaf": "y", "coil": "b"}
 
 
 def _to_float(value):
@@ -199,9 +199,16 @@ class FsmWheelsetReport(models.Model):
     line_120 = fields.Selection(YES_NO, string="120 0-line?")
     # --- footer -----------------------------------------------------------
     instruments = fields.Char(string="Measuring instruments used")
-    leaf_spring = fields.Boolean(string="Leaf spring")
+    # A wagon has either leaf springs (Y) or coil springs (B), never both.
+    spring_type = fields.Selection(
+        [("leaf", "Leaf spring"), ("coil", "Coil spring")],
+        string="Spring type",
+        help="Leaf spring = Y, coil spring = B on the wagon's Wheelsets tab.",
+    )
     leaf_spring_type = fields.Char(string="Leaf spring type (DS)")
-    coil_spring = fields.Boolean(string="Coil spring")
+    # Kept for the print (one box per spring type), derived from spring_type.
+    leaf_spring = fields.Boolean(string="Leaf spring", compute="_compute_springs")
+    coil_spring = fields.Boolean(string="Coil spring", compute="_compute_springs")
     brake_block_type = fields.Selection(
         [
             ("cast_iron", "Cast iron"),
@@ -506,6 +513,12 @@ class FsmWheelsetReport(models.Model):
             ))
         return super().unlink()
 
+    @api.depends("spring_type")
+    def _compute_springs(self):
+        for report in self:
+            report.leaf_spring = report.spring_type == "leaf"
+            report.coil_spring = report.spring_type == "coil"
+
     # ------------------------------------------------------------------
     # workflow
     # ------------------------------------------------------------------
@@ -558,15 +571,14 @@ class FsmWheelsetReport(models.Model):
         """Copy the latest values of every row to the wagon's Wheelsets tab.
 
         Number, type and ton per row, and Y/B from the spring type of the
-        form (Y = leaf spring, B = coil spring; not set when both or neither
-        are ticked). The input date is the date of the record, i.e. the
+        form (Y = leaf spring, B = coil spring). The input date is the date of the record, i.e. the
         completion day unless another date was entered. Empty values on the
         form do not clear values on the wagon.
         """
         self.ensure_one()
         wheelset_model = self.env["fsm.equipment.wheelset"]
         existing = {w.position: w for w in self.equipment_id.wheelset_ids}
-        y_b = SPRING_TO_Y_B.get((bool(self.leaf_spring), bool(self.coil_spring)))
+        y_b = SPRING_TO_Y_B.get(self.spring_type)
         for line in self.line_ids:
             vals = {}
             if line.wheelset_number:

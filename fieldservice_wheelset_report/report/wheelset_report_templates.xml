@@ -147,7 +147,7 @@
                     <td class="o_fsm_hand val" style="width: 30%;" t-out="o.instruments or ''"/>
                     <td style="width: 22%;">
                         <span class="lbl">Leaf spring: </span><span class="o_fsm_hand val" t-out="o.report_value('leaf_spring')"/>
-                        <t t-if="o.leaf_spring_type"> <span class="lbl">type DS: </span><span class="o_fsm_hand val" t-out="o.leaf_spring_type"/></t><br/>
+                        <t t-if="o.leaf_spring and o.leaf_spring_type"> <span class="lbl">type DS: </span><span class="o_fsm_hand val" t-out="o.leaf_spring_type"/></t><br/>
                         <span class="lbl">Coil spring: </span><span class="o_fsm_hand val" t-out="o.report_value('coil_spring')"/>
                     </td>
                     <td style="width: 20%;">

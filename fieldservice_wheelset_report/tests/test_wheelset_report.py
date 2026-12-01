@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 from datetime import date
 
+from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 
 
@@ -25,7 +26,7 @@ class TestWheelsetReport(TransactionCase):
         report = Report.create(Report._prepare_from_order(self.order))
         report.write({
             "instruments": "MW0069",
-            "leaf_spring": True,
+            "spring_type": "leaf",
             "line_ids": [(0, 0, {
                 "position": 1, "wheelset_number": "WS1", "wheelset_type": "A",
                 "ton": 22.5, "is_type": "is3", "is_date": "04.08",
@@ -59,9 +60,18 @@ class TestWheelsetReport(TransactionCase):
 
     def test_y_b_coil_spring(self):
         report = self._report()
-        report.write({"leaf_spring": False, "coil_spring": True})
+        report.write({"spring_type": "coil"})
         report.action_complete()
         self.assertEqual(self.eq.wheelset_ids[:1].y_b, "b")
+
+    def test_spring_type_required_and_exclusive(self):
+        report = self._report()
+        report.spring_type = False
+        with self.assertRaises(UserError):
+            report.action_complete()
+        report.spring_type = "coil"
+        self.assertTrue(report.coil_spring)
+        self.assertFalse(report.leaf_spring)
 
     def test_correction_keeps_new_columns(self):
         report = self._report()

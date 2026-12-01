@@ -192,9 +192,8 @@
                     <group string="Other data">
                         <group>
                             <field name="instruments" readonly="state in ('done', 'replaced')" placeholder="MW0069 / MW0007 / ..."/>
-                            <field name="leaf_spring" readonly="state in ('done', 'replaced')"/>
-                            <field name="leaf_spring_type" readonly="state in ('done', 'replaced')" invisible="not leaf_spring"/>
-                            <field name="coil_spring" readonly="state in ('done', 'replaced')"/>
+                            <field name="spring_type" readonly="state in ('done', 'replaced')" widget="radio" options="{'horizontal': true}"/>
+                            <field name="leaf_spring_type" readonly="state in ('done', 'replaced')" invisible="spring_type != 'leaf'"/>
                             <field name="brake_block_type" readonly="state in ('done', 'replaced')" widget="radio" options="{'horizontal': true}"/>
                             <field name="vta" readonly="state in ('done', 'replaced')" widget="radio" options="{'horizontal': true}"/>
                             <field name="bracket_weld" readonly="state in ('done', 'replaced')" widget="radio" options="{'horizontal': true}"/>

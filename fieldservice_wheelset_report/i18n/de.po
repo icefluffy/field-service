@@ -311,6 +311,7 @@ msgstr "Durchmesserunterschied prüfen (HUPAC / Mercitalia)"
 
 #. module: fieldservice_wheelset_report
 #: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report__coil_spring
+#: model:ir.model.fields.selection,name:fieldservice_wheelset_report.selection__fsm_wheelset_report__spring_type__coil
 msgid "Coil spring"
 msgstr "Schraubenfeder"
 
@@ -669,6 +670,7 @@ msgstr "Zuletzt aktualisiert am"
 
 #. module: fieldservice_wheelset_report
 #: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report__leaf_spring
+#: model:ir.model.fields.selection,name:fieldservice_wheelset_report.selection__fsm_wheelset_report__spring_type__leaf
 msgid "Leaf spring"
 msgstr "Blattfeder"
 
@@ -1545,3 +1547,13 @@ msgstr "Werkstatt, die die IL ausgeführt hat."
 #: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report_line__is1_place
 msgid "Workshop that performed the IS1."
 msgstr "Werkstatt, die die IS1 ausgeführt hat."
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,help:fieldservice_wheelset_report.field_fsm_wheelset_report__spring_type
+msgid "Leaf spring = Y, coil spring = B on the wagon's Wheelsets tab."
+msgstr "Blattfeder = Y, Schraubenfeder = B im Reiter Radsätze des Wagens."
+
+#. module: fieldservice_wheelset_report
+#: model:ir.model.fields,field_description:fieldservice_wheelset_report.field_fsm_wheelset_report__spring_type
+msgid "Spring type"
+msgstr "Federart"
