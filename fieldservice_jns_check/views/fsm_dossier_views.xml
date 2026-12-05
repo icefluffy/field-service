@@ -5,12 +5,18 @@
         <field name="model">fsm.dossier</field>
         <field name="inherit_id" ref="fieldservice_dossier.fsm_dossier_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='inspection_ids']/list/field[@name='note']" position="after">
+            <!-- Helper fields and the layout column go before the first
+                 button, and every button goes right after "Input wheelsets":
+                 consecutive buttons share one column, so the line buttons of
+                 all forms are aligned under each other. -->
+            <xpath expr="//field[@name='inspection_ids']/list/field[@name='is_wheelset_report']" position="before">
                 <field name="is_jns_check" column_invisible="1"/>
                 <field name="jns_check_id" column_invisible="1"/>
                 <field name="jns_form_id" optional="show"
                        invisible="not is_jns_check" required="is_jns_check"
                        options="{'no_create': True, 'no_open': True}"/>
+            </xpath>
+            <xpath expr="//field[@name='inspection_ids']/list/button[@name='action_open_wheelsets']" position="after">
                 <button name="action_open_jns_check"
                         type="object"
                         string="JNS check"

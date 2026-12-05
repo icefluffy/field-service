@@ -18,4 +18,40 @@
             </xpath>
         </field>
     </record>
+
+    <record id="dossier_form_intake_print" model="ir.ui.view">
+        <field name="name">fsm.dossier.form.intake.print</field>
+        <field name="model">fsm.dossier</field>
+        <field name="inherit_id" ref="fieldservice_dossier_wagon_intake.dossier_form_intake"/>
+        <field name="arch" type="xml">
+            <!-- Field before the first button, the print icon right after
+                 "Open Inbound inspection": all line buttons share one column. -->
+            <xpath expr="//field[@name='inspection_ids']/list/field[@name='is_wagon_intake']" position="after">
+                <field name="wagon_intake_id" column_invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='inspection_ids']/list/button[@name='action_open_wagon_intake']" position="after">
+                <button name="action_print_wagon_intake"
+                        type="object"
+                        title="Print preview of the inbound inspection"
+                        icon="fa-print"
+                        invisible="not wagon_intake_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="dossier_inspection_form_intake_print" model="ir.ui.view">
+        <field name="name">fsm.dossier.inspection.form.intake.print</field>
+        <field name="model">fsm.dossier.inspection</field>
+        <field name="inherit_id" ref="fieldservice_dossier_wagon_intake.inspection_form_intake"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_open_wagon_intake']" position="after">
+                <field name="wagon_intake_id" invisible="1"/>
+                <button name="action_print_wagon_intake"
+                        string="Print preview"
+                        type="object"
+                        icon="fa-print"
+                        invisible="not wagon_intake_id"/>
+            </xpath>
+        </field>
+    </record>
 </odoo>

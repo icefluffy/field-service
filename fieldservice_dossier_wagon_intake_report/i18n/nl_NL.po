@@ -78,6 +78,7 @@ msgstr "Handrem"
 
 #. module: fieldservice_dossier_wagon_intake_report
 #: model:ir.actions.report,name:fieldservice_dossier_wagon_intake_report.action_report_wagon_intake
+#: model:ir.model.fields,field_description:fieldservice_dossier_wagon_intake_report.field_fsm_dossier_inspection__wagon_intake_id
 msgid "Inbound inspection"
 msgstr "Ingangskeuring"
 
@@ -137,6 +138,7 @@ msgid "Preventive maintenance signage (PMB, F24, VSP, ...)"
 msgstr "Opschriften preventief onderhoud (PMB, F24, VSP, ...)"
 
 #. module: fieldservice_dossier_wagon_intake_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_dossier_wagon_intake_report.dossier_inspection_form_intake_print
 #: model_terms:ir.ui.view,arch_db:fieldservice_dossier_wagon_intake_report.intake_form_print
 msgid "Print preview"
 msgstr "Afdrukvoorbeeld"
@@ -202,3 +204,23 @@ msgstr "kN"
 #: model_terms:ir.ui.view,arch_db:fieldservice_dossier_wagon_intake_report.report_wagon_intake_document
 msgid "t"
 msgstr "t"
+
+#. module: fieldservice_dossier_wagon_intake_report
+#: model:ir.model,name:fieldservice_dossier_wagon_intake_report.model_fsm_dossier_inspection
+msgid "Dossier Inspection Line"
+msgstr "Dossierinspectieregel"
+
+#. module: fieldservice_dossier_wagon_intake_report
+#: model_terms:ir.ui.view,arch_db:fieldservice_dossier_wagon_intake_report.dossier_form_intake_print
+msgid "Print preview of the inbound inspection"
+msgstr "Afdrukvoorbeeld van de ingangskeuring"
+
+#. module: fieldservice_dossier_wagon_intake_report
+#. odoo-python
+#: code:addons/fieldservice_dossier_wagon_intake_report/models/wagon_intake.py:0
+msgid ""
+"There is no inbound inspection yet. Click 'Open Inbound inspection' to enter"
+" it first."
+msgstr ""
+"Er is nog geen ingangskeuring. Klik eerst op 'Ingangskeuring openen' om ze "
+"in te vullen."

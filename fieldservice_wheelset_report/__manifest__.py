@@ -4,7 +4,7 @@
     "name": "Field Service - Opname Wielstellen",
     "summary": "Wheelset measurement form (FG04-01_03-01.01) per work order, "
     "linked to the wagon and its serial number",
-    "version": "18.0.1.3.0",
+    "version": "18.0.1.4.0",
     "category": "Field Service",
     "author": "Icefluffy, TI-Consulting",
     "website": "https://github.com/icefluffy/field-service",
@@ -23,6 +23,7 @@
         "report/wheelset_report_templates.xml",
         "views/wheelset_report_views.xml",
         "views/fsm_order_views.xml",
+        "views/fsm_dossier_views.xml",
         "views/fsm_equipment_views.xml",
         "views/menus.xml",
     ],

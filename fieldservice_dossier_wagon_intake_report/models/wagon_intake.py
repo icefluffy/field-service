@@ -1,6 +1,7 @@
 # Copyright 2026 TI-Consulting
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
-from odoo import models
+from odoo import _, api, fields, models
+from odoo.exceptions import UserError
 
 from odoo.addons.fieldservice_dossier_wagon_intake.models import load_grid as lgr
 
@@ -85,3 +86,27 @@ class WagonIntake(models.Model):
         left, right = lines[:half], lines[half:]
         empty = self.env["fsm.wagon.intake.line"]
         return [(left[i], right[i] if i < len(right) else empty) for i in range(len(left))]
+
+
+class DossierInspection(models.Model):
+    _inherit = "fsm.dossier.inspection"
+
+    wagon_intake_id = fields.Many2one(
+        "fsm.wagon.intake", string="Inbound inspection",
+        compute="_compute_wagon_intake_id",
+    )
+
+    @api.depends("intake_report_ids")
+    def _compute_wagon_intake_id(self):
+        for line in self:
+            line.wagon_intake_id = line.intake_report_ids[:1]
+
+    def action_print_wagon_intake(self):
+        """Print preview of the inbound inspection of this line."""
+        self.ensure_one()
+        if not self.wagon_intake_id:
+            raise UserError(_(
+                "There is no inbound inspection yet. Click 'Open Inbound "
+                "inspection' to enter it first."
+            ))
+        return self.wagon_intake_id.action_print_preview()

@@ -14,14 +14,25 @@ class FSMOrder(models.Model):
     has_jns_line = fields.Boolean(
         string="Has JNS line", compute="_compute_jns_check_count",
     )
+    jns_check_state = fields.Selection(
+        [("none", "Not started"), ("open", "Open"), ("done", "Completed")],
+        string="JNS check status", compute="_compute_jns_check_count",
+    )
 
-    @api.depends("jns_check_ids", "inspection_ids.type_id")
+    @api.depends("jns_check_ids.state", "inspection_ids.type_id")
     def _compute_jns_check_count(self):
         for order in self:
             order.jns_check_count = len(order.jns_check_ids)
             order.has_jns_line = bool(
                 order.inspection_ids.filtered("is_jns_check")
             ) or bool(order.jns_check_ids)
+            active = order.jns_check_ids.filtered(
+                lambda r: r.state != "replaced"
+            )[:1]
+            order.jns_check_state = (
+                "done" if active.state == "done"
+                else "open" if active else "none"
+            )
 
     def action_open_jns_check(self):
         """Open the active JNS check of this work order, or create it."""

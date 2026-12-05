@@ -236,6 +236,7 @@ msgstr "Valider"
 
 #. module: fieldservice_jns_check
 #: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_check__state__done
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_order__jns_check_state__done
 #: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_form
 #: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_search
 msgid "Completed"
@@ -638,7 +639,6 @@ msgstr "Est un contrôle JNS"
 #: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_dossier_form_jns
 #: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_dossier_inspection_form_jns
 #: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_form
-#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_order_form_jns
 msgid "JNS check"
 msgstr "Contrôle JNS"
 
@@ -706,8 +706,10 @@ msgstr "Essieu du contrôle JNS"
 #. odoo-python
 #: code:addons/fieldservice_jns_check/models/fsm_order.py:0
 #: model:ir.actions.act_window,name:fieldservice_jns_check.action_fsm_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_equipment__jns_check_ids
 #: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_order__jns_check_ids
 #: model:ir.ui.menu,name:fieldservice_jns_check.menu_fsm_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_equipment_form_jns
 #: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_order_form_jns
 msgid "JNS checks"
 msgstr "Contrôles JNS"
@@ -899,6 +901,7 @@ msgstr "Non remplacé"
 
 #. module: fieldservice_jns_check
 #: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_check__state__draft
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_order__jns_check_state__none
 msgid "Not started"
 msgstr "Non commencé"
 
@@ -958,6 +961,7 @@ msgid "Only when the customer (ECM) asks for it or as an extra test."
 msgstr "Uniquement si le client (ECM) l'exige ou comme test supplémentaire."
 
 #. module: fieldservice_jns_check
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_order__jns_check_state__open
 #: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_search
 msgid "Open"
 msgstr "Ouvrir"
@@ -983,7 +987,7 @@ msgid "Pending"
 msgstr "En attente"
 
 #. module: fieldservice_jns_check
-#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__filled_by_id
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__performer_id
 msgid "Performed by"
 msgstr "Effectué par"
 
@@ -1448,3 +1452,35 @@ msgstr "X"
 #: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_form_form
 msgid "lineas, hupac"
 msgstr "lineas, hupac"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__filled_by_id
+msgid "Entered by"
+msgstr "Saisi par"
+
+#. module: fieldservice_jns_check
+#: model:ir.model,name:fieldservice_jns_check.model_fsm_equipment
+msgid "Field Service Equipment"
+msgstr "Équipement Field Service"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_order_form_jns
+msgid "Fill in JNS check"
+msgstr "Remplir le contrôle JNS"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_order_form_jns
+msgid "JNS check done"
+msgstr "Contrôle JNS terminé"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_order__jns_check_state
+msgid "JNS check status"
+msgstr "Statut du contrôle JNS"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_check__performer_id
+msgid "Technician who carried out the check. Proposed from the work order."
+msgstr ""
+"Technicien qui a effectué le contrôle. Proposé à partir de l'ordre de "
+"travail."

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fsm_dossier_form_wheelset_report" model="ir.ui.view">
+        <field name="name">fsm.dossier.form.wheelset.report</field>
+        <field name="model">fsm.dossier</field>
+        <field name="inherit_id" ref="fieldservice_dossier.fsm_dossier_form"/>
+        <field name="arch" type="xml">
+            <!-- Fields before the first button, the print icon right after
+                 "Input wheelsets": all line buttons share one column. -->
+            <xpath expr="//field[@name='inspection_ids']/list/field[@name='is_wheelset_report']" position="before">
+                <field name="wheelset_report_id" column_invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='inspection_ids']/list/button[@name='action_open_wheelsets']" position="after">
+                <button name="action_print_wheelset_report"
+                        type="object"
+                        title="Print preview of the wheelset record"
+                        icon="fa-print"
+                        invisible="not wheelset_report_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="fsm_dossier_inspection_form_wheelset_report" model="ir.ui.view">
+        <field name="name">fsm.dossier.inspection.form.wheelset.report</field>
+        <field name="model">fsm.dossier.inspection</field>
+        <field name="inherit_id" ref="fieldservice_dossier.fsm_dossier_inspection_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_open_wheelsets']" position="after">
+                <field name="wheelset_report_id" invisible="1"/>
+                <button name="action_print_wheelset_report"
+                        string="Print preview"
+                        type="object"
+                        icon="fa-print"
+                        invisible="not wheelset_report_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

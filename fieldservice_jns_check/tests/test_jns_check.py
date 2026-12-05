@@ -34,9 +34,10 @@ class TestJnsCheck(TransactionCase):
         cls.line = env["fsm.dossier.inspection"].create({
             "dossier_id": cls.dossier.id, "type_id": cls.jns_type.id,
         })
+        cls.person = env["fsm.person"].create({"name": "Tech JNS"})
         cls.order = env["fsm.order"].create({
             "location_id": loc.id, "equipment_id": cls.eq.id,
-            "dossier_id": cls.dossier.id,
+            "dossier_id": cls.dossier.id, "person_id": cls.person.id,
         })
         cls.line.order_id = cls.order
         cls.reason = env.ref("fieldservice_jns_check.jns_reason_brake_blocks")
@@ -68,6 +69,10 @@ class TestJnsCheck(TransactionCase):
         self.assertEqual(check.state, "draft")
         self.assertEqual(check.line_ids.mapped("wheelset_number"), ["WS1", "WS2"])
         self.assertEqual(check.form_id, self.line.jns_form_id)
+        # The technician of the work order is the performer.
+        self.assertEqual(check.performer_id, self.person)
+        self.assertEqual(self.order.jns_check_state, "open")
+        self.assertIn(check, self.eq.jns_check_ids)
         # Opening again returns the same record.
         self.assertEqual(self.line.action_open_jns_check()["res_id"], check.id)
 
@@ -79,6 +84,7 @@ class TestJnsCheck(TransactionCase):
         self.assertEqual(check.state, "done")
         self.assertEqual(check.date, date.today())
         self.assertEqual((self.line.work_status, self.line.result), ("done", "passed"))
+        self.assertEqual(self.order.jns_check_state, "done")
         with self.assertRaises(UserError):
             check.note = "locked"
 

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 15:14+0000\n"
-"PO-Revision-Date: 2026-12-05 15:14+0000\n"
+"POT-Creation-Date: 2026-12-05 15:40+0000\n"
+"PO-Revision-Date: 2026-12-05 15:40+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -236,6 +236,7 @@ msgstr ""
 
 #. module: fieldservice_jns_check
 #: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_check__state__done
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_order__jns_check_state__done
 #: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_form
 #: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_search
 msgid "Completed"
@@ -480,13 +481,28 @@ msgid "English"
 msgstr ""
 
 #. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__filled_by_id
+msgid "Entered by"
+msgstr ""
+
+#. module: fieldservice_jns_check
 #: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
 msgid "FG04-01_03-01.03"
 msgstr ""
 
 #. module: fieldservice_jns_check
+#: model:ir.model,name:fieldservice_jns_check.model_fsm_equipment
+msgid "Field Service Equipment"
+msgstr ""
+
+#. module: fieldservice_jns_check
 #: model:ir.model,name:fieldservice_jns_check.model_fsm_order
 msgid "Field Service Order"
+msgstr ""
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_order_form_jns
+msgid "Fill in JNS check"
 msgstr ""
 
 #. module: fieldservice_jns_check
@@ -623,7 +639,6 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_dossier_form_jns
 #: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_dossier_inspection_form_jns
 #: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_form
-#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_order_form_jns
 msgid "JNS check"
 msgstr ""
 
@@ -671,6 +686,11 @@ msgid "JNS check completed: %s."
 msgstr ""
 
 #. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_order_form_jns
+msgid "JNS check done"
+msgstr ""
+
+#. module: fieldservice_jns_check
 #: model:ir.model,name:fieldservice_jns_check.model_fsm_jns_form
 msgid "JNS check print layout"
 msgstr ""
@@ -678,6 +698,11 @@ msgstr ""
 #. module: fieldservice_jns_check
 #: model:ir.model,name:fieldservice_jns_check.model_fsm_jns_reason
 msgid "JNS check reason"
+msgstr ""
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_order__jns_check_state
+msgid "JNS check status"
 msgstr ""
 
 #. module: fieldservice_jns_check
@@ -689,8 +714,10 @@ msgstr ""
 #. odoo-python
 #: code:addons/fieldservice_jns_check/models/fsm_order.py:0
 #: model:ir.actions.act_window,name:fieldservice_jns_check.action_fsm_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_equipment__jns_check_ids
 #: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_order__jns_check_ids
 #: model:ir.ui.menu,name:fieldservice_jns_check.menu_fsm_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_equipment_form_jns
 #: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_order_form_jns
 msgid "JNS checks"
 msgstr ""
@@ -876,6 +903,7 @@ msgstr ""
 
 #. module: fieldservice_jns_check
 #: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_check__state__draft
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_order__jns_check_state__none
 msgid "Not started"
 msgstr ""
 
@@ -935,6 +963,7 @@ msgid "Only when the customer (ECM) asks for it or as an extra test."
 msgstr ""
 
 #. module: fieldservice_jns_check
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_order__jns_check_state__open
 #: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_search
 msgid "Open"
 msgstr ""
@@ -960,7 +989,7 @@ msgid "Pending"
 msgstr ""
 
 #. module: fieldservice_jns_check
-#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__filled_by_id
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__performer_id
 msgid "Performed by"
 msgstr ""
 
@@ -1182,6 +1211,11 @@ msgstr ""
 #. module: fieldservice_jns_check
 #: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_reason__code
 msgid "Technical key, used by the customer layouts (e.g. the MII report)."
+msgstr ""
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_check__performer_id
+msgid "Technician who carried out the check. Proposed from the work order."
 msgstr ""
 
 #. module: fieldservice_jns_check

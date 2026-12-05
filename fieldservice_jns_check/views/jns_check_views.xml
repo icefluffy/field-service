@@ -90,7 +90,8 @@
                         <group>
                             <field name="wagon_number" readonly="state in ('done', 'replaced')"/>
                             <field name="wagon_type" readonly="state in ('done', 'replaced')"/>
-                            <field name="filled_by_id" readonly="state in ('done', 'replaced')"/>
+                            <field name="performer_id" readonly="state in ('done', 'replaced')"
+                                   options="{'no_create': True}"/>
                             <field name="date" readonly="state in ('done', 'replaced')" placeholder="Set on completion"/>
                             <field name="workshop" readonly="state in ('done', 'replaced')"/>
                         </group>
@@ -184,7 +185,7 @@
                 <field name="lot_id" optional="hide"/>
                 <field name="order_id"/>
                 <field name="dossier_id"/>
-                <field name="filled_by_id"/>
+                <field name="performer_id"/>
                 <field name="form_id" optional="show"/>
                 <field name="line_count" string="Wheelsets"/>
                 <field name="result" widget="badge"
@@ -208,7 +209,7 @@
                 <field name="lot_id"/>
                 <field name="order_id"/>
                 <field name="dossier_id"/>
-                <field name="filled_by_id"/>
+                <field name="performer_id"/>
                 <field name="line_ids" string="Wheelset no." filter_domain="[('line_ids.wheelset_number', 'ilike', self)]"/>
                 <filter name="open" string="Open" domain="[('state', 'in', ('draft', 'progress'))]"/>
                 <filter name="done" string="Completed" domain="[('state', '=', 'done')]"/>

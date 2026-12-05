@@ -179,11 +179,14 @@
            ref="fieldservice_dossier.fsm_dossier_form"/>
 
     <field name="arch" type="xml">
-        <xpath expr="//field[@name='inspection_ids']/list"
-               position="inside">
-
+        <!-- Field before the first button, the button right after
+             "Input wheelsets": all line buttons share one column. -->
+        <xpath expr="//field[@name='inspection_ids']/list/field[@name='is_wheelset_report']"
+               position="before">
             <field name="is_wagon_intake" column_invisible="1"/>
-
+        </xpath>
+        <xpath expr="//field[@name='inspection_ids']/list/button[@name='action_open_wheelsets']"
+               position="after">
             <button name="action_open_wagon_intake"
                     type="object"
                     string="Open Inbound inspection"

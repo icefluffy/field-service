@@ -197,8 +197,13 @@ class FsmJnsCheck(models.Model):
     wagon_type = fields.Char(
         string="Wagon type", help="E.g. Sgns 107. Used by some customer layouts.",
     )
+    performer_id = fields.Many2one(
+        "fsm.person", string="Performed by",
+        help="Technician who carried out the check. Proposed from the work order.",
+    )
     filled_by_id = fields.Many2one(
-        "res.users", string="Performed by", default=lambda self: self.env.user,
+        "res.users", string="Entered by", default=lambda self: self.env.user,
+        readonly=True, copy=False,
     )
     date = fields.Date(
         help="Date of the check. Left empty, it is set to the day the record "
@@ -375,6 +380,7 @@ class FsmJnsCheck(models.Model):
             "wagon_number": equipment.lot_id.name or equipment.name,
             "wagon_type": wagon_type and str(wagon_type),
             "filled_by_id": (technician_user or self.env.user).id,
+            "performer_id": order.person_id.id,
             "workshop": (order.company_id or self.env.company).name,
         }
         wheelsets = equipment.wheelset_ids.filtered(
@@ -465,8 +471,8 @@ class FsmJnsCheck(models.Model):
     def _get_missing_info(self):
         self.ensure_one()
         missing = []
-        if not self.filled_by_id:
-            missing.append(self._fields["filled_by_id"]._description_string(self.env))
+        if not self.performer_id:
+            missing.append(self._fields["performer_id"]._description_string(self.env))
         if not self.reason_ids:
             missing.append(self._fields["reason_ids"]._description_string(self.env))
         if not self.line_ids:
@@ -609,7 +615,14 @@ class FsmJnsCheck(models.Model):
 
     def performer_name(self):
         self.ensure_one()
-        return self.filled_by_id.name or ""
+        return self.performer_id.name or ""
+
+    def report_lang(self):
+        """Language of the RSN form: the technician's, else the user's."""
+        self.ensure_one()
+        user = self.performer_id.partner_id.user_ids[:1]
+        return (user.lang or self.performer_id.partner_id.lang
+                or self.filled_by_id.lang or self.env.user.lang)
 
     def iswi_texts(self):
         self.ensure_one()
