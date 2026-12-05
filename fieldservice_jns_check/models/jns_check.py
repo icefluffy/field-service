@@ -487,8 +487,14 @@ class FsmJnsCheck(models.Model):
                 missing.append(_("EC, E1 or E2 of position %s", line.position))
             if not line.result:
                 missing.append(_("OK or Not OK of position %s", line.position))
-            elif line.result == "not_ok" and not line.has_damage():
-                missing.append(_("Damage of position %s (result Not OK)", line.position))
+            elif line.result == "not_ok" and not line.has_damage(types_only=True):
+                # The damage types tick the columns of the customer forms
+                # (IS-WI section C, HUPAC, MII), a GCU code or remark alone
+                # would leave them empty.
+                missing.append(_(
+                    "Damage type side A or B of position %s (result Not OK)",
+                    line.position,
+                ))
             elif line.result == "ok" and line.has_damage(types_only=True):
                 missing.append(_(
                     "Position %s is OK but has damage types: set Not OK or "
@@ -623,6 +629,20 @@ class FsmJnsCheck(models.Model):
         user = self.performer_id.partner_id.user_ids[:1]
         return (user.lang or self.performer_id.partner_id.lang
                 or self.filled_by_id.lang or self.env.user.lang)
+
+    def layout_form(self, report):
+        """Layout record of the printed report (for its logo).
+
+        The chosen layout when it uses this report, otherwise the first
+        layout using it, e.g. when a layout is printed from the Print menu.
+        """
+        self.ensure_one()
+        name = "fieldservice_jns_check.%s" % report
+        if self.form_id.report_id.report_name == name:
+            return self.form_id
+        return self.env["fsm.jns.form"].search(
+            [("report_id.report_name", "=", name)], limit=1
+        )
 
     def iswi_texts(self):
         self.ensure_one()

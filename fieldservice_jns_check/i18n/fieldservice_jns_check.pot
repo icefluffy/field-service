@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 15:40+0000\n"
-"PO-Revision-Date: 2026-12-05 15:40+0000\n"
+"POT-Creation-Date: 2026-12-05 16:05+0000\n"
+"PO-Revision-Date: 2026-12-05 16:05+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -326,12 +326,6 @@ msgid "Damage / remark"
 msgstr ""
 
 #. module: fieldservice_jns_check
-#. odoo-python
-#: code:addons/fieldservice_jns_check/models/jns_check.py:0
-msgid "Damage of position %s (result Not OK)"
-msgstr ""
-
-#. module: fieldservice_jns_check
 #: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check_line__damage_a_ids
 msgid "Damage side A"
 msgstr ""
@@ -344,6 +338,12 @@ msgstr ""
 #. module: fieldservice_jns_check
 #: model:fsm.jns.damage.type,name:fieldservice_jns_check.jns_damage_axle_box
 msgid "Damage to the axle box"
+msgstr ""
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid "Damage type side A or B of position %s (result Not OK)"
 msgstr ""
 
 #. module: fieldservice_jns_check
@@ -807,6 +807,19 @@ msgstr ""
 #. module: fieldservice_jns_check
 #: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__line_count
 msgid "Line Count"
+msgstr ""
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_form__logo
+msgid "Logo"
+msgstr ""
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_form__logo
+msgid ""
+"Logo printed in the header of this customer layout, as on the customer's own"
+" form. Leave empty to print no logo. The RSN layout always prints the "
+"company logo."
 msgstr ""
 
 #. module: fieldservice_jns_check

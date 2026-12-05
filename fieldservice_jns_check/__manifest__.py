@@ -4,7 +4,7 @@
     "name": "Field Service - JNS-controle",
     "summary": "JNS wheelset check (FG04-01_03-01.03, JNS Gotthard / Broken Wheels) "
     "per work order, printed in the RSN or customer layout",
-    "version": "18.0.1.1.0",
+    "version": "18.0.1.2.0",
     "category": "Field Service",
     "author": "Icefluffy, TI-Consulting",
     "website": "https://github.com/icefluffy/field-service",

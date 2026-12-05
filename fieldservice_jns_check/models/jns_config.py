@@ -89,6 +89,12 @@ class FsmJnsForm(models.Model):
         help="Comma-separated words. Proposed automatically when the name of "
         "the customer, keeper or owner contains one of them, e.g. lineas.",
     )
+    logo = fields.Image(
+        max_width=800, max_height=300,
+        help="Logo printed in the header of this customer layout, as on the "
+        "customer's own form. Leave empty to print no logo. The RSN layout "
+        "always prints the company logo.",
+    )
     reference = fields.Char(
         string="Source document",
         help="Reference of the paper or customer form this layout follows.",

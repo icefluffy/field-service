@@ -15,6 +15,7 @@
         <field name="match_keywords">lineas</field>
         <field name="reference">ECM-EI-300-003 v5 - 08/09/2026</field>
         <field name="report_id" ref="action_report_jns_lineas"/>
+        <field name="logo" type="base64" file="fieldservice_jns_check/static/src/img/lineas.png"/>
     </record>
     <record id="jns_form_iswi_fr" model="fsm.jns.form">
         <field name="name">VPI IS-WI (FR)</field>
@@ -23,6 +24,7 @@
         <field name="lang">fr</field>
         <field name="reference">IT-2026-02 Control Sheet IS-WI</field>
         <field name="report_id" ref="action_report_jns_iswi"/>
+        <field name="logo" type="base64" file="fieldservice_jns_check/static/src/img/vpi.png"/>
     </record>
     <record id="jns_form_iswi_de" model="fsm.jns.form">
         <field name="name">VPI IS-WI (DE)</field>
@@ -31,6 +33,7 @@
         <field name="lang">de</field>
         <field name="reference">IT-2026-02 Control Sheet IS-WI</field>
         <field name="report_id" ref="action_report_jns_iswi"/>
+        <field name="logo" type="base64" file="fieldservice_jns_check/static/src/img/vpi.png"/>
     </record>
     <record id="jns_form_iswi_en" model="fsm.jns.form">
         <field name="name">VPI IS-WI (EN)</field>
@@ -39,6 +42,7 @@
         <field name="lang">en</field>
         <field name="reference">IT-2026-02 Control Sheet IS-WI</field>
         <field name="report_id" ref="action_report_jns_iswi"/>
+        <field name="logo" type="base64" file="fieldservice_jns_check/static/src/img/vpi.png"/>
     </record>
     <record id="jns_form_mii" model="fsm.jns.form">
         <field name="name">MII - PRC JNS</field>
@@ -46,6 +50,7 @@
         <field name="sequence">40</field>
         <field name="reference">MII_PRC_JNS REV 00 07/10/2026</field>
         <field name="report_id" ref="action_report_jns_mii"/>
+        <field name="logo" type="base64" file="fieldservice_jns_check/static/src/img/mercitalia.png"/>
     </record>
     <record id="jns_form_hupac" model="fsm.jns.form">
         <field name="name">HUPAC - DT.HUP.11.0.12-2026001 Anlage 3</field>
@@ -54,5 +59,6 @@
         <field name="match_keywords">hupac</field>
         <field name="reference">DT.HUP.11.0.12 - 2026001 - Anlage 3, Versione 3</field>
         <field name="report_id" ref="action_report_jns_hupac"/>
+        <field name="logo" type="base64" file="fieldservice_jns_check/static/src/img/hupac.png"/>
     </record>
 </odoo>

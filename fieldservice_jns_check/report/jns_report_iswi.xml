@@ -2,14 +2,24 @@
 <odoo>
     <!-- VPI IS-WI traceability form (IT-2026-02), in the language of the chosen layout (FR / DE / EN). -->
     <template id="report_jns_iswi_document">
+        <t t-set="layout" t-value="o.layout_form('report_jns_iswi')"/>
         <t t-set="tx" t-value="o.iswi_texts()"/>
-        <div class="page o_jns" t-translation="off">
+        <div class="page o_jns o_jns_iswi" t-translation="off">
             <t t-call="fieldservice_jns_check.jns_report_style"/>
+            <!-- Colours of the VPI IS-WI sheet (IT-2026-02). -->
+            <style>
+                .o_jns_iswi .section { background: #1B365D; color: #fff; }
+                .o_jns_iswi th { background: #2F5D8C; color: #fff; }
+                .o_jns_iswi th.iswi_sub { background: #DCE5F0; color: #1B365D; }
+                .o_jns_iswi th.iswi_ok { background: #2E7D32; color: #fff; }
+                .o_jns_iswi th.iswi_nok { background: #C8102E; color: #fff; }
+                .o_jns_iswi td.iswi_lbl { background: #F3F6FA; }
+                .o_jns_iswi .title { color: #1B365D; }
+            </style>
             <table>
                 <tr>
                     <td class="c" style="width: 22%;">
-                        <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)" style="max-height: 36px; max-width: 140px;"/>
-                        <div t-else="" class="lbl" t-out="o.company_id.name"/>
+                        <img t-if="layout.logo" t-att-src="image_data_uri(layout.logo)" style="max-height: 42px; max-width: 150px;"/>
                     </td>
                     <td class="c" style="width: 78%;">
                         <div class="title" t-out="tx['title']"/>
@@ -28,9 +38,9 @@
             </table>
             <div class="small mt" t-out="tx['select']"/>
             <table class="small">
-                <tr><td class="lbl" style="width: 14%;">IS-WI EC</td><td t-out="tx['ec']"/></tr>
-                <tr><td class="lbl">IS-WI E1</td><td t-out="tx['e1']"/></tr>
-                <tr><td class="lbl">IS-WI E2</td><td t-out="tx['e2']"/></tr>
+                <tr><td class="lbl section" style="width: 14%;">IS-WI EC</td><td t-out="tx['ec']"/></tr>
+                <tr><td class="lbl section">IS-WI E1</td><td t-out="tx['e1']"/></tr>
+                <tr><td class="lbl section">IS-WI E2</td><td t-out="tx['e2']"/></tr>
             </table>
             <table class="mt rows">
                 <tr><td class="section" colspan="10">B  <t t-out="tx['b']"/></td></tr>
@@ -42,15 +52,15 @@
                     <th colspan="2" t-out="tx['result']"/>
                 </tr>
                 <tr>
-                    <th style="width: 6%;">EC</th><th style="width: 6%;">E1</th><th style="width: 6%;">E2</th>
-                    <th style="width: 12%;" t-out="tx['diameter']"/>
-                    <th style="width: 19%;" t-out="tx['number']"/>
-                    <th style="width: 14%;" t-out="tx['wtype']"/>
-                    <th style="width: 8%;" t-out="tx['ok']"/>
-                    <th style="width: 8%;" t-out="tx['not_ok']"/>
+                    <th class="iswi_sub" style="width: 6%;">EC</th><th class="iswi_sub" style="width: 6%;">E1</th><th class="iswi_sub" style="width: 6%;">E2</th>
+                    <th class="iswi_sub" style="width: 12%;" t-out="tx['diameter']"/>
+                    <th class="iswi_sub" style="width: 19%;" t-out="tx['number']"/>
+                    <th class="iswi_sub" style="width: 14%;" t-out="tx['wtype']"/>
+                    <th class="iswi_ok" style="width: 8%;" t-out="tx['ok']"/>
+                    <th class="iswi_nok" style="width: 8%;" t-out="tx['not_ok']"/>
                 </tr>
                 <tr t-foreach="o.line_ids" t-as="l">
-                    <td class="c lbl" t-out="l.position"/>
+                    <td class="c lbl iswi_lbl" style="font-size: 12pt;" t-out="l.position"/>
                     <td class="o_fsm_hand val c"><t t-if="l.check_level == 'ec'">X</t></td>
                     <td class="o_fsm_hand val c"><t t-if="l.check_level == 'e1'">X</t></td>
                     <td class="o_fsm_hand val c"><t t-if="l.check_level == 'e2'">X</t></td>
@@ -72,12 +82,12 @@
                 </tr>
                 <tr>
                     <t t-foreach="lines" t-as="l">
-                        <th><t t-out="l.position"/>L</th>
-                        <th><t t-out="l.position"/>R</th>
+                        <th class="iswi_sub"><t t-out="l.position"/>L</th>
+                        <th class="iswi_sub"><t t-out="l.position"/>R</th>
                     </t>
                 </tr>
                 <tr t-foreach="o.iswi_defect_rows()" t-as="row">
-                    <td t-out="tx[row[0]]"/>
+                    <td class="iswi_lbl" t-out="tx[row[0]]"/>
                     <t t-foreach="lines" t-as="l">
                         <td class="o_fsm_hand val c"><t t-if="l.has_category(row[1], 'a')">X</t></td>
                         <td class="o_fsm_hand val c"><t t-if="l.has_category(row[1], 'b')">X</t></td>

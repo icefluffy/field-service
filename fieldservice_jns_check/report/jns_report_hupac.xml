@@ -2,9 +2,15 @@
 <odoo>
     <!-- HUPAC directive DT.HUP.11.0.12 - 2026001 - Anlage 3, bilingual Italian / German as the original. -->
     <template id="report_jns_hupac_document">
+        <t t-set="layout" t-value="o.layout_form('report_jns_hupac')"/>
         <div class="page o_jns" t-translation="off">
             <t t-call="fieldservice_jns_check.jns_report_style"/>
-            <div class="small">Direttiva DT.HUP.11.0.12 - 2026001 - Allegato 3 / Richtlinie DT.HUP.11.0.12 - 2026001 - Anlage 3</div>
+            <table class="noborder">
+                <tr>
+                    <td class="small" style="width: 80%; vertical-align: bottom;">Direttiva DT.HUP.11.0.12 - 2026001 - Allegato 3 / Richtlinie DT.HUP.11.0.12 - 2026001 - Anlage 3</td>
+                    <td class="r" style="width: 20%;"><img t-if="layout.logo" t-att-src="image_data_uri(layout.logo)" style="max-height: 30px; max-width: 130px;"/></td>
+                </tr>
+            </table>
             <div class="title mt">Modulo di ispezione sale in accordo JNS GBT Broken Wheel<br/>
                 Prüfprotokoll für Radsatzkontrolle gemäß JNS GBT Broken Wheel</div>
             <table class="mt">

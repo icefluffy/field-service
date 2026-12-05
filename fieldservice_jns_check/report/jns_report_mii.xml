@@ -2,6 +2,7 @@
 <odoo>
     <!-- MII_PRC_JNS "Overhaul and Control Report", printed in English as the original. -->
     <template id="report_jns_mii_document">
+        <t t-set="layout" t-value="o.layout_form('report_jns_mii')"/>
         <t t-set="lines" t-value="o.line_ids"/>
         <t t-set="ncol" t-value="max(len(lines), 1)"/>
         <div class="page o_jns" t-translation="off">
@@ -9,8 +10,7 @@
             <table>
                 <tr>
                     <td class="c" rowspan="3" style="width: 18%;">
-                        <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)" style="max-height: 36px; max-width: 140px;"/>
-                        <div t-else="" class="lbl" t-out="o.company_id.name"/>
+                        <img t-if="layout.logo" t-att-src="image_data_uri(layout.logo)" style="max-height: 42px; max-width: 150px;"/>
                     </td>
                     <td class="title" colspan="2" style="width: 62%;">Overhaul and Control Report</td>
                     <td class="lbl c" style="width: 20%;">MII_PRC_JNS</td>
@@ -49,9 +49,10 @@
                         <td t-out="reason[1]"/>
                         <td class="c">NT29 JNS final R. 5.0</td>
                         <td><span class="box"><t t-if="o.has_reason(reason[0])">X</t></span> Detected</td>
-                        <td class="o_fsm_hand">
-                            <t t-if="reason[0] == 'brake_blocks'">Brake pads replaced (qnt): <t t-out="o.brake_block_count or ''"/></t>
-                            <t t-if="reason[0] == 'thermal'">Indicate overheating of the wheel and/or brake blocks</t>
+                        <td>
+                            <t t-if="reason[0] == 'brake_blocks'">Brake pads replaced (qnt): <span class="o_fsm_hand val" t-out="o.brake_block_count or ''"/></t>
+                            <t t-if="reason[0] == 'thermal'">Indicate overheating of the wheel and/or brake blocks:
+                                <span class="o_fsm_hand val" t-out="', '.join('wheelset %s' % l.position for l in o.line_ids if l.has_category('thermal'))"/></t>
                         </td>
                     </tr>
                 </t>

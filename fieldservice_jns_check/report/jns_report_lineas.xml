@@ -2,13 +2,13 @@
 <odoo>
     <!-- Lineas ECM-EI-300-003 checklist: printed in English as the original. -->
     <template id="report_jns_lineas_document">
+        <t t-set="layout" t-value="o.layout_form('report_jns_lineas')"/>
         <div class="page o_jns" t-translation="off">
             <t t-call="fieldservice_jns_check.jns_report_style"/>
             <table>
                 <tr>
                     <td class="c" style="width: 22%;">
-                        <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)" style="max-height: 36px; max-width: 140px;"/>
-                        <div t-else="" class="lbl" t-out="o.company_id.name"/>
+                        <img t-if="layout.logo" t-att-src="image_data_uri(layout.logo)" style="max-height: 42px; max-width: 150px;"/>
                     </td>
                     <td class="title" style="width: 50%;">wheel inspection and white marking removal</td>
                     <td class="small" style="width: 28%;">
@@ -63,8 +63,10 @@
                     <div t-if="o.note" t-out="o.note"/>
                 </td></tr>
             </table>
-            <p class="mt lbl">ATTENTION: Wheelsets are Safety Critical Components as per EU 2019/779 Article 4 for ECM Lineas.
-                This instruction is critical for the maintenance of these components.</p>
+            <div class="mt lbl c" style="border: 2px solid #e30613; padding: 3px 6px;">ATTENTION: Wheelsets are Safety Critical Components as per EU 2019/779 Article 4 for ECM Lineas<br/>
+                This instruction is critical for the maintenance of these components.</div>
+            <div class="small c" style="margin-top: 4px;"><b>LINEAS nv/sa</b> - Koning Albert II-laan 37 Bld du Roi Albert II, B-1030 Brussels - info@lineas.net<br/>
+                BTW/TVA BE 0896 067 192 - Belfius IBAN BE59 0688 9644 4826 - BIC GKCCBEBB<br/>WWW.LINEAS.NET</div>
             <table class="mt noborder small">
                 <tr>
                     <td style="width: 50%;">Inspector: <t t-out="o.performer_name()"/></td>

@@ -94,6 +94,10 @@ class TestJnsCheck(TransactionCase):
         check.line_ids[1].result = "not_ok"
         with self.assertRaises(UserError):
             check.action_complete()
+        # A remark alone is not enough: the damage type ticks the customer forms.
+        check.line_ids[1].damage_note = "Crack on the tread"
+        with self.assertRaises(UserError):
+            check.action_complete()
         check.line_ids[1].damage_a_ids = self.crack
         check.action_complete()
         self.assertEqual(self.line.result, "failed")

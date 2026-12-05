@@ -328,12 +328,6 @@ msgid "Damage / remark"
 msgstr "Dommage / remarque"
 
 #. module: fieldservice_jns_check
-#. odoo-python
-#: code:addons/fieldservice_jns_check/models/jns_check.py:0
-msgid "Damage of position %s (result Not OK)"
-msgstr "Dommage de la position %s (résultat Non OK)"
-
-#. module: fieldservice_jns_check
 #: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check_line__damage_a_ids
 msgid "Damage side A"
 msgstr "Dommage côté A"
@@ -1484,3 +1478,25 @@ msgid "Technician who carried out the check. Proposed from the work order."
 msgstr ""
 "Technicien qui a effectué le contrôle. Proposé à partir de l'ordre de "
 "travail."
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid "Damage type side A or B of position %s (result Not OK)"
+msgstr "Type de défaut côté A ou B de la position %s (résultat Non OK)"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_form__logo
+msgid "Logo"
+msgstr "Logo"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_form__logo
+msgid ""
+"Logo printed in the header of this customer layout, as on the customer's own"
+" form. Leave empty to print no logo. The RSN layout always prints the "
+"company logo."
+msgstr ""
+"Logo imprimé dans l'en-tête de cette mise en page client, comme sur le "
+"formulaire du client. Laisser vide pour n'imprimer aucun logo. La mise en "
+"page RSN imprime toujours le logo de la société."
