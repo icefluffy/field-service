@@ -4,7 +4,7 @@
     "name": "Field Service - Remtest",
     "summary": "Basic brake test protocol (FG04-01_03-03.01, after VPI 07 Annex 13) "
     "per work order, with measurements, validation and print",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.1.0",
     "category": "Field Service",
     "author": "Icefluffy, TI-Consulting",
     "website": "https://github.com/icefluffy/field-service",
@@ -32,6 +32,11 @@
         "views/fsm_equipment_views.xml",
         "views/menus.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "fieldservice_brake_test/static/src/result_buttons/*",
+        ],
+    },
     "installable": True,
     "application": False,
 }

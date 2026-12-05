@@ -1,0 +1,78 @@
+// Brake test: OK / Not OK buttons and work item cards.
+// Phone: one card per work item. Computer and tablet (md and up): one
+// full-width checklist row per item with the buttons on the right.
+
+$o-fsm-bt-skip-color: #6c757d;
+
+.o_fsm_bt_result_buttons .btn {
+    min-height: 44px; // comfortable touch target
+    font-weight: 600;
+    white-space: normal;
+    line-height: 1.15;
+}
+
+.o_fsm_bt_btn_skip {
+    border: $border-width solid $o-fsm-bt-skip-color;
+    color: inherit;
+    background-color: transparent;
+    &:hover {
+        background-color: rgba($o-fsm-bt-skip-color, 0.15);
+    }
+}
+
+.o_fsm_bt_btn_skip_active,
+.o_fsm_bt_btn_skip_active:hover {
+    border: $border-width solid $o-fsm-bt-skip-color;
+    background-color: $o-fsm-bt-skip-color;
+    color: #fff;
+}
+
+.o_fsm_bt_result_field .o_fsm_bt_result_buttons {
+    max-width: 360px;
+}
+
+.o_fsm_bt_works .o_kanban_renderer .o_kanban_record:not(.o_kanban_ghost) {
+    // Coloured stripe on the left so the status is visible at a glance.
+    border: $border-width solid rgba(128, 128, 128, 0.45);
+    border-left: 6px solid $warning;
+    &:has(.o_fsm_bt_state_ok) { border-left-color: $success; }
+    &:has(.o_fsm_bt_state_not_ok) { border-left-color: $danger; }
+    &:has(.o_fsm_bt_state_not_done) { border-left-color: $o-fsm-bt-skip-color; }
+}
+
+@include media-breakpoint-up(md) {
+    .o_fsm_bt_works .o_kanban_renderer.o_kanban_ungrouped {
+        .o_kanban_record {
+            width: 100%;
+            flex-basis: 100%;
+            margin: 0 0 4px 0;
+            &.o_kanban_ghost {
+                display: none;
+            }
+            &:nth-child(even):not(.o_kanban_ghost) {
+                background-color: rgba(128, 128, 128, 0.07);
+            }
+        }
+    }
+
+    .o_fsm_bt_work_card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+        grid-template-areas:
+            "head buttons"
+            "detail .";
+        column-gap: 1rem;
+        align-items: center;
+
+        .o_fsm_bt_work_head { grid-area: head; }
+        .o_fsm_bt_work_buttons { grid-area: buttons; margin-top: 0 !important; }
+        .o_fsm_bt_work_detail { grid-area: detail; }
+        .o_fsm_bt_work_detail:empty { display: none; }
+
+        .o_fsm_bt_result_buttons .btn {
+            min-height: 36px;
+            padding-top: 0.25rem;
+            padding-bottom: 0.25rem;
+        }
+    }
+}

@@ -10,7 +10,7 @@
                 <field name="work_id" invisible="1"/>
                 <h3><field name="name" readonly="1"/></h3>
                 <group>
-                    <field name="result" widget="radio" options="{'horizontal': true}"/>
+                    <field name="result" widget="fsm_brake_result_buttons"/>
                     <field name="note"/>
                 </group>
                 <div class="text-muted small" invisible="not mobile_skip">
@@ -120,27 +120,29 @@
                         </group>
                     </group>
                     <separator string="Work carried out"/>
-                    <field name="work_line_ids" readonly="state in ('done', 'validated', 'replaced')" nolabel="1">
-                        <list editable="bottom" create="0" delete="0"
-                              decoration-danger="result == 'not_ok'" decoration-muted="result == 'not_done'">
-                            <field name="work_id" column_invisible="1"/>
-                            <field name="mobile_skip" column_invisible="1"/>
-                            <field name="name" readonly="1"/>
-                            <field name="result" widget="selection_badge" required="0"/>
-                            <field name="note" optional="show"/>
-                        </list>
+                    <!-- One card per work item on every screen size, with OK / Not OK
+                         buttons like the Inbound inspection; (M) items also get
+                         Not done (mobile). Not OK opens the item for a remark;
+                         tapping a card opens it as well. -->
+                    <field name="work_line_ids" mode="kanban" class="o_fsm_bt_works"
+                           readonly="state in ('done', 'validated', 'replaced')" nolabel="1">
                         <kanban create="0" delete="0">
                             <field name="result"/>
+                            <field name="mobile_skip"/>
                             <templates>
                                 <t t-name="card">
-                                    <div class="d-flex justify-content-between gap-2">
-                                        <field name="name" class="fw-bold"/>
-                                        <field name="result" widget="badge"
-                                               decoration-success="result == 'ok'"
-                                               decoration-danger="result == 'not_ok'"
-                                               decoration-muted="result == 'not_done'"/>
+                                    <div class="o_fsm_bt_work_card">
+                                        <div class="o_fsm_bt_work_head">
+                                            <span t-attf-class="o_fsm_bt_state_#{record.result.raw_value or 'none'} d-none"/>
+                                            <field name="name" class="fw-bold"/>
+                                        </div>
+                                        <field name="result" widget="fsm_brake_result_buttons" class="o_fsm_bt_work_buttons mt-2"/>
+                                        <div class="o_fsm_bt_work_detail">
+                                            <div invisible="not note" class="small text-muted mt-1">
+                                                <field name="note"/>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <field name="note" class="text-muted"/>
                                 </t>
                             </templates>
                         </kanban>
@@ -209,7 +211,7 @@
                                    decoration-success="result_proposal == 'ok'"
                                    decoration-danger="result_proposal == 'not_ok'"/>
                             <field name="deviation_text" readonly="1" invisible="not deviation_text"/>
-                            <field name="result" widget="radio" options="{'horizontal': true}"
+                            <field name="result" widget="fsm_brake_result_buttons" class="o_fsm_bt_result_field"
                                    readonly="state in ('done', 'validated', 'replaced')"/>
                             <field name="result_note"
                                    invisible="result != 'ok' or result_proposal != 'not_ok'"

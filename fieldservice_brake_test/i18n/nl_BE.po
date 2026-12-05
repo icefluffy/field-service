@@ -1632,3 +1632,9 @@ msgstr "Min."
 #: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
 msgid "Nom."
 msgstr "Vereist"
+
+#. module: fieldservice_brake_test
+#. odoo-javascript
+#: code:addons/fieldservice_brake_test/static/src/result_buttons/result_buttons.js:0
+msgid "OK / Not OK buttons"
+msgstr "OK / Niet OK-knoppen"
