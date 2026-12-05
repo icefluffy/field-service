@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_jns_check_company" model="ir.rule">
+        <field name="name">JNS check: multi-company</field>
+        <field name="model_id" ref="model_fsm_jns_check"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_jns_check_line_company" model="ir.rule">
+        <field name="name">JNS check line: multi-company</field>
+        <field name="model_id" ref="model_fsm_jns_check_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Not added to every dossier: add the line when the wagon needs a JNS check. -->
+    <record id="inspection_type_jns" model="fsm.dossier.inspection.type">
+        <field name="name">JNS-controle</field>
+        <field name="code">JNS</field>
+        <field name="sequence">15</field>
+        <field name="is_approval" eval="False"/>
+        <field name="auto_add" eval="False"/>
+        <field name="required_default" eval="False"/>
+        <field name="validity_months">0</field>
+    </record>
+</odoo>

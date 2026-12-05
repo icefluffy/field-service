@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="jns_form_rsn" model="fsm.jns.form">
+        <field name="name">RSN - FG04-01_03-01.03</field>
+        <field name="code">rsn</field>
+        <field name="sequence">10</field>
+        <field name="is_default" eval="True"/>
+        <field name="reference">FG04-01_03-01.03 - Revisie 04 - 30/11/26</field>
+        <field name="report_id" ref="action_report_jns_rsn"/>
+    </record>
+    <record id="jns_form_lineas" model="fsm.jns.form">
+        <field name="name">Lineas - ECM-EI-300-003</field>
+        <field name="code">lineas</field>
+        <field name="sequence">20</field>
+        <field name="match_keywords">lineas</field>
+        <field name="reference">ECM-EI-300-003 v5 - 08/09/2026</field>
+        <field name="report_id" ref="action_report_jns_lineas"/>
+    </record>
+    <record id="jns_form_iswi_fr" model="fsm.jns.form">
+        <field name="name">VPI IS-WI (FR)</field>
+        <field name="code">iswi_fr</field>
+        <field name="sequence">30</field>
+        <field name="lang">fr</field>
+        <field name="reference">IT-2026-02 Control Sheet IS-WI</field>
+        <field name="report_id" ref="action_report_jns_iswi"/>
+    </record>
+    <record id="jns_form_iswi_de" model="fsm.jns.form">
+        <field name="name">VPI IS-WI (DE)</field>
+        <field name="code">iswi_de</field>
+        <field name="sequence">31</field>
+        <field name="lang">de</field>
+        <field name="reference">IT-2026-02 Control Sheet IS-WI</field>
+        <field name="report_id" ref="action_report_jns_iswi"/>
+    </record>
+    <record id="jns_form_iswi_en" model="fsm.jns.form">
+        <field name="name">VPI IS-WI (EN)</field>
+        <field name="code">iswi_en</field>
+        <field name="sequence">32</field>
+        <field name="lang">en</field>
+        <field name="reference">IT-2026-02 Control Sheet IS-WI</field>
+        <field name="report_id" ref="action_report_jns_iswi"/>
+    </record>
+    <record id="jns_form_mii" model="fsm.jns.form">
+        <field name="name">MII - PRC JNS</field>
+        <field name="code">mii</field>
+        <field name="sequence">40</field>
+        <field name="reference">MII_PRC_JNS REV 00 07/10/2026</field>
+        <field name="report_id" ref="action_report_jns_mii"/>
+    </record>
+    <record id="jns_form_hupac" model="fsm.jns.form">
+        <field name="name">HUPAC - DT.HUP.11.0.12-2026001 Anlage 3</field>
+        <field name="code">hupac</field>
+        <field name="sequence">50</field>
+        <field name="match_keywords">hupac</field>
+        <field name="reference">DT.HUP.11.0.12 - 2026001 - Anlage 3, Versione 3</field>
+        <field name="report_id" ref="action_report_jns_hupac"/>
+    </record>
+</odoo>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fsm_dossier_form_jns" model="ir.ui.view">
+        <field name="name">fsm.dossier.form.jns</field>
+        <field name="model">fsm.dossier</field>
+        <field name="inherit_id" ref="fieldservice_dossier.fsm_dossier_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='inspection_ids']/list/field[@name='note']" position="after">
+                <field name="is_jns_check" column_invisible="1"/>
+                <field name="jns_check_id" column_invisible="1"/>
+                <field name="jns_form_id" optional="show"
+                       invisible="not is_jns_check" required="is_jns_check"
+                       options="{'no_create': True, 'no_open': True}"/>
+                <button name="action_open_jns_check"
+                        type="object"
+                        string="JNS check"
+                        icon="fa-search"
+                        invisible="not is_jns_check"/>
+                <button name="action_print_jns_check"
+                        type="object"
+                        title="Print preview of the JNS check"
+                        icon="fa-print"
+                        invisible="not jns_check_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="fsm_dossier_inspection_form_jns" model="ir.ui.view">
+        <field name="name">fsm.dossier.inspection.form.jns</field>
+        <field name="model">fsm.dossier.inspection</field>
+        <field name="inherit_id" ref="fieldservice_dossier.fsm_dossier_inspection_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="is_jns_check" invisible="1"/>
+                <field name="jns_check_id" invisible="1"/>
+                <button name="action_open_jns_check"
+                        string="JNS check"
+                        type="object"
+                        class="oe_highlight"
+                        invisible="not is_jns_check"/>
+                <button name="action_print_jns_check"
+                        string="Print preview"
+                        type="object"
+                        invisible="not jns_check_id"/>
+            </xpath>
+            <xpath expr="//field[@name='note']" position="after">
+                <field name="jns_form_id" invisible="not is_jns_check" required="is_jns_check"
+                       options="{'no_create': True, 'no_open': True}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

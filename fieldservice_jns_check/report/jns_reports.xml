@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_jns_portrait" model="report.paperformat">
+        <field name="name">A4 portrait - JNS check</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+    <record id="paperformat_jns_landscape" model="report.paperformat">
+        <field name="name">A4 landscape - JNS check</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">8</field>
+        <field name="margin_bottom">8</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+    <record id="action_report_jns_rsn" model="ir.actions.report">
+        <field name="name">JNS check - RSN FG04-01_03-01.03</field>
+        <field name="model">fsm.jns.check</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fieldservice_jns_check.report_jns_rsn</field>
+        <field name="report_file">fieldservice_jns_check.report_jns_rsn</field>
+        <field name="print_report_name">'JNS - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_fsm_jns_check"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_jns_portrait"/>
+    </record>
+    <record id="action_report_jns_lineas" model="ir.actions.report">
+        <field name="name">JNS check - Lineas ECM-EI-300-003</field>
+        <field name="model">fsm.jns.check</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fieldservice_jns_check.report_jns_lineas</field>
+        <field name="report_file">fieldservice_jns_check.report_jns_lineas</field>
+        <field name="print_report_name">'JNS Lineas - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_fsm_jns_check"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_jns_portrait"/>
+    </record>
+    <record id="action_report_jns_iswi" model="ir.actions.report">
+        <field name="name">JNS check - VPI IS-WI</field>
+        <field name="model">fsm.jns.check</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fieldservice_jns_check.report_jns_iswi</field>
+        <field name="report_file">fieldservice_jns_check.report_jns_iswi</field>
+        <field name="print_report_name">'JNS IS-WI - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_fsm_jns_check"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_jns_portrait"/>
+    </record>
+    <record id="action_report_jns_mii" model="ir.actions.report">
+        <field name="name">JNS check - MII PRC JNS</field>
+        <field name="model">fsm.jns.check</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fieldservice_jns_check.report_jns_mii</field>
+        <field name="report_file">fieldservice_jns_check.report_jns_mii</field>
+        <field name="print_report_name">'JNS MII - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_fsm_jns_check"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_jns_landscape"/>
+    </record>
+    <record id="action_report_jns_hupac" model="ir.actions.report">
+        <field name="name">JNS check - HUPAC DT Anlage 3</field>
+        <field name="model">fsm.jns.check</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fieldservice_jns_check.report_jns_hupac</field>
+        <field name="report_file">fieldservice_jns_check.report_jns_hupac</field>
+        <field name="print_report_name">'JNS HUPAC - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_fsm_jns_check"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_jns_portrait"/>
+    </record>
+</odoo>

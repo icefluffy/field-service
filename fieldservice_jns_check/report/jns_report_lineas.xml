@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Lineas ECM-EI-300-003 checklist: printed in English as the original. -->
+    <template id="report_jns_lineas_document">
+        <div class="page o_jns" t-translation="off">
+            <t t-call="fieldservice_jns_check.jns_report_style"/>
+            <table>
+                <tr>
+                    <td class="c" style="width: 22%;">
+                        <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)" style="max-height: 36px; max-width: 140px;"/>
+                        <div t-else="" class="lbl" t-out="o.company_id.name"/>
+                    </td>
+                    <td class="title" style="width: 50%;">wheel inspection and white marking removal</td>
+                    <td class="small" style="width: 28%;">
+                        ECM-EI-300-003<br/>Version: v5<br/>Date: 08/09/2026
+                    </td>
+                </tr>
+            </table>
+            <p class="mt">In case of discovered damages or irregular sound, the wheelset has to be replaced and
+                wheelset needs to be reported to ECM Lineas.</p>
+            <div class="title mt" style="text-align: left;">Checklist</div>
+            <table class="mt">
+                <tr>
+                    <td class="lbl" style="width: 10%;">EVN:</td>
+                    <td class="o_fsm_hand val" style="width: 30%;" t-out="o.wagon_number or ''"/>
+                    <td class="lbl" style="width: 12%;">Workshop:</td>
+                    <td class="o_fsm_hand val" style="width: 26%;" t-out="o.workshop or ''"/>
+                    <td class="lbl" style="width: 8%;">Date:</td>
+                    <td class="o_fsm_hand val" style="width: 14%;" t-out="o.report_date()"/>
+                </tr>
+            </table>
+            <table class="mt rows">
+                <thead>
+                    <tr>
+                        <th style="width: 24%;">Wheelset ID</th>
+                        <th style="width: 16%;">Wheel type</th>
+                        <th style="width: 24%;">Wheel inspection</th>
+                        <th style="width: 18%;">White markings removed</th>
+                        <th style="width: 18%;">White markings not present</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="o.line_ids" t-as="l">
+                        <td class="o_fsm_hand val"><t t-out="l.wheelset_number or ''"/> (<t t-out="l.position"/>)</td>
+                        <td class="o_fsm_hand val" t-out="l.wheelset_type or ''"/>
+                        <td class="o_fsm_hand val">
+                            <t t-if="l.check_level">IS-WI <t t-out="l.check_level.upper()"/></t>
+                            <t t-if="l.sound_test"> + sound test</t>
+                            <t t-if="l.result"> - <t t-out="'OK' if l.result == 'ok' else 'Not OK'"/></t>
+                        </td>
+                        <td class="o_fsm_hand val c"><t t-if="l.white_stripe == 'removed'">X</t></td>
+                        <td class="o_fsm_hand val c"><t t-if="l.white_stripe == 'absent'">X</t></td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="mt" t-if="o.damage_lines() or o.note">
+                <tr><td class="lbl">Damages / remarks</td></tr>
+                <tr><td class="o_fsm_hand" style="vertical-align: top;">
+                    <div t-foreach="o.damage_lines()" t-as="l">
+                        <t t-out="l.wheelset_number or l.position"/>: <t t-out="l.damage_text()"/>
+                        <t t-if="l.replacement_number"> - replaced by <t t-out="l.replacement_number"/></t>
+                    </div>
+                    <div t-if="o.note" t-out="o.note"/>
+                </td></tr>
+            </table>
+            <p class="mt lbl">ATTENTION: Wheelsets are Safety Critical Components as per EU 2019/779 Article 4 for ECM Lineas.
+                This instruction is critical for the maintenance of these components.</p>
+            <table class="mt noborder small">
+                <tr>
+                    <td style="width: 50%;">Inspector: <t t-out="o.performer_name()"/></td>
+                    <td class="r" style="width: 50%;"><t t-out="o.name"/> / <t t-out="o.order_id.name"/></td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <template id="report_jns_lineas">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <t t-call="fieldservice_jns_check.report_jns_lineas_document"/>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

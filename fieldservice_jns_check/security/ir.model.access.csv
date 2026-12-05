@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fsm_jns_check_user,fsm.jns.check.user,model_fsm_jns_check,fieldservice.group_fsm_user,1,1,1,0
+access_fsm_jns_check_manager,fsm.jns.check.manager,model_fsm_jns_check,fieldservice.group_fsm_manager,1,1,1,1
+access_fsm_jns_check_line_user,fsm.jns.check.line.user,model_fsm_jns_check_line,fieldservice.group_fsm_user,1,1,1,1
+access_fsm_jns_reason_user,fsm.jns.reason.user,model_fsm_jns_reason,fieldservice.group_fsm_user,1,0,0,0
+access_fsm_jns_reason_manager,fsm.jns.reason.manager,model_fsm_jns_reason,fieldservice.group_fsm_manager,1,1,1,1
+access_fsm_jns_damage_type_user,fsm.jns.damage.type.user,model_fsm_jns_damage_type,fieldservice.group_fsm_user,1,0,0,0
+access_fsm_jns_damage_type_manager,fsm.jns.damage.type.manager,model_fsm_jns_damage_type,fieldservice.group_fsm_manager,1,1,1,1
+access_fsm_jns_form_user,fsm.jns.form.user,model_fsm_jns_form,fieldservice.group_fsm_user,1,0,0,0
+access_fsm_jns_form_manager,fsm.jns.form.manager,model_fsm_jns_form,fieldservice.group_fsm_manager,1,1,1,1

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="jns_damage_tread_single" model="fsm.jns.damage.type">
+        <field name="name">Single crack on the tread</field>
+        <field name="code">tread_single</field>
+        <field name="category">tread_single</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="jns_damage_tread_multiple" model="fsm.jns.damage.type">
+        <field name="name">Multiple cracks on the tread</field>
+        <field name="code">tread_multiple</field>
+        <field name="category">tread_multiple</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="jns_damage_rim_web" model="fsm.jns.damage.type">
+        <field name="name">Cracks in rim and/or web</field>
+        <field name="code">rim_web</field>
+        <field name="category">rim_web</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="jns_damage_hub" model="fsm.jns.damage.type">
+        <field name="name">Cracks in the hub</field>
+        <field name="code">hub</field>
+        <field name="category">other</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="jns_damage_thermal" model="fsm.jns.damage.type">
+        <field name="name">Signs of thermal overload</field>
+        <field name="code">thermal</field>
+        <field name="category">thermal</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="jns_damage_brake_block" model="fsm.jns.damage.type">
+        <field name="name">Brake block anomaly (protruding, beyond normal wear)</field>
+        <field name="code">brake_block</field>
+        <field name="category">brake_block</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="jns_damage_wear_groove" model="fsm.jns.damage.type">
+        <field name="name">Wear groove not sufficiently visible</field>
+        <field name="code">wear_groove</field>
+        <field name="category">other</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="jns_damage_axle_box" model="fsm.jns.damage.type">
+        <field name="name">Damage to the axle box</field>
+        <field name="code">axle_box</field>
+        <field name="category">other</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="jns_damage_irregular_sound" model="fsm.jns.damage.type">
+        <field name="name">Irregular sound (sound test)</field>
+        <field name="code">irregular_sound</field>
+        <field name="category">other</field>
+        <field name="sequence">90</field>
+    </record>
+    <record id="jns_damage_other" model="fsm.jns.damage.type">
+        <field name="name">Other damage (see remark)</field>
+        <field name="code">other</field>
+        <field name="category">other</field>
+        <field name="sequence">100</field>
+    </record>
+</odoo>

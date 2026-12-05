@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_fsm_jns_check" name="JNS checks"
+              parent="fieldservice_dossier.menu_fsm_dossier_root"
+              action="action_fsm_jns_check" sequence="26"/>
+    <menuitem id="menu_fsm_jns_reason" name="JNS reasons"
+              parent="fieldservice_dossier.menu_fsm_dossier_config"
+              action="action_fsm_jns_reason" sequence="60"/>
+    <menuitem id="menu_fsm_jns_damage_type" name="JNS damage types"
+              parent="fieldservice_dossier.menu_fsm_dossier_config"
+              action="action_fsm_jns_damage_type" sequence="61"/>
+    <menuitem id="menu_fsm_jns_form" name="JNS print layouts"
+              parent="fieldservice_dossier.menu_fsm_dossier_config"
+              action="action_fsm_jns_form" sequence="62"/>
+</odoo>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- HUPAC directive DT.HUP.11.0.12 - 2026001 - Anlage 3, bilingual Italian / German as the original. -->
+    <template id="report_jns_hupac_document">
+        <div class="page o_jns" t-translation="off">
+            <t t-call="fieldservice_jns_check.jns_report_style"/>
+            <div class="small">Direttiva DT.HUP.11.0.12 - 2026001 - Allegato 3 / Richtlinie DT.HUP.11.0.12 - 2026001 - Anlage 3</div>
+            <div class="title mt">Modulo di ispezione sale in accordo JNS GBT Broken Wheel<br/>
+                Prüfprotokoll für Radsatzkontrolle gemäß JNS GBT Broken Wheel</div>
+            <table class="mt">
+                <tr>
+                    <td class="lbl" style="width: 25%;">Nr. vagone / Wagen Nr.:</td>
+                    <td class="o_fsm_hand val" t-out="o.wagon_number or ''"/>
+                </tr>
+            </table>
+            <table class="mt small rows">
+                <tr>
+                    <th rowspan="2" style="width: 10%;"/>
+                    <th rowspan="2" style="width: 16%;">Matricola sala /<br/>Radsatznummer</th>
+                    <th rowspan="2" style="width: 12%;">Completa / vollständig 360°<br/>—<br/>Parziale / Partiell</th>
+                    <th rowspan="2" style="width: 5%;">Lato<br/>Seite</th>
+                    <th rowspan="2" style="width: 8%;">Conforme<br/>Konform</th>
+                    <th colspan="3">Non Conforme / Nicht Konform</th>
+                    <th rowspan="2" style="width: 19%;">Osservazioni<br/>Bemerkungen</th>
+                </tr>
+                <tr>
+                    <th style="width: 10%;">cretti piano rotolamento<br/>Risse Lauffläche</th>
+                    <th style="width: 10%;">cretti corona cartella<br/>Risse Radkranz Radsteg</th>
+                    <th style="width: 10%;">surriscaldo<br/>thermische Überbeanspruchung</th>
+                </tr>
+                <t t-foreach="o.line_ids" t-as="l">
+                    <t t-foreach="['a', 'b']" t-as="side">
+                        <tr>
+                            <t t-if="side == 'a'">
+                                <td rowspan="2" class="lbl">Sala montata<br/>Radsatz Nr. <t t-out="l.position"/></td>
+                                <td rowspan="2" class="o_fsm_hand val" t-out="l.wheelset_number or ''"/>
+                                <td rowspan="2" class="small">
+                                    <span class="box"><t t-if="l.check_level == 'ec'">X</t></span> Completa<br/>
+                                    <span class="box"><t t-if="l.check_level in ('e1', 'e2')">X</t></span> Parziale
+                                </td>
+                            </t>
+                            <td class="c lbl" t-out="side.upper()"/>
+                            <td class="c"><span class="box"><t t-if="l.side_conform(side)">X</t></span></td>
+                            <td class="c"><span class="box"><t t-if="l.has_category('tread_single', side) or l.has_category('tread_multiple', side)">X</t></span></td>
+                            <td class="c"><span class="box"><t t-if="l.has_category('rim_web', side)">X</t></span></td>
+                            <td class="c"><span class="box"><t t-if="l.has_category('thermal', side)">X</t></span></td>
+                            <td t-if="side == 'a'" rowspan="2" class="o_fsm_hand small" t-out="l.damage_text()"/>
+                        </tr>
+                    </t>
+                </t>
+            </table>
+            <div class="small mt">N.B. Per la posizione della sala montata sul vagone vedere lo schema del cliente.<br/>
+                Hinweis: Die Radsatz Position am Wagen ist dem Numerierungsschema des Kunden zu entnehmen.</div>
+            <table class="mt" t-if="o.note">
+                <tr><td class="o_fsm_hand" t-out="o.note"/></tr>
+            </table>
+            <table class="mt">
+                <tr>
+                    <td class="lbl" style="width: 22%;">SOCIETÀ / FIRMA:</td>
+                    <td class="o_fsm_hand val" style="width: 28%;" t-out="o.company_id.name"/>
+                    <td class="lbl" style="width: 22%;">NOME OPERATORE / NAME MITARBEITER:</td>
+                    <td class="o_fsm_hand val" style="width: 28%;" t-out="o.performer_name()"/>
+                </tr>
+                <tr>
+                    <td class="lbl">LUOGO / ORT:</td>
+                    <td class="o_fsm_hand val" t-out="o.workshop or ''"/>
+                    <td class="lbl">DATA e FIRMA / DATUM und UNTERSCHRIFT:</td>
+                    <td class="o_fsm_hand val" style="height: 30px;" t-out="o.report_date()"/>
+                </tr>
+            </table>
+            <table class="mt noborder small">
+                <tr>
+                    <td>Progetto: DT 2026001 - Versione: 3</td>
+                    <td class="r"><t t-out="o.name"/> / <t t-out="o.order_id.name"/></td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <template id="report_jns_hupac">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <t t-call="fieldservice_jns_check.report_jns_hupac_document"/>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- VPI IS-WI traceability form (IT-2026-02), in the language of the chosen layout (FR / DE / EN). -->
+    <template id="report_jns_iswi_document">
+        <t t-set="tx" t-value="o.iswi_texts()"/>
+        <div class="page o_jns" t-translation="off">
+            <t t-call="fieldservice_jns_check.jns_report_style"/>
+            <table>
+                <tr>
+                    <td class="c" style="width: 22%;">
+                        <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)" style="max-height: 36px; max-width: 140px;"/>
+                        <div t-else="" class="lbl" t-out="o.company_id.name"/>
+                    </td>
+                    <td class="c" style="width: 78%;">
+                        <div class="title" t-out="tx['title']"/>
+                        <div t-out="tx['subtitle']"/>
+                    </td>
+                </tr>
+            </table>
+            <table class="mt">
+                <tr><td class="section" colspan="4">A  <t t-out="tx['a']"/></td></tr>
+                <tr>
+                    <td class="lbl" style="width: 18%;" t-out="tx['wagon']"/>
+                    <td class="o_fsm_hand val" style="width: 32%;" t-out="o.wagon_number or ''"/>
+                    <td class="lbl" style="width: 22%;" t-out="tx['workshop']"/>
+                    <td class="o_fsm_hand val" style="width: 28%;" t-out="o.workshop or ''"/>
+                </tr>
+            </table>
+            <div class="small mt" t-out="tx['select']"/>
+            <table class="small">
+                <tr><td class="lbl" style="width: 14%;">IS-WI EC</td><td t-out="tx['ec']"/></tr>
+                <tr><td class="lbl">IS-WI E1</td><td t-out="tx['e1']"/></tr>
+                <tr><td class="lbl">IS-WI E2</td><td t-out="tx['e2']"/></tr>
+            </table>
+            <table class="mt rows">
+                <tr><td class="section" colspan="10">B  <t t-out="tx['b']"/></td></tr>
+                <tr>
+                    <th rowspan="2" style="width: 9%;" t-out="tx['position']"/>
+                    <th colspan="3" t-out="tx['type']"/>
+                    <th rowspan="2" style="width: 12%;" t-out="tx['date']"/>
+                    <th colspan="3" t-out="tx['marked']"/>
+                    <th colspan="2" t-out="tx['result']"/>
+                </tr>
+                <tr>
+                    <th style="width: 6%;">EC</th><th style="width: 6%;">E1</th><th style="width: 6%;">E2</th>
+                    <th style="width: 12%;" t-out="tx['diameter']"/>
+                    <th style="width: 19%;" t-out="tx['number']"/>
+                    <th style="width: 14%;" t-out="tx['wtype']"/>
+                    <th style="width: 8%;" t-out="tx['ok']"/>
+                    <th style="width: 8%;" t-out="tx['not_ok']"/>
+                </tr>
+                <tr t-foreach="o.line_ids" t-as="l">
+                    <td class="c lbl" t-out="l.position"/>
+                    <td class="o_fsm_hand val c"><t t-if="l.check_level == 'ec'">X</t></td>
+                    <td class="o_fsm_hand val c"><t t-if="l.check_level == 'e1'">X</t></td>
+                    <td class="o_fsm_hand val c"><t t-if="l.check_level == 'e2'">X</t></td>
+                    <td class="o_fsm_hand val c" t-out="o.report_date()"/>
+                    <td class="o_fsm_hand val c" t-out="l.diameter_text() or 'NA'"/>
+                    <td class="o_fsm_hand val" t-out="l.wheelset_number or 'NA'"/>
+                    <td class="o_fsm_hand val" t-out="l.wheelset_type or 'NA'"/>
+                    <td class="o_fsm_hand val c"><t t-if="l.result == 'ok'">X</t></td>
+                    <td class="o_fsm_hand val c"><t t-if="l.result == 'not_ok'">X</t></td>
+                </tr>
+            </table>
+            <div class="small" t-out="tx['note']"/>
+            <t t-set="lines" t-value="o.line_ids"/>
+            <table class="mt small">
+                <tr><td class="section" t-att-colspan="1 + 2 * len(lines)">C  <t t-out="tx['c']"/></td></tr>
+                <tr>
+                    <th rowspan="2" style="width: 34%; text-align: left;" t-out="tx['finding']"/>
+                    <th t-foreach="lines" t-as="l" colspan="2"><t t-out="tx['wheelset']"/> <t t-out="l.position"/></th>
+                </tr>
+                <tr>
+                    <t t-foreach="lines" t-as="l">
+                        <th><t t-out="l.position"/>L</th>
+                        <th><t t-out="l.position"/>R</th>
+                    </t>
+                </tr>
+                <tr t-foreach="o.iswi_defect_rows()" t-as="row">
+                    <td t-out="tx[row[0]]"/>
+                    <t t-foreach="lines" t-as="l">
+                        <td class="o_fsm_hand val c"><t t-if="l.has_category(row[1], 'a')">X</t></td>
+                        <td class="o_fsm_hand val c"><t t-if="l.has_category(row[1], 'b')">X</t></td>
+                    </t>
+                </tr>
+            </table>
+            <table class="mt">
+                <tr><td class="lbl" t-out="tx['remarks']"/></tr>
+                <tr><td class="o_fsm_hand" style="height: 50px; vertical-align: top;">
+                    <div t-foreach="o.damage_lines()" t-as="l"><t t-out="l.position"/>: <t t-out="l.damage_text()"/></div>
+                    <div t-if="o.note" t-out="o.note"/>
+                </td></tr>
+            </table>
+            <table class="mt">
+                <tr><td class="section" colspan="4">D  <t t-out="tx['d']"/></td></tr>
+                <tr>
+                    <td class="lbl" style="width: 12%;" t-out="tx['vdate']"/>
+                    <td class="o_fsm_hand val" style="width: 28%;" t-out="o.report_date()"/>
+                    <td class="lbl" style="width: 25%;" t-out="tx['inspector']"/>
+                    <td class="o_fsm_hand val" style="width: 35%; height: 30px;" t-out="o.performer_name()"/>
+                </tr>
+            </table>
+            <div class="small mt r"><t t-out="o.name"/> / <t t-out="o.order_id.name"/></div>
+        </div>
+    </template>
+
+    <template id="report_jns_iswi">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <t t-call="fieldservice_jns_check.report_jns_iswi_document"/>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

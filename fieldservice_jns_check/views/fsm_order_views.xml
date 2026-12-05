@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fsm_order_form_jns" model="ir.ui.view">
+        <field name="name">fsm.order.form.jns</field>
+        <field name="model">fsm.order</field>
+        <field name="inherit_id" ref="fieldservice.fsm_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="has_jns_line" invisible="1"/>
+                <button name="action_open_jns_check" string="JNS check" type="object"
+                        invisible="not has_jns_line"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_jns_checks" type="object"
+                        class="oe_stat_button" icon="fa-search"
+                        invisible="not jns_check_count">
+                    <field name="jns_check_count" widget="statinfo" string="JNS checks"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

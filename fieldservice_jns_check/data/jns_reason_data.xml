@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="jns_reason_brake_blocks" model="fsm.jns.reason">
+        <field name="name">Brake blocks replaced</field>
+        <field name="code">brake_blocks</field>
+        <field name="sequence">10</field>
+        <field name="e2_not_allowed" eval="True"/>
+    </record>
+    <record id="jns_reason_revision" model="fsm.jns.reason">
+        <field name="name">Revision (heavy maintenance)</field>
+        <field name="code">revision</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="jns_reason_evic" model="fsm.jns.reason">
+        <field name="name">EVIC axle check in the workshop</field>
+        <field name="code">evic</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="jns_reason_thermal" model="fsm.jns.reason">
+        <field name="name">Signs of thermal overload (wheel or brake blocks)</field>
+        <field name="code">thermal</field>
+        <field name="sequence">40</field>
+        <field name="e2_not_allowed" eval="True"/>
+    </record>
+    <record id="jns_reason_fixed_brake" model="fsm.jns.reason">
+        <field name="name">Fixed brake reported</field>
+        <field name="code">fixed_brake</field>
+        <field name="sequence">50</field>
+        <field name="e2_not_allowed" eval="True"/>
+    </record>
+    <record id="jns_reason_mileage" model="fsm.jns.reason">
+        <field name="name">JNS mileage limit reached</field>
+        <field name="code">mileage</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="jns_reason_specific" model="fsm.jns.reason">
+        <field name="name">Specific order</field>
+        <field name="code">specific</field>
+        <field name="sequence">70</field>
+    </record>
+</odoo>

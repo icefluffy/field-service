@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Shared style of the JNS layouts. -->
+    <template id="jns_report_style">
+        <style>
+            .o_jns { font-family: Arial, Helvetica, sans-serif; font-size: 9pt; color: #000; }
+            .o_jns table { width: 100%; border-collapse: collapse; }
+            .o_jns td, .o_jns th { border: 1px solid #000; padding: 3px 4px; vertical-align: middle; }
+            .o_jns th { font-size: 8pt; font-weight: bold; text-align: center; background: #f2f2f2; }
+            .o_jns .lbl { font-weight: bold; }
+            .o_jns .val { font-size: 11pt; }
+            .o_jns .c { text-align: center; }
+            .o_jns .r { text-align: right; }
+            .o_jns .small { font-size: 7.5pt; }
+            .o_jns .title { font-size: 13pt; font-weight: bold; text-align: center; }
+            .o_jns .mt { margin-top: 6px; }
+            .o_jns .noborder td { border: none; padding: 1px 2px; }
+            .o_jns .box { display: inline-block; width: 11px; height: 11px; border: 1px solid #000;
+                          text-align: center; line-height: 10px; font-size: 9pt; font-weight: bold;
+                          vertical-align: middle; margin-right: 2px; }
+            .o_jns .warn { border: 2px solid #c00; color: #c00; padding: 4px; margin-top: 6px; }
+            .o_jns .section { font-weight: bold; background: #d9d9d9; }
+            .o_jns .rows td { height: 20px; }
+        </style>
+    </template>
+
+    <template id="report_jns_rsn_document">
+        <t t-set="o" t-value="o.with_context(lang=o.filled_by_id.lang or o.env.user.lang)"/>
+        <div class="page o_jns">
+            <t t-call="fieldservice_jns_check.jns_report_style"/>
+            <table>
+                <tr>
+                    <td class="c" style="width: 22%;">
+                        <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)" style="max-height: 36px; max-width: 140px;"/>
+                        <div t-else="" class="lbl" t-out="o.company_id.name"/>
+                    </td>
+                    <td class="title" style="width: 56%;">Wheelset check registration JNS Gotthard</td>
+                    <td class="c lbl" style="width: 22%;">FG04-01_03-01.03</td>
+                </tr>
+            </table>
+            <div class="small mt">
+                This form records the checks carried out according to JNS Gotthard.
+                For the way of checking see the instructions given; customers (ECM) may differ depending on the place
+                (workshop or mobile) and whether the wheel must be turned completely. A sound test depends on the
+                customer (ECM) and is not done systematically.<br/>
+                A check is needed in case of: replacement of brake blocks; signs of thermal overheating and a reported
+                fixed brake; revision and specific order; EVIC check of the wheelset in the workshop.
+                Not applicable when the wagon is braked with disc brakes only.
+            </div>
+            <table class="mt">
+                <tr>
+                    <td class="lbl" style="width: 18%;">Name</td>
+                    <td class="o_fsm_hand val" style="width: 42%;" t-out="o.performer_name()"/>
+                    <td class="lbl" style="width: 12%;">Date</td>
+                    <td class="o_fsm_hand val" style="width: 28%;" t-out="o.report_date()"/>
+                </tr>
+                <tr>
+                    <td class="lbl">Wagon number</td>
+                    <td class="o_fsm_hand val" colspan="3" t-out="o.wagon_number or ''"/>
+                </tr>
+                <tr>
+                    <td class="lbl">Reason for the check</td>
+                    <td class="o_fsm_hand val" colspan="3" t-out="o.reason_names()"/>
+                </tr>
+            </table>
+            <table class="mt rows">
+                <thead>
+                    <tr>
+                        <th style="width: 5%;">Pos.</th>
+                        <th style="width: 17%;">Wheelset number</th>
+                        <th style="width: 12%;">Wheelset type</th>
+                        <th style="width: 5%;">1<br/>EC</th>
+                        <th style="width: 5%;">2<br/>E1</th>
+                        <th style="width: 5%;">3<br/>E2</th>
+                        <th style="width: 4%;">K</th>
+                        <th style="width: 8%;">D<br/>ø</th>
+                        <th style="width: 4%;">W</th>
+                        <th style="width: 5%;">OK</th>
+                        <th style="width: 30%;">Damage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="o.line_ids" t-as="l">
+                        <td class="c lbl" t-out="l.position"/>
+                        <td class="o_fsm_hand val" t-out="l.wheelset_number or ''"/>
+                        <td class="o_fsm_hand val" t-out="l.wheelset_type or ''"/>
+                        <td class="o_fsm_hand val c"><t t-if="l.check_level == 'ec'">X</t></td>
+                        <td class="o_fsm_hand val c"><t t-if="l.check_level == 'e1'">X</t></td>
+                        <td class="o_fsm_hand val c"><t t-if="l.check_level == 'e2'">X</t></td>
+                        <td class="o_fsm_hand val c"><t t-if="l.sound_test">X</t></td>
+                        <td class="o_fsm_hand val r" t-out="l.diameter_text()"/>
+                        <td class="o_fsm_hand val c"><t t-if="l.white_stripe in ('present', 'removed')">X</t></td>
+                        <td class="o_fsm_hand val c"><t t-if="l.result == 'ok'">X</t></td>
+                        <td class="o_fsm_hand">
+                            <t t-out="l.damage_text()"/>
+                            <t t-if="l.replacement_number">
+                                <br/><span>Replaced by</span> <t t-out="l.replacement_number"/>
+                                <t t-if="l.replacement_diameter"> (ø <t t-out="l.replacement_diameter_text()"/>)</t>
+                            </t>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="small mt">
+                1 = check with the wheel turned completely; 2 = check without the part standing on the rail;
+                3 = check without the part standing on the rail and the parts under the brake blocks.
+                Note: check 3 is normally only allowed when no brake blocks are replaced and there are no signs of
+                thermal overheating. K = sound test done (when the customer/ECM asks for it or as an extra test).
+                OK = no damage found; Damage = state which damage (use the GCU code where possible).
+                D = diameter painted on the inside of the wheel. W = interrupted white stripe on the axle box present.
+            </div>
+            <div class="warn" t-if="o.e2_warning" t-out="o.e2_warning"/>
+            <table class="mt">
+                <tr><td class="lbl">Remarks</td></tr>
+                <tr><td class="o_fsm_hand val" style="height: 60px; vertical-align: top;" t-out="o.note or ''"/></tr>
+            </table>
+            <table class="mt noborder small">
+                <tr>
+                    <td style="width: 45%;">
+                        <t t-out="o.name"/> - <t t-out="o.state_label()"/>
+                        <t t-if="o.completed_at"> - <t t-out="o.completed_by_id.name"/>, <t t-out="o.completed_at" t-options="{'widget': 'datetime'}"/></t>
+                        <t t-if="o.replaces_id"> - <span>correction of</span> <t t-out="o.replaces_id.name"/></t>
+                    </td>
+                    <td style="width: 30%;">
+                        <t t-out="o.order_id.name"/><t t-if="o.dossier_id"> / <t t-out="o.dossier_id.name"/></t>
+                    </td>
+                    <td class="r" style="width: 25%;">Revision: 04 - Date: 30/11/26</td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <template id="report_jns_rsn">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <t t-call="fieldservice_jns_check.report_jns_rsn_document"
+                       t-lang="o.filled_by_id.lang or o.env.user.lang"/>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

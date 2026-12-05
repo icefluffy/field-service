@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fsm_jns_reason_list" model="ir.ui.view">
+        <field name="name">fsm.jns.reason.list</field>
+        <field name="model">fsm.jns.reason</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="e2_not_allowed"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_fsm_jns_reason" model="ir.actions.act_window">
+        <field name="name">JNS reasons</field>
+        <field name="res_model">fsm.jns.reason</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <record id="fsm_jns_damage_type_list" model="ir.ui.view">
+        <field name="name">fsm.jns.damage.type.list</field>
+        <field name="model">fsm.jns.damage.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="category"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_fsm_jns_damage_type" model="ir.actions.act_window">
+        <field name="name">JNS damage types</field>
+        <field name="res_model">fsm.jns.damage.type</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <record id="fsm_jns_form_list" model="ir.ui.view">
+        <field name="name">fsm.jns.form.list</field>
+        <field name="model">fsm.jns.form</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="reference"/>
+                <field name="is_default"/>
+                <field name="partner_ids" widget="many2many_tags"/>
+                <field name="match_keywords"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="fsm_jns_form_form" model="ir.ui.view">
+        <field name="name">fsm.jns.form.form</field>
+        <field name="model">fsm.jns.form</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="reference"/>
+                            <field name="report_id"/>
+                            <field name="lang"/>
+                        </group>
+                        <group>
+                            <field name="is_default"/>
+                            <field name="partner_ids" widget="many2many_tags"/>
+                            <field name="match_keywords" placeholder="lineas, hupac"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_fsm_jns_form" model="ir.actions.act_window">
+        <field name="name">JNS print layouts</field>
+        <field name="res_model">fsm.jns.form</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,1448 @@
+#
+msgid ""
+msgstr "Language: nl_NL\n"
+
+#. module: fieldservice_jns_check
+#: model:ir.actions.report,print_report_name:fieldservice_jns_check.action_report_jns_rsn
+msgid "'JNS - %s' % (object.name)"
+msgstr "'JNS - %s' % (object.name)"
+
+#. module: fieldservice_jns_check
+#: model:ir.actions.report,print_report_name:fieldservice_jns_check.action_report_jns_hupac
+msgid "'JNS HUPAC - %s' % (object.name)"
+msgstr "'JNS HUPAC - %s' % (object.name)"
+
+#. module: fieldservice_jns_check
+#: model:ir.actions.report,print_report_name:fieldservice_jns_check.action_report_jns_iswi
+msgid "'JNS IS-WI - %s' % (object.name)"
+msgstr "'JNS IS-WI - %s' % (object.name)"
+
+#. module: fieldservice_jns_check
+#: model:ir.actions.report,print_report_name:fieldservice_jns_check.action_report_jns_lineas
+msgid "'JNS Lineas - %s' % (object.name)"
+msgstr "'JNS Lineas - %s' % (object.name)"
+
+#. module: fieldservice_jns_check
+#: model:ir.actions.report,print_report_name:fieldservice_jns_check.action_report_jns_mii
+msgid "'JNS MII - %s' % (object.name)"
+msgstr "'JNS MII - %s' % (object.name)"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
+msgid "(ø"
+msgstr "(ø"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
+msgid "- <span>correction of</span>"
+msgstr "- <span>correctie van</span>"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
+msgid ""
+"1 = check with the wheel turned completely; 2 = check without the part standing on the rail;\n"
+"                3 = check without the part standing on the rail and the parts under the brake blocks.\n"
+"                Note: check 3 is normally only allowed when no brake blocks are replaced and there are no signs of\n"
+"                thermal overheating. K = sound test done (when the customer/ECM asks for it or as an extra test).\n"
+"                OK = no damage found; Damage = state which damage (use the GCU code where possible).\n"
+"                D = diameter painted on the inside of the wheel. W = interrupted white stripe on the axle box present."
+msgstr ""
+"1=controle met volledig ronddraaien wiel uitgevoerd; 2=controle zonder deel dat op spoor staat;\n"
+"                3=controle zonder deel dat op spoor staat + delen waar remblokken zitten.\n"
+"                Opgelet: controle 3 is normaal enkel als geen remblokken vervangen worden en er geen sporen van\n"
+"                thermische verhitting zijn. K=klankproef uitgevoerd (als klant/ECM dit oplegt of als bijkomende test).\n"
+"                OK=geen schade gevonden; Schade=vermelden welke schade (gebruik zo mogelijk de GCU-code).\n"
+"                D=met verf gemarkeerde diameter binnenkant wiel. W=witte streep aspot onderbroken aanwezig."
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
+msgid "1<br/>EC"
+msgstr "1<br/>EC"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
+msgid "2<br/>E1"
+msgstr "2<br/>E1"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
+msgid "3<br/>E2"
+msgstr "3<br/>E2"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
+msgid "<br/><span>Replaced by</span>"
+msgstr "<br/><span>Vervangen door</span>"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_form
+msgid "<span> - </span>"
+msgstr "<span> - </span>"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_form
+msgid "<span> - ø </span>"
+msgstr "<span> - ø </span>"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_form
+msgid "<span>Pos. </span>"
+msgstr "<span>Pos. </span>"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_form
+msgid ""
+"A new, editable copy is made and this check is marked Replaced. Continue?"
+msgstr ""
+"Er wordt een nieuwe, bewerkbare kopie gemaakt en deze controle wordt als "
+"Vervangen gemarkeerd. Doorgaan?"
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid "A wagon can have at most %s wheelsets."
+msgstr "Een wagon kan maximaal %s wielstellen hebben."
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid "A wheelset row cannot be moved to another JNS check."
+msgstr ""
+"Een wielstelregel kan niet naar een andere JNS-controle verplaatst worden."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__message_needaction
+msgid "Action Needed"
+msgstr "Actie gevraagd"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_damage_type__active
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_form__active
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_reason__active
+msgid "Active"
+msgstr "Actief"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__activity_ids
+msgid "Activities"
+msgstr "Activiteiten"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Activiteit uitzondering decoratie"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__activity_state
+msgid "Activity State"
+msgstr "Activiteitsfase"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Activiteitensoort icoon"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.actions.act_window,help:fieldservice_jns_check.action_fsm_jns_check
+msgid ""
+"Add a JNS-controle line to a dossier, link a work order and click JNS check."
+msgstr ""
+"Voeg een lijn JNS-controle toe aan een dossier, koppel een werkorder en klik"
+" op JNS-controle."
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_form
+msgid "After completing, the JNS check is locked. Continue?"
+msgstr "Na het afronden is de JNS-controle vergrendeld. Doorgaan?"
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid "At least one wheelset"
+msgstr "Minstens één wielstel"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__message_attachment_count
+msgid "Attachment Count"
+msgstr "Aantal bijlagen"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_damage_type__category__brake_block
+msgid "Brake block anomaly"
+msgstr "Afwijking remblok"
+
+#. module: fieldservice_jns_check
+#: model:fsm.jns.damage.type,name:fieldservice_jns_check.jns_damage_brake_block
+msgid "Brake block anomaly (protruding, beyond normal wear)"
+msgstr "Afwijking remblok (naast lopend, buiten normale slijtage)"
+
+#. module: fieldservice_jns_check
+#: model:fsm.jns.reason,name:fieldservice_jns_check.jns_reason_brake_blocks
+msgid "Brake blocks replaced"
+msgstr "Remblokken vervangen"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__brake_block_count
+msgid "Brake blocks replaced (qty)"
+msgstr "Remblokken vervangen (aantal)"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_damage_type__category
+msgid "Category"
+msgstr "Categorie"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_form
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_line_form
+msgid "Check"
+msgstr "Controle"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check_line__check_level
+msgid "Check type"
+msgstr "Type controle"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_damage_type__code
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_form__code
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_reason__code
+msgid "Code"
+msgstr "Code"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_damage_type__category
+msgid "Column of the customer layouts in which this damage is ticked."
+msgstr "Kolom van de klantlay-outs waarin deze schade aangekruist wordt."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_form__match_keywords
+msgid ""
+"Comma-separated words. Proposed automatically when the name of the customer,"
+" keeper or owner contains one of them, e.g. lineas."
+msgstr ""
+"Woorden gescheiden door komma's. Wordt automatisch voorgesteld als de naam "
+"van de klant, houder of eigenaar een ervan bevat, bv. lineas."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__company_id
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check_line__company_id
+msgid "Company"
+msgstr "Bedrijf"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_form
+msgid "Complete"
+msgstr "Afronden"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_check__state__done
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_form
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_search
+msgid "Completed"
+msgstr "Afgerond"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__completed_at
+msgid "Completed At"
+msgstr "Voltooid op"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__completed_by_id
+msgid "Completed By"
+msgstr "Voltooid door"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_form
+msgid "Correct"
+msgstr "Corrigeren"
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid "Correction of %s."
+msgstr "Correctie van %s."
+
+#. module: fieldservice_jns_check
+#: model:fsm.jns.damage.type,name:fieldservice_jns_check.jns_damage_rim_web
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_damage_type__category__rim_web
+msgid "Cracks in rim and/or web"
+msgstr "Scheuren in velg en/of wielschijf"
+
+#. module: fieldservice_jns_check
+#: model:fsm.jns.damage.type,name:fieldservice_jns_check.jns_damage_hub
+msgid "Cracks in the hub"
+msgstr "Scheuren in de naaf"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__create_uid
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check_line__create_uid
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_damage_type__create_uid
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_form__create_uid
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_reason__create_uid
+msgid "Created by"
+msgstr "Aangemaakt door"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__create_date
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check_line__create_date
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_damage_type__create_date
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_form__create_date
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_reason__create_date
+msgid "Created on"
+msgstr "Aangemaakt op"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__customer_reference
+msgid "Customer reference"
+msgstr "Klantreferentie"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_check__customer_reference
+msgid ""
+"Customer reference of this dossier; copied to new FSM orders as their "
+"Customer Reference."
+msgstr ""
+"Klantreferentie van dit dossier; wordt naar nieuwe FSM-orders gekopieerd als"
+" hun klantreferentie."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_form__partner_ids
+msgid "Customers / keepers"
+msgstr "Klanten / houders"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
+msgid "D<br/>ø"
+msgstr "D<br/>ø"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_line_form
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
+msgid "Damage"
+msgstr "Schade"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check_line__damage_note
+msgid "Damage / remark"
+msgstr "Schade / opmerking"
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid "Damage of position %s (result Not OK)"
+msgstr "Schade van positie %s (resultaat Niet OK)"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check_line__damage_a_ids
+msgid "Damage side A"
+msgstr "Schade zijde A"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check_line__damage_b_ids
+msgid "Damage side B"
+msgstr "Schade zijde B"
+
+#. module: fieldservice_jns_check
+#: model:fsm.jns.damage.type,name:fieldservice_jns_check.jns_damage_axle_box
+msgid "Damage to the axle box"
+msgstr "Schade aan de aspot"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__date
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
+msgid "Date"
+msgstr "Datum"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_check__date
+msgid ""
+"Date of the check. Left empty, it is set to the day the record is completed."
+msgstr ""
+"Datum van de controle. Blijft dit leeg, dan wordt de dag van afronden "
+"ingevuld."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_form__is_default
+msgid "Default layout"
+msgstr "Standaardlay-out"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_check_line__diameter
+msgid "Diameter painted on the inside of the wheel (D)."
+msgstr "Met verf gemarkeerde diameter binnenkant wiel (D)."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__display_name
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check_line__display_name
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_damage_type__display_name
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_form__display_name
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_reason__display_name
+msgid "Display Name"
+msgstr "Schermnaam"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__dossier_id
+msgid "Dossier"
+msgstr "Dossier"
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/fsm_order.py:0
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid "Dossier %s is closed or cancelled."
+msgstr "Dossier %s is afgesloten of geannuleerd."
+
+#. module: fieldservice_jns_check
+#: model:ir.model,name:fieldservice_jns_check.model_fsm_dossier_inspection
+msgid "Dossier Inspection Line"
+msgstr "Dossierinspectieregel"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__inspection_id
+msgid "Dossier inspection line"
+msgstr "Dossierinspectielijn"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_check__wagon_type
+msgid "E.g. Sgns 107. Used by some customer layouts."
+msgstr "Bv. Sgns 107. Gebruikt door sommige klantlay-outs."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_check_line__check_level__e1
+msgid "E1"
+msgstr "E1"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_check_line__check_level__e2
+msgid "E2"
+msgstr "E2"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__e2_warning
+msgid "E2 Warning"
+msgstr "E2-waarschuwing"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_reason__e2_not_allowed
+msgid "E2 not allowed"
+msgstr "E2 niet toegestaan"
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid ""
+"E2 on position(s) %(pos)s while the reason is %(reasons)s. E2 is normally "
+"only allowed when no brake blocks were replaced and there are no signs of "
+"thermal overload."
+msgstr ""
+"E2 op positie(s) %(pos)s terwijl de reden %(reasons)s is. E2 is normaal "
+"enkel toegestaan als geen remblokken vervangen werden en er geen sporen van "
+"thermische verhitting zijn."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_check_line__check_level__ec
+msgid "EC"
+msgstr "EC"
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid "EC, E1 or E2 of position %s"
+msgstr "EC, E1 of E2 van positie %s"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_check_line__check_level
+msgid ""
+"EC: full 360° check including the wheel-rail contact area and the areas under the brake blocks.\n"
+"E1: without the wheel-rail contact area, with the areas under the brake blocks.\n"
+"E2: without the wheel-rail contact area and without the areas under the brake blocks."
+msgstr ""
+"EC: volledige 360°-controle inclusief het contactvlak wiel-spoor en de delen onder de remblokken.\n"
+"E1: zonder het contactvlak wiel-spoor, met de delen onder de remblokken.\n"
+"E2: zonder het contactvlak wiel-spoor en zonder de delen onder de remblokken."
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_form
+msgid ""
+"EC: full 360° including the wheel-rail contact area and the areas under the brake blocks.\n"
+"                        E1: without the wheel-rail contact area. E2: also without the areas under the brake blocks\n"
+"                        (normally only when no brake blocks were replaced and there are no signs of thermal overload)."
+msgstr ""
+"EC: volledig 360° inclusief het contactvlak wiel-spoor en de delen onder de remblokken.\n"
+"                        E1: zonder het contactvlak wiel-spoor. E2: ook zonder de delen onder de remblokken\n"
+"                        (normaal enkel als geen remblokken vervangen werden en er geen sporen van thermische verhitting zijn)."
+
+#. module: fieldservice_jns_check
+#: model:fsm.jns.reason,name:fieldservice_jns_check.jns_reason_evic
+msgid "EVIC axle check in the workshop"
+msgstr "EVIC-controle van de wielas in de werkplaats"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__lot_id
+msgid "EVN/UIC serial number"
+msgstr "EVN/UIC-nummer"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.constraint,message:fieldservice_jns_check.constraint_fsm_jns_check_line_position_uniq
+msgid "Each position can be used only once per JNS check."
+msgstr "Elke positie kan maar één keer per JNS-controle gebruikt worden."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_form__lang__en
+msgid "English"
+msgstr "Engels"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
+msgid "FG04-01_03-01.03"
+msgstr "FG04-01_03-01.03"
+
+#. module: fieldservice_jns_check
+#: model:ir.model,name:fieldservice_jns_check.model_fsm_order
+msgid "Field Service Order"
+msgstr "Field Service-order"
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid ""
+"Fill in these fields before completing the JNS check:\n"
+"%s"
+msgstr ""
+"Vul deze velden in voor je de JNS-controle afrondt:\n"
+"%s"
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/fsm_dossier_inspection.py:0
+msgid ""
+"First link a work order to the %s line (use the + button). The JNS check is "
+"saved on that work order."
+msgstr ""
+"Koppel eerst een werkorder aan de lijn %s (gebruik de knop +). De JNS-"
+"controle wordt op die werkorder bewaard."
+
+#. module: fieldservice_jns_check
+#: model:fsm.jns.reason,name:fieldservice_jns_check.jns_reason_fixed_brake
+msgid "Fixed brake reported"
+msgstr "Melding vaste rem"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__message_follower_ids
+msgid "Followers"
+msgstr "Volgers"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Volgers (Partners)"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_check__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Font awesome icoon bijv. fa-tasks"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_form__lang
+msgid "Form language"
+msgstr "Taal formulier"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_form__lang__fr
+msgid "French"
+msgstr "Frans"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check_line__damage_code_ids
+msgid "GCU codes"
+msgstr "GCU-codes"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_form__lang__de
+msgid "German"
+msgstr "Duits"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_search
+msgid "Group By"
+msgstr "Groeperen op"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_order__has_jns_line
+msgid "Has JNS line"
+msgstr "Heeft JNS-lijn"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__has_message
+msgid "Has Message"
+msgstr "Heeft bericht"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__id
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check_line__id
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_damage_type__id
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_form__id
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_reason__id
+msgid "ID"
+msgstr "ID"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__activity_exception_icon
+msgid "Icon"
+msgstr "Icoon"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_check__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icoon om uitzondering op activiteit aan te geven."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_check__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Indien aangevinkt vragen nieuwe berichten je aandacht."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_check__message_has_error
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_check__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Indien aangevinkt hebben sommige berichten een leveringsfout."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_check__state__progress
+msgid "In progress"
+msgstr "Bezig"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_check_line__white_stripe
+msgid "Interrupted white stripe on the axle box (W)."
+msgstr "Onderbroken witte streep op de aspot (W)."
+
+#. module: fieldservice_jns_check
+#: model:fsm.jns.damage.type,name:fieldservice_jns_check.jns_damage_irregular_sound
+msgid "Irregular sound (sound test)"
+msgstr "Onregelmatige klank (klankproef)"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__message_is_follower
+msgid "Is Follower"
+msgstr "Is een volger"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_dossier_inspection__is_jns_check
+msgid "Is JNS check"
+msgstr "Is JNS-controle"
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_dossier_inspection__jns_check_id
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check_line__check_id
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_dossier_form_jns
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_dossier_inspection_form_jns
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_form
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_order_form_jns
+msgid "JNS check"
+msgstr "JNS-controle"
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid ""
+"JNS check %s is completed and locked. Use 'Correct' to make a new version."
+msgstr ""
+"JNS-controle %s is afgerond en vergrendeld. Gebruik 'Corrigeren' om een "
+"nieuwe versie te maken."
+
+#. module: fieldservice_jns_check
+#: model:ir.model,name:fieldservice_jns_check.model_fsm_jns_check
+msgid "JNS check (wheelsets)"
+msgstr "JNS-controle (wielstellen)"
+
+#. module: fieldservice_jns_check
+#: model:ir.actions.report,name:fieldservice_jns_check.action_report_jns_hupac
+msgid "JNS check - HUPAC DT Anlage 3"
+msgstr "JNS-controle - HUPAC DT Anlage 3"
+
+#. module: fieldservice_jns_check
+#: model:ir.actions.report,name:fieldservice_jns_check.action_report_jns_lineas
+msgid "JNS check - Lineas ECM-EI-300-003"
+msgstr "JNS-controle - Lineas ECM-EI-300-003"
+
+#. module: fieldservice_jns_check
+#: model:ir.actions.report,name:fieldservice_jns_check.action_report_jns_mii
+msgid "JNS check - MII PRC JNS"
+msgstr "JNS-controle - MII PRC JNS"
+
+#. module: fieldservice_jns_check
+#: model:ir.actions.report,name:fieldservice_jns_check.action_report_jns_rsn
+msgid "JNS check - RSN FG04-01_03-01.03"
+msgstr "JNS-controle - RSN FG04-01_03-01.03"
+
+#. module: fieldservice_jns_check
+#: model:ir.actions.report,name:fieldservice_jns_check.action_report_jns_iswi
+msgid "JNS check - VPI IS-WI"
+msgstr "JNS-controle - VPI IS-WI"
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid "JNS check completed: %s."
+msgstr "JNS-controle afgerond: %s."
+
+#. module: fieldservice_jns_check
+#: model:ir.model,name:fieldservice_jns_check.model_fsm_jns_form
+msgid "JNS check print layout"
+msgstr "Afdruklay-out JNS-controle"
+
+#. module: fieldservice_jns_check
+#: model:ir.model,name:fieldservice_jns_check.model_fsm_jns_reason
+msgid "JNS check reason"
+msgstr "Reden JNS-controle"
+
+#. module: fieldservice_jns_check
+#: model:ir.model,name:fieldservice_jns_check.model_fsm_jns_check_line
+msgid "JNS check wheelset"
+msgstr "Wielstel JNS-controle"
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/fsm_order.py:0
+#: model:ir.actions.act_window,name:fieldservice_jns_check.action_fsm_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_order__jns_check_ids
+#: model:ir.ui.menu,name:fieldservice_jns_check.menu_fsm_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_order_form_jns
+msgid "JNS checks"
+msgstr "JNS-controles"
+
+#. module: fieldservice_jns_check
+#: model:ir.model,name:fieldservice_jns_check.model_fsm_jns_damage_type
+msgid "JNS damage type"
+msgstr "JNS-schadetype"
+
+#. module: fieldservice_jns_check
+#: model:ir.actions.act_window,name:fieldservice_jns_check.action_fsm_jns_damage_type
+#: model:ir.ui.menu,name:fieldservice_jns_check.menu_fsm_jns_damage_type
+msgid "JNS damage types"
+msgstr "JNS-schadetypes"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_dossier_inspection__jns_form_id
+msgid "JNS layout"
+msgstr "JNS-lay-out"
+
+#. module: fieldservice_jns_check
+#: model:fsm.jns.reason,name:fieldservice_jns_check.jns_reason_mileage
+msgid "JNS mileage limit reached"
+msgstr "JNS-kilometergrens bereikt"
+
+#. module: fieldservice_jns_check
+#: model:ir.actions.act_window,name:fieldservice_jns_check.action_fsm_jns_form
+#: model:ir.ui.menu,name:fieldservice_jns_check.menu_fsm_jns_form
+msgid "JNS print layouts"
+msgstr "JNS-afdruklay-outs"
+
+#. module: fieldservice_jns_check
+#: model:ir.actions.act_window,name:fieldservice_jns_check.action_fsm_jns_reason
+#: model:ir.ui.menu,name:fieldservice_jns_check.menu_fsm_jns_reason
+msgid "JNS reasons"
+msgstr "JNS-redenen"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_order__jns_check_count
+msgid "Jns Check Count"
+msgstr "Aantal JNS-controles"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
+msgid "K"
+msgstr "K"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_form__lang
+msgid ""
+"Language of the printed customer form, for layouts that exist in several "
+"languages."
+msgstr ""
+"Taal van het afgedrukte klantformulier, voor lay-outs die in meerdere talen "
+"bestaan."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__write_uid
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check_line__write_uid
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_damage_type__write_uid
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_form__write_uid
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_reason__write_uid
+msgid "Last Updated by"
+msgstr "Laatst bijgewerkt door"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__write_date
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check_line__write_date
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_damage_type__write_date
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_form__write_date
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_reason__write_date
+msgid "Last Updated on"
+msgstr "Laatst bijgewerkt op"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_check__form_id
+msgid ""
+"Layout of the print preview: the RSN form or the form of the customer. "
+"Chosen on the dossier line; can be changed at any time."
+msgstr ""
+"Lay-out van het afdrukvoorbeeld: het RSN-formulier of het formulier van de "
+"klant. Gekozen op de dossierlijn; kan op elk moment gewijzigd worden."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_dossier_inspection__jns_form_id
+msgid ""
+"Layout used for the print preview of the JNS check: the RSN form or the form"
+" of the customer."
+msgstr ""
+"Lay-out voor het afdrukvoorbeeld van de JNS-controle: het RSN-formulier of "
+"het formulier van de klant."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__line_count
+msgid "Line Count"
+msgstr "Aantal regels"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check_line__diameter
+msgid "Marked diameter (mm)"
+msgstr "Gemarkeerde diameter (mm)"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__instruments
+msgid "Measuring instruments used"
+msgstr "Gebruikte meetinstrumenten"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__message_has_error
+msgid "Message Delivery error"
+msgstr "Bericht afleverfout"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__message_ids
+msgid "Messages"
+msgstr "Berichten"
+
+#. module: fieldservice_jns_check
+#: model:fsm.jns.damage.type,name:fieldservice_jns_check.jns_damage_tread_multiple
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_damage_type__category__tread_multiple
+msgid "Multiple cracks on the tread"
+msgstr "Meerdere scheuren in het loopvlak"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Mijn activiteit deadline"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_line_form
+msgid "NA if it cannot be read"
+msgstr "NA als het niet leesbaar is"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_damage_type__name
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_form__name
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_reason__name
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
+msgid "Name"
+msgstr "Naam"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_form__match_keywords
+msgid "Name contains"
+msgstr "Naam bevat"
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid "New"
+msgstr "Nieuw"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Volgende activiteit deadline"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__activity_summary
+msgid "Next Activity Summary"
+msgstr "Volgende activiteit overzicht"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__activity_type_id
+msgid "Next Activity Type"
+msgstr "Volgende activiteit type"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.actions.act_window,help:fieldservice_jns_check.action_fsm_jns_check
+msgid "No JNS checks yet"
+msgstr "Nog geen JNS-controles"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_check__result__not_ok
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_check_line__result__not_ok
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_search
+msgid "Not OK"
+msgstr "Niet OK"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_check_line__white_stripe__absent
+msgid "Not present"
+msgstr "Niet aanwezig"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_search
+msgid "Not replaced"
+msgstr "Niet vervangen"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_check__state__draft
+msgid "Not started"
+msgstr "Niet gestart"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aantal acties"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__message_has_error_counter
+msgid "Number of errors"
+msgstr "Aantal fouten"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_check__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Aantal berichten die actie vereisen"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_check__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Aantal berichten met leveringsfout"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_check_line__replacement_number
+msgid "Number of the wheelset fitted instead, if this wheelset was replaced."
+msgstr ""
+"Nummer van het wielstel dat in de plaats gemonteerd werd, als dit wielstel "
+"vervangen werd."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_check__result__ok
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_check_line__result__ok
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
+msgid "OK"
+msgstr "OK"
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid "OK or Not OK of position %s"
+msgstr "OK of Niet OK van positie %s"
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid "Only JNS checks that are not started can be deleted."
+msgstr "Enkel JNS-controles die niet gestart zijn kunnen verwijderd worden."
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid "Only a completed JNS check can be corrected."
+msgstr "Enkel een afgeronde JNS-controle kan gecorrigeerd worden."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_check_line__sound_test
+msgid "Only when the customer (ECM) asks for it or as an extra test."
+msgstr "Enkel als de klant (ECM) dit oplegt of als bijkomende test."
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_search
+msgid "Open"
+msgstr "Openen"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_damage_type__category__other
+msgid "Other"
+msgstr "Andere"
+
+#. module: fieldservice_jns_check
+#: model:fsm.jns.damage.type,name:fieldservice_jns_check.jns_damage_other
+msgid "Other damage (see remark)"
+msgstr "Andere schade (zie opmerking)"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__result
+msgid "Overall result"
+msgstr "Globaal resultaat"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_check__result__pending
+msgid "Pending"
+msgstr "In afwachting"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__filled_by_id
+msgid "Performed by"
+msgstr "Uitgevoerd door"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check_line__position
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
+msgid "Pos."
+msgstr "Pos."
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid ""
+"Position %s is OK but has damage types: set Not OK or remove the damage"
+msgstr ""
+"Positie %s is OK maar heeft schadetypes: zet Niet OK of verwijder de schade"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_check_line__white_stripe__present
+msgid "Present"
+msgstr "Aanwezig"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_check_line__white_stripe__removed
+msgid "Present, removed"
+msgstr "Aanwezig, verwijderd"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_form
+msgid "Print"
+msgstr "Afdrukken"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__form_id
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_search
+msgid "Print layout"
+msgstr "Afdruklay-out"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_dossier_inspection_form_jns
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_form
+msgid "Print preview"
+msgstr "Afdrukvoorbeeld"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_dossier_form_jns
+msgid "Print preview of the JNS check"
+msgstr "Afdrukvoorbeeld van de JNS-controle"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_form__partner_ids
+msgid ""
+"Proposed automatically for dossiers of these customers, or for wagons of "
+"these keepers or owners."
+msgstr ""
+"Wordt automatisch voorgesteld voor dossiers van deze klanten, of voor wagons"
+" van deze houders of eigenaars."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__rating_ids
+msgid "Ratings"
+msgstr "Beoordelingen"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__reason_ids
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
+msgid "Reason for the check"
+msgstr "Reden van de controle"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__name
+msgid "Reference"
+msgstr "Referentie"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_form__reference
+msgid "Reference of the paper or customer form this layout follows."
+msgstr "Referentie van het papieren of klantformulier dat deze lay-out volgt."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__note
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_form
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
+msgid "Remarks"
+msgstr "Opmerkingen"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_check__state__replaced
+msgid "Replaced"
+msgstr "Vervangen"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__replaced_by_id
+msgid "Replaced by"
+msgstr "Vervangen door"
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid "Replaced by %s for a correction."
+msgstr "Vervangen door %s voor een correctie."
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_line_form
+msgid "Replaced wheelset"
+msgstr "Vervangen wielstel"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check_line__replacement_diameter
+msgid "Replacement diameter (mm)"
+msgstr "Diameter vervangwielstel (mm)"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check_line__replacement_number
+msgid "Replacement wheelset no."
+msgstr "Nr. vervangwielstel"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__replaces_id
+msgid "Replaces"
+msgstr "Vervangt"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_form__report_id
+msgid "Report"
+msgstr "Rapport"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__activity_user_id
+msgid "Responsible User"
+msgstr "Verantwoordelijke gebruiker"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check_line__result
+msgid "Result"
+msgstr "Resultaat"
+
+#. module: fieldservice_jns_check
+#: model:fsm.jns.reason,name:fieldservice_jns_check.jns_reason_revision
+msgid "Revision (heavy maintenance)"
+msgstr "Revisie (zwaar onderhoud)"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
+msgid "Revision: 04 - Date: 30/11/26"
+msgstr "Revisie: 04 - Datum: 30/11/26"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS fout bij versturen"
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid "Select a wagon on work order %s before entering the JNS check."
+msgstr "Kies een wagon op werkorder %s voor je de JNS-controle invult."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_damage_type__sequence
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_form__sequence
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_reason__sequence
+msgid "Sequence"
+msgstr "Volgorde"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_form
+msgid "Set on completion"
+msgstr "Ingevuld bij afronden"
+
+#. module: fieldservice_jns_check
+#: model:fsm.jns.damage.type,name:fieldservice_jns_check.jns_damage_thermal
+msgid "Signs of thermal overload"
+msgstr "Sporen van thermische verhitting"
+
+#. module: fieldservice_jns_check
+#: model:fsm.jns.reason,name:fieldservice_jns_check.jns_reason_thermal
+msgid "Signs of thermal overload (wheel or brake blocks)"
+msgstr "Sporen van thermische verhitting (wiel of remblokken)"
+
+#. module: fieldservice_jns_check
+#: model:fsm.jns.damage.type,name:fieldservice_jns_check.jns_damage_tread_single
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_damage_type__category__tread_single
+msgid "Single crack on the tread"
+msgstr "Enkele scheur in het loopvlak"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check_line__sound_test
+msgid "Sound test (K)"
+msgstr "Klankproef (K)"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_form__reference
+msgid "Source document"
+msgstr "Brondocument"
+
+#. module: fieldservice_jns_check
+#: model:fsm.jns.reason,name:fieldservice_jns_check.jns_reason_specific
+msgid "Specific order"
+msgstr "Specifieke opdracht"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__state
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check_line__state
+msgid "State"
+msgstr "Status"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_search
+msgid "Status"
+msgstr "Status"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_check__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status gebaseerd op activiteiten\n"
+"Te laat: Datum is al gepasseerd\n"
+"Vandaag: Datum van activiteit is vandaag\n"
+"Gepland: Toekomstige activiteiten."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_reason__code
+msgid "Technical key, used by the customer layouts (e.g. the MII report)."
+msgstr ""
+"Technische sleutel, gebruikt door de klantlay-outs (bv. het MII-rapport)."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.constraint,message:fieldservice_jns_check.constraint_fsm_jns_damage_type_code_uniq
+msgid "The code of a JNS damage type must be unique."
+msgstr "De code van een JNS-schadetype moet uniek zijn."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.constraint,message:fieldservice_jns_check.constraint_fsm_jns_form_code_uniq
+msgid "The code of a JNS layout must be unique."
+msgstr "De code van een JNS-lay-out moet uniek zijn."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.constraint,message:fieldservice_jns_check.constraint_fsm_jns_reason_code_uniq
+msgid "The code of a JNS reason must be unique."
+msgstr "De code van een JNS-reden moet uniek zijn."
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid "The diameter of position %s cannot be negative."
+msgstr "De diameter van positie %s kan niet negatief zijn."
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid "The number of brake blocks cannot be negative."
+msgstr "Het aantal remblokken kan niet negatief zijn."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.constraint,message:fieldservice_jns_check.constraint_fsm_jns_check_line_position_range
+msgid "The position must be between 1 and 8."
+msgstr "De positie moet tussen 1 en 8 liggen."
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/fsm_dossier_inspection.py:0
+msgid "There is no JNS check yet. Click 'JNS check' to enter it first."
+msgstr ""
+"Er is nog geen JNS-controle. Klik eerst op 'JNS-controle' om ze in te "
+"vullen."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields.selection,name:fieldservice_jns_check.selection__fsm_jns_damage_type__category__thermal
+msgid "Thermal overload"
+msgstr "Thermische verhitting"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_form
+msgid "This check was replaced by a correction:"
+msgstr "Deze controle werd vervangen door een correctie:"
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/fsm_dossier_inspection.py:0
+msgid "This form is only for the JNS check."
+msgstr "Dit formulier is enkel voor de JNS-controle."
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
+msgid ""
+"This form records the checks carried out according to JNS Gotthard.\n"
+"                For the way of checking see the instructions given; customers (ECM) may differ depending on the place\n"
+"                (workshop or mobile) and whether the wheel must be turned completely. A sound test depends on the\n"
+"                customer (ECM) and is not done systematically.<br/>\n"
+"                A check is needed in case of: replacement of brake blocks; signs of thermal overheating and a reported\n"
+"                fixed brake; revision and specific order; EVIC check of the wheelset in the workshop.\n"
+"                Not applicable when the wagon is braked with disc brakes only."
+msgstr ""
+"Dit formulier dient voor registratie van de uitgevoerde controles volgens JNS Gotthard.\n"
+"                Voor de wijze van controle: zie gegeven instructies. Er kunnen per klant (ECM) verschillen zijn afhankelijk van de plaats\n"
+"                (in werkplaats of mobiel) en of volledig ronddraaien wiel nodig is of niet. Ook uitvoering van een eventuele klankproef\n"
+"                hangt af van de klant (ECM): dit is niet systematisch uit te voeren.<br/>\n"
+"                Een controle is noodzakelijk in geval van: vervanging van remblokken; sporen van thermische verhitting en melding\n"
+"                vaste rem; bij revisie en specifieke opdracht; bij EVIC-controle van de wielas in de werkplaats.\n"
+"                Niet van toepassing indien de wagon alleen geremd wordt met remschijven."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_check__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Type van de geregistreerde uitzonderingsactiviteit."
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid "Use the workflow buttons."
+msgstr "Gebruik de workflowknoppen."
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid ""
+"Use the workflow buttons; the work order and wagon of a JNS check cannot be "
+"changed."
+msgstr ""
+"Gebruik de workflowknoppen; de werkorder en wagon van een JNS-controle "
+"kunnen niet gewijzigd worden."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_form__is_default
+msgid "Used when no layout matches the customer, keeper or owner."
+msgstr "Gebruikt als geen lay-out past bij de klant, houder of eigenaar."
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
+msgid "W"
+msgstr "W"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__equipment_id
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_search
+msgid "Wagon"
+msgstr "Wagon"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__wagon_number
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
+msgid "Wagon number"
+msgstr "Wagonnummer"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__wagon_type
+msgid "Wagon type"
+msgstr "Wagontype"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_reason__e2_not_allowed
+msgid ""
+"Warn when a wheelset is checked with E2 (without the wheel-rail contact area"
+" and the brake block areas) for this reason."
+msgstr ""
+"Waarschuwen als een wielstel om deze reden met E2 gecontroleerd wordt "
+"(zonder contactvlak wiel-spoor en zonder delen onder de remblokken)."
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid "Warning:"
+msgstr "Waarschuwing:"
+
+#. module: fieldservice_jns_check
+#: model:fsm.jns.damage.type,name:fieldservice_jns_check.jns_damage_wear_groove
+msgid "Wear groove not sufficiently visible"
+msgstr "Sleetgroef onvoldoende zichtbaar"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__website_message_ids
+msgid "Website Messages"
+msgstr "Websiteberichten"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,help:fieldservice_jns_check.field_fsm_jns_check__website_message_ids
+msgid "Website communication history"
+msgstr "Website communicatie geschiedenis"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_line_form
+msgid "Wheelset"
+msgstr "Wielstel"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
+msgid "Wheelset check registration JNS Gotthard"
+msgstr "Registratie controle wielstellen JNS Gotthard"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check_line__wheelset_number
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_search
+msgid "Wheelset no."
+msgstr "Wielstelnr."
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
+msgid "Wheelset number"
+msgstr "Wielstelnummer"
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid "Wheelset number of position %s (enter NA if it cannot be read)"
+msgstr "Wielstelnummer van positie %s (vul NA in als het niet leesbaar is)"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check_line__wheelset_type
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
+msgid "Wheelset type"
+msgstr "Type wielstel"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__line_ids
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_check_list
+msgid "Wheelsets"
+msgstr "Wielstellen"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__replaced_wheelset_count
+msgid "Wheelsets replaced (qty)"
+msgstr "Wielstellen vervangen (aantal)"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check_line__white_stripe
+msgid "White stripe axle box"
+msgstr "Witte streep aspot"
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__order_id
+msgid "Work Order"
+msgstr "Werkorder"
+
+#. module: fieldservice_jns_check
+#. odoo-python
+#: code:addons/fieldservice_jns_check/models/jns_check.py:0
+msgid "Work order %s already has a JNS check."
+msgstr "Werkorder %s heeft al een JNS-controle."
+
+#. module: fieldservice_jns_check
+#: model:ir.model.fields,field_description:fieldservice_jns_check.field_fsm_jns_check__workshop
+msgid "Workshop / mobile team"
+msgstr "Werkplaats / mobiel team"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.report_jns_rsn_document
+msgid "X"
+msgstr "X"
+
+#. module: fieldservice_jns_check
+#: model_terms:ir.ui.view,arch_db:fieldservice_jns_check.fsm_jns_form_form
+msgid "lineas, hupac"
+msgstr "lineas, hupac"
