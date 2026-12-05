@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Kind of brake test: Bremsrevision Br0 St1 .. Br3 or function test. -->
+    <record id="brake_test_type_br0_st1" model="fsm.brake.test.type">
+        <field name="name">Br0 St1</field>
+        <field name="code">BR0_ST1</field>
+        <field name="print_label">Br0 St1</field>
+        <field name="is_function_test" eval="False"/>
+        <field name="sequence" eval="10"/>
+    </record>
+    <record id="brake_test_type_br0_st12" model="fsm.brake.test.type">
+        <field name="name">Br0 St1+2</field>
+        <field name="code">BR0_ST12</field>
+        <field name="print_label">Br0 St1+2</field>
+        <field name="is_function_test" eval="False"/>
+        <field name="sequence" eval="20"/>
+    </record>
+    <record id="brake_test_type_br2" model="fsm.brake.test.type">
+        <field name="name">Br2</field>
+        <field name="code">BR2</field>
+        <field name="print_label">Br2</field>
+        <field name="is_function_test" eval="False"/>
+        <field name="sequence" eval="30"/>
+    </record>
+    <record id="brake_test_type_br3" model="fsm.brake.test.type">
+        <field name="name">Br3</field>
+        <field name="code">BR3</field>
+        <field name="print_label">Br3</field>
+        <field name="is_function_test" eval="False"/>
+        <field name="sequence" eval="40"/>
+    </record>
+    <record id="brake_test_type_function" model="fsm.brake.test.type">
+        <field name="name">Function test</field>
+        <field name="code">FUNCTION</field>
+        <field name="print_label">Funktionsprüfung / Functietest</field>
+        <field name="is_function_test" eval="True"/>
+        <field name="sequence" eval="50"/>
+    </record>
+</odoo>

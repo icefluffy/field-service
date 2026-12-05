@@ -1352,3 +1352,9 @@ msgstr "Eingangsprüfung ausfüllen"
 #: model_terms:ir.ui.view,arch_db:fieldservice_dossier_wagon_intake.order_form_intake
 msgid "Inbound inspection done"
 msgstr "Eingangsprüfung fertig"
+
+#. module: fieldservice_dossier_wagon_intake
+#: model:ir.model.fields,help:fieldservice_dossier_wagon_intake.field_fsm_wagon_intake__brake_inscription
+msgid "Shared with the wagon's brake inscription and its other forms."
+msgstr ""
+"Mit der Bremsanschrift des Wagens und seinen anderen Formularen geteilt."

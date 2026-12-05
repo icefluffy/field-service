@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fsm_brake_test_user,fsm.brake.test.user,model_fsm_brake_test,fieldservice.group_fsm_user,1,1,1,0
+access_fsm_brake_test_manager,fsm.brake.test.manager,model_fsm_brake_test,fieldservice.group_fsm_manager,1,1,1,1
+access_fsm_brake_test_work_line_user,fsm.brake.test.work.line.user,model_fsm_brake_test_work_line,fieldservice.group_fsm_user,1,1,1,1
+access_fsm_brake_test_measure_line_user,fsm.brake.test.measure.line.user,model_fsm_brake_test_measure_line,fieldservice.group_fsm_user,1,1,1,1
+access_fsm_brake_test_type_user,fsm.brake.test.type.user,model_fsm_brake_test_type,fieldservice.group_fsm_user,1,0,0,0
+access_fsm_brake_test_type_manager,fsm.brake.test.type.manager,model_fsm_brake_test_type,fieldservice.group_fsm_manager,1,1,1,1
+access_fsm_brake_test_work_user,fsm.brake.test.work.user,model_fsm_brake_test_work,fieldservice.group_fsm_user,1,0,0,0
+access_fsm_brake_test_work_manager,fsm.brake.test.work.manager,model_fsm_brake_test_work,fieldservice.group_fsm_manager,1,1,1,1
+access_fsm_brake_test_measure_type_user,fsm.brake.test.measure.type.user,model_fsm_brake_test_measure_type,fieldservice.group_fsm_user,1,0,0,0
+access_fsm_brake_test_measure_type_manager,fsm.brake.test.measure.type.manager,model_fsm_brake_test_measure_type,fieldservice.group_fsm_manager,1,1,1,1
+access_fsm_brake_test_device_user,fsm.brake.test.device.user,model_fsm_brake_test_device,fieldservice.group_fsm_user,1,0,0,0
+access_fsm_brake_test_device_manager,fsm.brake.test.device.manager,model_fsm_brake_test_device,fieldservice.group_fsm_manager,1,1,1,1
+access_fsm_brake_test_form_user,fsm.brake.test.form.user,model_fsm_brake_test_form,fieldservice.group_fsm_user,1,0,0,0
+access_fsm_brake_test_form_manager,fsm.brake.test.form.manager,model_fsm_brake_test_form,fieldservice.group_fsm_manager,1,1,1,1
+access_fsm_brake_test_reject_validator,fsm.brake.test.reject.validator,model_fsm_brake_test_reject,group_brake_test_validator,1,1,1,1

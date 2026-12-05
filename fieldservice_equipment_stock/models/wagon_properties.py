@@ -24,6 +24,7 @@ WAGON_PROPERTIES = {
     "uic_code": ("UIC Code", "char"),
     "tare": ("Tare", "integer"),
     "uic_type": ("Type", "char"),
+    "brake_inscription": ("Brake inscription", "char"),
 }
 
 # A product counts as a wagon product when its lot properties contain at

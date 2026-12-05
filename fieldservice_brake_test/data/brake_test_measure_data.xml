@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Measurements of the form. Not every wagon has every row: rows
+         without a measured value are not printed. -->
+    <record id="brake_test_measure_hl" model="fsm.brake.test.measure.type">
+        <field name="name">Main pipe pressure</field>
+        <field name="code">HL</field>
+        <field name="print_de">Druck Hauptluftleitung</field>
+        <field name="print_nl">Druk hoofdleiding</field>
+        <field name="unit">bar</field>
+        <field name="limit_mode">free</field>
+        <field name="sequence" eval="10"/>
+        <field name="nominal_default" eval="5.0"/>
+    </record>
+    <record id="brake_test_measure_t1" model="fsm.brake.test.measure.type">
+        <field name="name">T1 pressure empty</field>
+        <field name="code">T1</field>
+        <field name="print_de">T1-Druck leer</field>
+        <field name="print_nl">T1 ledig</field>
+        <field name="print_hint">Toleranz / Tolerantie -0.2 / +0.2</field>
+        <field name="unit">bar</field>
+        <field name="limit_mode">nominal</field>
+        <field name="sequence" eval="20"/>
+        <field name="tolerance_minus" eval="0.2"/>
+        <field name="tolerance_plus" eval="0.2"/>
+    </record>
+    <record id="brake_test_measure_t2" model="fsm.brake.test.measure.type">
+        <field name="name">T2 pressure empty</field>
+        <field name="code">T2</field>
+        <field name="print_de">T2-Druck leer</field>
+        <field name="print_nl">T2 ledig</field>
+        <field name="print_hint">Toleranz / Tolerantie -0.2 / +0.2</field>
+        <field name="unit">bar</field>
+        <field name="limit_mode">nominal</field>
+        <field name="sequence" eval="30"/>
+        <field name="tolerance_minus" eval="0.2"/>
+        <field name="tolerance_plus" eval="0.2"/>
+    </record>
+    <record id="brake_test_measure_t3" model="fsm.brake.test.measure.type">
+        <field name="name">T3 pressure empty</field>
+        <field name="code">T3</field>
+        <field name="print_de">T3-Druck leer</field>
+        <field name="print_nl">T3 ledig</field>
+        <field name="print_hint">Toleranz / Tolerantie -0.2 / +0.2</field>
+        <field name="unit">bar</field>
+        <field name="limit_mode">nominal</field>
+        <field name="sequence" eval="40"/>
+        <field name="tolerance_minus" eval="0.2"/>
+        <field name="tolerance_plus" eval="0.2"/>
+    </record>
+    <record id="brake_test_measure_t4" model="fsm.brake.test.measure.type">
+        <field name="name">T4 pressure empty</field>
+        <field name="code">T4</field>
+        <field name="print_de">T4-Druck leer</field>
+        <field name="print_nl">T4 ledig</field>
+        <field name="print_hint">Toleranz / Tolerantie -0.2 / +0.2</field>
+        <field name="unit">bar</field>
+        <field name="limit_mode">nominal</field>
+        <field name="sequence" eval="50"/>
+        <field name="tolerance_minus" eval="0.2"/>
+        <field name="tolerance_plus" eval="0.2"/>
+    </record>
+    <record id="brake_test_measure_c1e" model="fsm.brake.test.measure.type">
+        <field name="name">C1 pressure empty</field>
+        <field name="code">C1E</field>
+        <field name="print_de">C1-Druck leer</field>
+        <field name="print_nl">C1 ledig</field>
+        <field name="print_hint">Toleranz / Tolerantie -0.15 / +0.2</field>
+        <field name="unit">bar</field>
+        <field name="limit_mode">nominal</field>
+        <field name="sequence" eval="60"/>
+        <field name="tolerance_minus" eval="0.15"/>
+        <field name="tolerance_plus" eval="0.2"/>
+    </record>
+    <record id="brake_test_measure_c1l" model="fsm.brake.test.measure.type">
+        <field name="name">C1 pressure loaded</field>
+        <field name="code">C1L</field>
+        <field name="print_de">C1-Druck beladen</field>
+        <field name="print_nl">C1 beladen</field>
+        <field name="print_hint">Toleranz / Tolerantie -0.15 / +0.2</field>
+        <field name="unit">bar</field>
+        <field name="limit_mode">nominal</field>
+        <field name="sequence" eval="70"/>
+        <field name="tolerance_minus" eval="0.15"/>
+        <field name="tolerance_plus" eval="0.2"/>
+    </record>
+    <record id="brake_test_measure_c2e" model="fsm.brake.test.measure.type">
+        <field name="name">C2 pressure empty</field>
+        <field name="code">C2E</field>
+        <field name="print_de">C2-Druck leer</field>
+        <field name="print_nl">C2 ledig</field>
+        <field name="print_hint">Toleranz / Tolerantie -0.15 / +0.2</field>
+        <field name="unit">bar</field>
+        <field name="limit_mode">nominal</field>
+        <field name="sequence" eval="80"/>
+        <field name="tolerance_minus" eval="0.15"/>
+        <field name="tolerance_plus" eval="0.2"/>
+    </record>
+    <record id="brake_test_measure_c2l" model="fsm.brake.test.measure.type">
+        <field name="name">C2 pressure loaded</field>
+        <field name="code">C2L</field>
+        <field name="print_de">C2-Druck beladen</field>
+        <field name="print_nl">C2 beladen</field>
+        <field name="print_hint">Toleranz / Tolerantie -0.15 / +0.2</field>
+        <field name="unit">bar</field>
+        <field name="limit_mode">nominal</field>
+        <field name="sequence" eval="90"/>
+        <field name="tolerance_minus" eval="0.15"/>
+        <field name="tolerance_plus" eval="0.2"/>
+    </record>
+    <record id="brake_test_measure_c3e" model="fsm.brake.test.measure.type">
+        <field name="name">C3 pressure empty</field>
+        <field name="code">C3E</field>
+        <field name="print_de">C3-Druck leer</field>
+        <field name="print_nl">C3 ledig</field>
+        <field name="print_hint">Toleranz / Tolerantie -0.15 / +0.2</field>
+        <field name="unit">bar</field>
+        <field name="limit_mode">nominal</field>
+        <field name="sequence" eval="100"/>
+        <field name="tolerance_minus" eval="0.15"/>
+        <field name="tolerance_plus" eval="0.2"/>
+    </record>
+    <record id="brake_test_measure_c3l" model="fsm.brake.test.measure.type">
+        <field name="name">C3 pressure loaded</field>
+        <field name="code">C3L</field>
+        <field name="print_de">C3-Druck beladen</field>
+        <field name="print_nl">C3 beladen</field>
+        <field name="print_hint">Toleranz / Tolerantie -0.15 / +0.2</field>
+        <field name="unit">bar</field>
+        <field name="limit_mode">nominal</field>
+        <field name="sequence" eval="110"/>
+        <field name="tolerance_minus" eval="0.15"/>
+        <field name="tolerance_plus" eval="0.2"/>
+    </record>
+    <record id="brake_test_measure_stroke1e" model="fsm.brake.test.measure.type">
+        <field name="name">Piston stroke 1 empty</field>
+        <field name="code">STROKE1E</field>
+        <field name="print_de">Kolbenhub 1 leer</field>
+        <field name="print_nl">Zuigerslag 1 ledig</field>
+        <field name="unit">mm</field>
+        <field name="limit_mode">free</field>
+        <field name="sequence" eval="120"/>
+    </record>
+    <record id="brake_test_measure_stroke2e" model="fsm.brake.test.measure.type">
+        <field name="name">Piston stroke 2 empty</field>
+        <field name="code">STROKE2E</field>
+        <field name="print_de">Kolbenhub 2 leer</field>
+        <field name="print_nl">Zuigerslag 2 ledig</field>
+        <field name="unit">mm</field>
+        <field name="limit_mode">free</field>
+        <field name="sequence" eval="130"/>
+    </record>
+    <record id="brake_test_measure_stroke3e" model="fsm.brake.test.measure.type">
+        <field name="name">Piston stroke 3 empty</field>
+        <field name="code">STROKE3E</field>
+        <field name="print_de">Kolbenhub 3 leer</field>
+        <field name="print_nl">Zuigerslag 3 ledig</field>
+        <field name="unit">mm</field>
+        <field name="limit_mode">free</field>
+        <field name="sequence" eval="140"/>
+    </record>
+    <record id="brake_test_measure_stroke1l" model="fsm.brake.test.measure.type">
+        <field name="name">Piston stroke 1 loaded</field>
+        <field name="code">STROKE1L</field>
+        <field name="print_de">Kolbenhub 1 beladen</field>
+        <field name="print_nl">Zuigerslag 1 beladen</field>
+        <field name="unit">mm</field>
+        <field name="limit_mode">free</field>
+        <field name="sequence" eval="150"/>
+    </record>
+    <record id="brake_test_measure_stroke2l" model="fsm.brake.test.measure.type">
+        <field name="name">Piston stroke 2 loaded</field>
+        <field name="code">STROKE2L</field>
+        <field name="print_de">Kolbenhub 2 beladen</field>
+        <field name="print_nl">Zuigerslag 2 beladen</field>
+        <field name="unit">mm</field>
+        <field name="limit_mode">free</field>
+        <field name="sequence" eval="160"/>
+    </record>
+    <record id="brake_test_measure_stroke3l" model="fsm.brake.test.measure.type">
+        <field name="name">Piston stroke 3 loaded</field>
+        <field name="code">STROKE3L</field>
+        <field name="print_de">Kolbenhub 3 beladen</field>
+        <field name="print_nl">Zuigerslag 3 beladen</field>
+        <field name="unit">mm</field>
+        <field name="limit_mode">free</field>
+        <field name="sequence" eval="170"/>
+    </record>
+    <record id="brake_test_measure_a1" model="fsm.brake.test.measure.type">
+        <field name="name">A dimension 1</field>
+        <field name="code">A1</field>
+        <field name="print_de">A-Maß Bremsgestängesteller 1</field>
+        <field name="print_nl">A-maat remregelaar 1</field>
+        <field name="unit">mm</field>
+        <field name="limit_mode">free</field>
+        <field name="sequence" eval="180"/>
+    </record>
+    <record id="brake_test_measure_a2" model="fsm.brake.test.measure.type">
+        <field name="name">A dimension 2</field>
+        <field name="code">A2</field>
+        <field name="print_de">A-Maß Bremsgestängesteller 2</field>
+        <field name="print_nl">A-maat remregelaar 2</field>
+        <field name="unit">mm</field>
+        <field name="limit_mode">free</field>
+        <field name="sequence" eval="190"/>
+    </record>
+    <record id="brake_test_measure_a3" model="fsm.brake.test.measure.type">
+        <field name="name">A dimension 3</field>
+        <field name="code">A3</field>
+        <field name="print_de">A-Maß Bremsgestängesteller 3</field>
+        <field name="print_nl">A-maat remregelaar 3</field>
+        <field name="unit">mm</field>
+        <field name="limit_mode">free</field>
+        <field name="sequence" eval="200"/>
+    </record>
+    <record id="brake_test_measure_fill_g1" model="fsm.brake.test.measure.type">
+        <field name="name">Filling time G 1</field>
+        <field name="code">FILL_G1</field>
+        <field name="print_de">Füllzeit Stellung „G“ 1</field>
+        <field name="print_nl">Vultijd in „G“ 1</field>
+        <field name="print_hint">18 - 30 Sekunden oder angegebene Sollwerte</field>
+        <field name="unit">s</field>
+        <field name="limit_mode">fixed</field>
+        <field name="sequence" eval="210"/>
+        <field name="min_default" eval="18.0"/>
+        <field name="max_default" eval="30.0"/>
+    </record>
+    <record id="brake_test_measure_fill_g2" model="fsm.brake.test.measure.type">
+        <field name="name">Filling time G 2</field>
+        <field name="code">FILL_G2</field>
+        <field name="print_de">Füllzeit Stellung „G“ 2</field>
+        <field name="print_nl">Vultijd in „G“ 2</field>
+        <field name="print_hint">18 - 30 Sekunden oder angegebene Sollwerte</field>
+        <field name="unit">s</field>
+        <field name="limit_mode">fixed</field>
+        <field name="sequence" eval="220"/>
+        <field name="min_default" eval="18.0"/>
+        <field name="max_default" eval="30.0"/>
+    </record>
+    <record id="brake_test_measure_release_g1" model="fsm.brake.test.measure.type">
+        <field name="name">Release time G 1</field>
+        <field name="code">RELEASE_G1</field>
+        <field name="print_de">Lösezeit Stellung „G“ 1</field>
+        <field name="print_nl">Lossingstijd in „G“ 1</field>
+        <field name="print_hint">Max. 60 Sekunden oder angegebene Sollwerte</field>
+        <field name="unit">s</field>
+        <field name="limit_mode">fixed</field>
+        <field name="sequence" eval="230"/>
+        <field name="max_default" eval="60.0"/>
+    </record>
+    <record id="brake_test_measure_release_g2" model="fsm.brake.test.measure.type">
+        <field name="name">Release time G 2</field>
+        <field name="code">RELEASE_G2</field>
+        <field name="print_de">Lösezeit Stellung „G“ 2</field>
+        <field name="print_nl">Lossingstijd in „G“ 2</field>
+        <field name="print_hint">Max. 60 Sekunden oder angegebene Sollwerte</field>
+        <field name="unit">s</field>
+        <field name="limit_mode">fixed</field>
+        <field name="sequence" eval="240"/>
+        <field name="max_default" eval="60.0"/>
+    </record>
+    <record id="brake_test_measure_fill_p1" model="fsm.brake.test.measure.type">
+        <field name="name">Filling time P 1</field>
+        <field name="code">FILL_P1</field>
+        <field name="print_de">Füllzeit Stellung „P“ 1</field>
+        <field name="print_nl">Vultijd in „P“ 1</field>
+        <field name="print_hint">3 - 6 Sekunden oder angegebene Sollwerte</field>
+        <field name="unit">s</field>
+        <field name="limit_mode">fixed</field>
+        <field name="sequence" eval="250"/>
+        <field name="min_default" eval="3.0"/>
+        <field name="max_default" eval="6.0"/>
+    </record>
+    <record id="brake_test_measure_fill_p2" model="fsm.brake.test.measure.type">
+        <field name="name">Filling time P 2</field>
+        <field name="code">FILL_P2</field>
+        <field name="print_de">Füllzeit Stellung „P“ 2</field>
+        <field name="print_nl">Vultijd in „P“ 2</field>
+        <field name="print_hint">3 - 6 Sekunden oder angegebene Sollwerte</field>
+        <field name="unit">s</field>
+        <field name="limit_mode">fixed</field>
+        <field name="sequence" eval="260"/>
+        <field name="min_default" eval="3.0"/>
+        <field name="max_default" eval="6.0"/>
+    </record>
+    <record id="brake_test_measure_release_p1" model="fsm.brake.test.measure.type">
+        <field name="name">Release time P 1</field>
+        <field name="code">RELEASE_P1</field>
+        <field name="print_de">Lösezeit Stellung „P“ 1</field>
+        <field name="print_nl">Lossingstijd in „P“ 1</field>
+        <field name="print_hint">Max. 20 Sekunden (1) oder angegebene Sollwerte</field>
+        <field name="unit">s</field>
+        <field name="limit_mode">fixed</field>
+        <field name="sequence" eval="270"/>
+        <field name="max_default" eval="20.0"/>
+    </record>
+    <record id="brake_test_measure_release_p2" model="fsm.brake.test.measure.type">
+        <field name="name">Release time P 2</field>
+        <field name="code">RELEASE_P2</field>
+        <field name="print_de">Lösezeit Stellung „P“ 2</field>
+        <field name="print_nl">Lossingstijd in „P“ 2</field>
+        <field name="print_hint">Max. 20 Sekunden (1) oder angegebene Sollwerte</field>
+        <field name="unit">s</field>
+        <field name="limit_mode">fixed</field>
+        <field name="sequence" eval="280"/>
+        <field name="max_default" eval="20.0"/>
+    </record>
+</odoo>

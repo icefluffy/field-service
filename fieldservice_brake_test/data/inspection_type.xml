@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Not added to every dossier: add the line when the wagon needs a brake test. -->
+    <record id="inspection_type_brake_test" model="fsm.dossier.inspection.type">
+        <field name="name">Remtest</field>
+        <field name="code">RT</field>
+        <field name="sequence">16</field>
+        <field name="is_approval" eval="False"/>
+        <field name="auto_add" eval="False"/>
+        <field name="required_default" eval="False"/>
+        <field name="validity_months">0</field>
+    </record>
+</odoo>

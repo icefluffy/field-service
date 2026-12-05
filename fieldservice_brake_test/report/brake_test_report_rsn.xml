@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Bilingual German / Dutch like the paper form: the texts are not
+         translated (t-translation="off"). -->
+    <template id="brake_test_report_style">
+        <style>
+            .o_rt { font-family: Arial, Helvetica, sans-serif; font-size: 8pt; color: #000; }
+            .o_rt table { width: 100%; border-collapse: collapse; }
+            .o_rt td, .o_rt th { border: 1px solid #000; padding: 1px 4px; vertical-align: middle; }
+            .o_rt th { font-size: 7.5pt; font-weight: bold; text-align: center; background: #f2f2f2; }
+            .o_rt .lbl { font-weight: bold; }
+            .o_rt .nl { font-weight: normal; font-style: italic; }
+            .o_rt .val { font-size: 10pt; }
+            .o_rt .c { text-align: center; }
+            .o_rt .r { text-align: right; }
+            .o_rt .small { font-size: 7pt; }
+            .o_rt .title { font-size: 12pt; font-weight: bold; text-align: center; }
+            .o_rt .mt { margin-top: 4px; }
+            .o_rt .keep { page-break-inside: avoid; }
+            .o_rt .noborder td { border: none; padding: 1px 2px; }
+            .o_rt .box { display: inline-block; width: 11px; height: 11px; border: 1px solid #000;
+                         text-align: center; line-height: 10px; font-size: 9pt; font-weight: bold;
+                         vertical-align: middle; margin-right: 3px; }
+            .o_rt .bad, .o_rt .o_fsm_hand.bad { color: #c00 !important; font-weight: bold; }
+            .o_rt .rows td { height: 14px; }
+            .o_rt .small { line-height: 1.1; }
+        </style>
+    </template>
+
+    <template id="report_brake_test_rsn_document">
+        <div class="page o_rt" t-translation="off">
+            <t t-call="fieldservice_brake_test.brake_test_report_style"/>
+            <table>
+                <tr>
+                    <td class="c" style="width: 20%;">
+                        <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)" style="max-height: 36px; max-width: 130px;"/>
+                        <div t-else="" class="lbl" t-out="o.company_id.name"/>
+                    </td>
+                    <td class="title" style="width: 60%;">
+                        Bremsprüfprotokoll / Nachweis Arbeiten an Bremsausrüstung<br/>
+                        <span class="nl">Remtestprotocol volgens VPI</span>
+                        <div class="small" style="font-weight: normal;">(nach VPI 07 Anhang 13)</div>
+                    </td>
+                    <td class="c lbl" style="width: 20%;">FG04-01_03-03.01</td>
+                </tr>
+            </table>
+            <div class="small mt">
+                Formulier na uitvoering voor te leggen aan kwaliteitsdienst / toezicht.
+                Op vraag houder / ECM origineel VPI-EMG 07 Anhang 13 gebruiken.
+            </div>
+            <table class="mt">
+                <tr>
+                    <td class="lbl" style="width: 22%;">Wagennummer<br/><span class="nl">Wagonnummer</span></td>
+                    <td class="o_fsm_hand val" style="width: 28%;" t-out="o.wagon_number or ''"/>
+                    <td class="lbl" style="width: 22%;">Auftragsnummer<br/><span class="nl">Opdrachtnummer</span></td>
+                    <td class="o_fsm_hand val" style="width: 28%;" t-out="o.order_id.name or ''"/>
+                </tr>
+                <tr>
+                    <td class="lbl">Halter / ECM<br/><span class="nl">Houder / ECM</span></td>
+                    <td class="o_fsm_hand val" t-out="o.keeper_marking or ''"/>
+                    <td class="lbl">Kundenauftragsnummer<br/><span class="nl">Opdrachtnummer klant</span></td>
+                    <td class="o_fsm_hand val" t-out="o.customer_reference or ''"/>
+                </tr>
+                <tr>
+                    <td class="lbl">Erstellungsdatum<br/><span class="nl">Datum</span></td>
+                    <td class="o_fsm_hand val" t-out="o.report_date()"/>
+                    <td class="lbl">UIC Gattung<br/><span class="nl">Typemarkering wagon</span></td>
+                    <td class="o_fsm_hand val" t-out="o.uic or ''"/>
+                </tr>
+                <tr>
+                    <td class="lbl">Bremsbauart<br/><span class="nl">Remopschrift</span></td>
+                    <td class="o_fsm_hand val" t-out="o.brake_inscription or ''"/>
+                    <td class="lbl">FW. Nummer</td>
+                    <td class="val">RSN</td>
+                </tr>
+            </table>
+            <t t-set="types" t-value="o.env['fsm.brake.test.type'].search([])"/>
+            <table class="mt">
+                <tr>
+                    <td class="lbl" style="width: 22%;">Bremsrevision (*)<br/><span class="nl">Remrevisie</span></td>
+                    <td>
+                        <t t-foreach="types.filtered(lambda t: not t.is_function_test)" t-as="tp">
+                            <span style="margin-right: 14px;">
+                                <span class="box o_fsm_hand"><t t-if="o.test_type_id == tp">X</t></span><t t-out="tp.print_label"/>
+                            </span>
+                        </t>
+                    </td>
+                    <td class="lbl" style="width: 28%;">
+                        <t t-foreach="types.filtered('is_function_test')" t-as="tp">
+                            <span class="box o_fsm_hand"><t t-if="o.test_type_id == tp">X</t></span>Funktionsprüfung (*)<br/><span class="nl">Functietest</span>
+                        </t>
+                    </td>
+                </tr>
+            </table>
+            <table class="mt rows">
+                <thead>
+                    <tr>
+                        <th style="width: 58%; text-align: left;">Durchgeführte Arbeiten / <span class="nl">uitgevoerde werken</span> <span class="small">(M): eventueel niet mobiel</span></th>
+                        <th style="width: 8%;">i.O.<br/>OK (*)</th>
+                        <th style="width: 8%;">nicht i.O.<br/>niet OK (*)</th>
+                        <th style="width: 26%;">Bemerkung<br/>Opmerking</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="o.work_line_ids" t-as="l">
+                        <td>
+                            <t t-out="l.work_id.print_de or l.name"/> <span class="nl" t-out="l.work_id.print_nl or ''"/><t t-if="l.mobile_skip"> (M)</t>
+                        </td>
+                        <td class="c o_fsm_hand val"><t t-if="l.result == 'ok'">X</t></td>
+                        <td class="c o_fsm_hand val"><t t-if="l.result == 'not_ok'">X</t></td>
+                        <td class="o_fsm_hand">
+                            <t t-if="l.result == 'not_done'">nicht durchgeführt (mobil) / niet uitgevoerd (mobiel)<t t-if="l.note">: </t></t>
+                            <t t-out="l.note or ''"/>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="mt rows">
+                <thead>
+                    <tr>
+                        <th style="width: 36%; text-align: left;">Messergebnisse / <span class="nl">Meetresultaten</span></th>
+                        <th style="width: 9%;">Minimum</th>
+                        <th style="width: 9%;">Sollwert<br/>Vereiste waarde</th>
+                        <th style="width: 9%;">Maximum</th>
+                        <th style="width: 9%;">Istwert (**)<br/>Gemeten</th>
+                        <th style="width: 6%;"></th>
+                        <th style="width: 22%;">Bemerkung<br/>Opmerking</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="o.printed_measure_lines()" t-as="l">
+                        <t t-set="mt" t-value="l.measure_type_id"/>
+                        <td>
+                            <t t-out="mt.print_de or l.name"/> <span class="nl" t-out="mt.print_nl or ''"/>
+                            <div t-if="mt.print_hint" class="small" t-out="mt.print_hint"/>
+                        </td>
+                        <td class="c o_fsm_hand" t-out="l.fmt('min_value')"/>
+                        <td class="c o_fsm_hand" t-out="l.fmt('nominal')"/>
+                        <td class="c o_fsm_hand" t-out="l.fmt('max_value')"/>
+                        <td t-attf-class="c o_fsm_hand val #{'bad' if l.out_of_range else ''}" t-out="l.fmt('measured')"/>
+                        <td class="c" t-out="l.unit or ''"/>
+                        <td class="o_fsm_hand" t-out="l.note or ''"/>
+                    </tr>
+                    <tr t-if="not o.printed_measure_lines()">
+                        <td colspan="7" class="small">Keine Messwerte / Geen meetwaarden</td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="mt">
+                <tr>
+                    <td class="lbl" style="width: 22%;">Resultat / <span class="nl">Resultaat</span> (*)</td>
+                    <td style="width: 39%;"><span class="box o_fsm_hand"><t t-if="o.result == 'ok'">X</t></span>i.O. / OK
+                        <t t-if="o.result == 'ok' and o.result_note">: <span class="o_fsm_hand" t-out="o.result_note"/></t></td>
+                    <td style="width: 39%;"><span class="box o_fsm_hand"><t t-if="o.result == 'not_ok'">X</t></span>nicht i.O. / niet OK</td>
+                </tr>
+            </table>
+            <div class="small mt">
+                (*) Zutreffendes ankreuzen / Aankruisen wat van toepassing is
+                (**) Zutreffendes ausfüllen / Waar van toepassing invullen
+                (1): 15 – 25 sec vanaf totaalgewicht 70t / ab Gesamtmasse 70t
+            </div>
+            <table class="mt">
+                <tr>
+                    <td class="lbl" style="width: 30%;">Prüfgeräte-Nr / <span class="nl">Remproeftoestel</span></td>
+                    <td class="o_fsm_hand val" t-out="o.devices_text()"/>
+                </tr>
+                <tr>
+                    <td class="lbl">Serienummers gedemonteerde pneumatische componenten</td>
+                    <td class="o_fsm_hand" t-out="o.removed_parts or ''" t-options="{'widget': 'text'}"/>
+                </tr>
+                <tr>
+                    <td class="lbl">Serienummers gemonteerde pneumatische componenten</td>
+                    <td class="o_fsm_hand" t-out="o.mounted_parts or ''" t-options="{'widget': 'text'}"/>
+                </tr>
+                <tr t-if="o.note">
+                    <td class="lbl">Bemerkung / <span class="nl">Opmerking</span></td>
+                    <td class="o_fsm_hand" t-out="o.note" t-options="{'widget': 'text'}"/>
+                </tr>
+            </table>
+            <div class="keep">
+            <div class="mt">
+                Die ordnungsgemäße Ausführung der Arbeiten und der betriebssichere Zustand (im Fall Resultat i.O.)
+                des Bremssystems wird bestätigt durch:<br/>
+                <span class="nl">De correcte uitvoering en bedrijfszekere toestand (als OK) wordt bevestigd door:</span>
+            </div>
+            <table class="mt">
+                <tr>
+                    <td class="lbl" style="width: 50%;">Ausführender / <span class="nl">Uitvoerder</span></td>
+                    <td class="lbl" style="width: 50%;">Prüfer / Aufsicht / <span class="nl">Controleur / toezicht</span></td>
+                </tr>
+                <tr>
+                    <td class="o_fsm_hand val" style="height: 30px;">
+                        <t t-out="o.performer_id.name or ''"/>
+                        <t t-if="o.completed_at"> - <t t-out="o.report_datetime('completed_at')"/></t>
+                    </td>
+                    <td class="o_fsm_hand val">
+                        <t t-out="o.validated_by_id.name or ''"/>
+                        <t t-if="o.validated_at"> - <t t-out="o.report_datetime('validated_at')"/></t>
+                    </td>
+                </tr>
+            </table>
+            <table class="mt noborder small">
+                <tr>
+                    <td style="width: 45%;">
+                        <t t-out="o.name"/>
+                        <t t-if="o.state != 'validated'"> - nicht validiert / niet gevalideerd</t>
+                        <t t-if="o.replaces_id"> - Korrektur von / correctie van <t t-out="o.replaces_id.name"/></t>
+                    </td>
+                    <td style="width: 30%;">
+                        <t t-out="o.order_id.name"/><t t-if="o.dossier_id"> / <t t-out="o.dossier_id.name"/></t>
+                    </td>
+                    <td class="r" style="width: 25%;">Revisie: 04 Datum: 20/07/23</td>
+                </tr>
+            </table>
+            </div>
+        </div>
+    </template>
+
+    <template id="report_brake_test_rsn">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <t t-call="fieldservice_brake_test.report_brake_test_rsn_document"/>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

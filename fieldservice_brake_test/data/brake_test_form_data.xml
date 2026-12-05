@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="brake_test_form_rsn" model="fsm.brake.test.form">
+        <field name="name">RSN FG04-01_03-03.01</field>
+        <field name="code">RSN</field>
+        <field name="sequence">10</field>
+        <field name="is_default" eval="True"/>
+        <field name="reference">Basisremtestprotocol FG04-01_03-03.01, revisie 04 (20/07/23), naar VPI 07 Anhang 13</field>
+        <field name="report_id" ref="action_report_brake_test_rsn"/>
+    </record>
+</odoo>

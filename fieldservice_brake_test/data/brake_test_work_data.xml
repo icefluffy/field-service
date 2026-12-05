@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Work items of the form; mobile_skip = (M) on the paper form. -->
+    <record id="brake_test_work_regulator" model="fsm.brake.test.work">
+        <field name="name">Brake regulator checked / adjusted</field>
+        <field name="print_de">Gestängesteller geprüft, ggf. eingestellt</field>
+        <field name="print_nl">Remregelaar gecontroleerd/geregeld</field>
+        <field name="mobile_skip" eval="False"/>
+        <field name="sequence" eval="10"/>
+    </record>
+    <record id="brake_test_work_pins" model="fsm.brake.test.work">
+        <field name="name">Pins move freely</field>
+        <field name="print_de">Bolzen auf Beweglichkeit geprüft</field>
+        <field name="print_nl">Assen zijn beweegbaar</field>
+        <field name="mobile_skip" eval="False"/>
+        <field name="sequence" eval="20"/>
+    </record>
+    <record id="brake_test_work_rigging" model="fsm.brake.test.work">
+        <field name="name">Brake rigging moves freely</field>
+        <field name="print_de">Bremsgestänge auf Beweglichkeit geprüft</field>
+        <field name="print_nl">Remhangwerk is beweegbaar</field>
+        <field name="mobile_skip" eval="False"/>
+        <field name="sequence" eval="30"/>
+    </record>
+    <record id="brake_test_work_pin_locks" model="fsm.brake.test.work">
+        <field name="name">Pin locking in order</field>
+        <field name="print_de">Bolzensicherungen geprüft</field>
+        <field name="print_nl">Zekering van de assen is in orde</field>
+        <field name="mobile_skip" eval="False"/>
+        <field name="sequence" eval="40"/>
+    </record>
+    <record id="brake_test_work_safety_loops" model="fsm.brake.test.work">
+        <field name="name">Safety loops of the brake beam in order</field>
+        <field name="print_de">Bremsfangschlingen geprüft</field>
+        <field name="print_nl">Vangbeugels in orde</field>
+        <field name="mobile_skip" eval="False"/>
+        <field name="sequence" eval="50"/>
+    </record>
+    <record id="brake_test_work_greased" model="fsm.brake.test.work">
+        <field name="name">Sliding points greased</field>
+        <field name="print_de">Alle Gleitstellen gefettet</field>
+        <field name="print_nl">Glijdende plaatsen ingevet</field>
+        <field name="mobile_skip" eval="True"/>
+        <field name="sequence" eval="60"/>
+    </record>
+    <record id="brake_test_work_block_thickness" model="fsm.brake.test.work">
+        <field name="name">Brake block thickness measured</field>
+        <field name="print_de">Stärke Bremsklotzsohlen gemessen</field>
+        <field name="print_nl">Remblokdikte (Br0: 10 mm K/LL-remblok / 15 mm gietijzer; Br2/3: 25 mm GG gietijzer, 20 mm K/LL, 15 mm sinter; schijfrempad: 10 mm sinter, 15 mm organisch; of zoals door ECM opgegeven)</field>
+        <field name="mobile_skip" eval="False"/>
+        <field name="sequence" eval="70"/>
+    </record>
+    <record id="brake_test_work_block_locks" model="fsm.brake.test.work">
+        <field name="name">Brake block locking on the brake block holders</field>
+        <field name="print_de">Ziehlsche Feder geprüft</field>
+        <field name="print_nl">Controleer zekering van de remblokken, remblokhouders</field>
+        <field name="mobile_skip" eval="False"/>
+        <field name="sequence" eval="80"/>
+    </record>
+    <record id="brake_test_work_drained" model="fsm.brake.test.work">
+        <field name="name">Air reservoir drained</field>
+        <field name="print_de">Druckbehälter entwässert</field>
+        <field name="print_nl">Ontwateren luchtreservoir</field>
+        <field name="mobile_skip" eval="True"/>
+        <field name="sequence" eval="90"/>
+    </record>
+    <record id="brake_test_work_inscriptions" model="fsm.brake.test.work">
+        <field name="name">Brake inscriptions checked</field>
+        <field name="print_de">Bremsanschriften geprüft, ggf. erneuert bzw. ergänzt</field>
+        <field name="print_nl">Controle remopschriften</field>
+        <field name="mobile_skip" eval="False"/>
+        <field name="sequence" eval="100"/>
+    </record>
+    <record id="brake_test_work_reservoir" model="fsm.brake.test.work">
+        <field name="name">Air reservoir checked</field>
+        <field name="print_de">Druckluftbehälter geprüft</field>
+        <field name="print_nl">Controle luchtreservoir</field>
+        <field name="mobile_skip" eval="True"/>
+        <field name="sequence" eval="110"/>
+    </record>
+    <record id="brake_test_work_tightness" model="fsm.brake.test.work">
+        <field name="name">Tightness of main pipe and brake system checked</field>
+        <field name="print_de">Dichtheit HL und Bremsanlage geprüft</field>
+        <field name="print_nl">Controle dichtheid</field>
+        <field name="mobile_skip" eval="False"/>
+        <field name="sequence" eval="120"/>
+    </record>
+</odoo>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_brake_test_validator" model="res.groups">
+        <field name="name">Brake test validator</field>
+        <field name="implied_ids" eval="[(4, ref('fieldservice.group_fsm_user'))]"/>
+        <field name="comment">May validate or reject completed brake tests (authorised person).</field>
+    </record>
+    <record id="rule_brake_test_company" model="ir.rule">
+        <field name="name">Brake test: multi-company</field>
+        <field name="model_id" ref="model_fsm_brake_test"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_brake_test_work_line_company" model="ir.rule">
+        <field name="name">Brake test work line: multi-company</field>
+        <field name="model_id" ref="model_fsm_brake_test_work_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_brake_test_measure_line_company" model="ir.rule">
+        <field name="name">Brake test measurement line: multi-company</field>
+        <field name="model_id" ref="model_fsm_brake_test_measure_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_brake_test_device_company" model="ir.rule">
+        <field name="name">Brake test device: multi-company</field>
+        <field name="model_id" ref="model_fsm_brake_test_device"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+</odoo>

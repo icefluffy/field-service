@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fsm_brake_test_reject_form" model="ir.ui.view">
+        <field name="name">fsm.brake.test.reject.form</field>
+        <field name="model">fsm.brake.test.reject</field>
+        <field name="arch" type="xml">
+            <form string="Reject brake test">
+                <field name="test_id" invisible="1"/>
+                <p>The brake test goes back to the technician. Explain what has to be corrected.</p>
+                <field name="reason" placeholder="Reason" nolabel="1"/>
+                <footer>
+                    <button name="action_reject" type="object" string="Reject" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

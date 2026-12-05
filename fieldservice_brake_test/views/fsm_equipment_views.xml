@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fsm_equipment_form_brake_test" model="ir.ui.view">
+        <field name="name">fsm.equipment.form.brake_test</field>
+        <field name="model">fsm.equipment</field>
+        <field name="inherit_id" ref="fieldservice.fsm_equipment_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Brake tests" name="brake_tests">
+                    <field name="brake_test_ids" readonly="1" nolabel="1">
+                        <list decoration-muted="state == 'replaced'"
+                              decoration-success="state == 'validated'">
+                            <field name="name"/>
+                            <field name="date"/>
+                            <field name="order_id"/>
+                            <field name="dossier_id"/>
+                            <field name="test_type_id"/>
+                            <field name="performer_id"/>
+                            <field name="validated_by_id" optional="show"/>
+                            <field name="result" widget="badge"
+                                   decoration-success="result == 'ok'"
+                                   decoration-danger="result == 'not_ok'"/>
+                            <field name="state" widget="badge"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

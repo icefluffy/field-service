@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fsm_brake_test_work_line_form" model="ir.ui.view">
+        <field name="name">fsm.brake.test.work.line.form</field>
+        <field name="model">fsm.brake.test.work.line</field>
+        <field name="arch" type="xml">
+            <form string="Work item">
+                <field name="state" invisible="1"/>
+                <field name="mobile_skip" invisible="1"/>
+                <field name="work_id" invisible="1"/>
+                <h3><field name="name" readonly="1"/></h3>
+                <group>
+                    <field name="result" widget="radio" options="{'horizontal': true}"/>
+                    <field name="note"/>
+                </group>
+                <div class="text-muted small" invisible="not mobile_skip">
+                    (M): may be "Not done (mobile)" when the work is done by the mobile team.
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="fsm_brake_test_measure_line_form" model="ir.ui.view">
+        <field name="name">fsm.brake.test.measure.line.form</field>
+        <field name="model">fsm.brake.test.measure.line</field>
+        <field name="arch" type="xml">
+            <form string="Measurement">
+                <field name="state" invisible="1"/>
+                <field name="measure_type_id" invisible="1"/>
+                <field name="out_of_range" invisible="1"/>
+                <h3><field name="name" readonly="1"/></h3>
+                <div class="alert alert-danger" role="alert" invisible="not out_of_range">
+                    The measured value is outside the minimum / maximum.
+                </div>
+                <group>
+                    <group>
+                        <field name="measured"/>
+                        <field name="unit" readonly="1"/>
+                        <field name="note"/>
+                    </group>
+                    <group>
+                        <field name="nominal"/>
+                        <field name="min_value"/>
+                        <field name="max_value"/>
+                    </group>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="fsm_brake_test_form" model="ir.ui.view">
+        <field name="name">fsm.brake.test.form</field>
+        <field name="model">fsm.brake.test</field>
+        <field name="arch" type="xml">
+            <form string="Brake test" create="0" duplicate="0">
+                <header>
+                    <button name="action_complete" string="Complete" type="object"
+                            class="btn-primary" invisible="state not in ('draft', 'progress')"
+                            confirm="After completing, the brake test is locked and goes to validation. Continue?"/>
+                    <button name="action_validate" string="Validate" type="object"
+                            class="btn-primary" invisible="not can_validate"
+                            confirm="You confirm the correct execution of the work and the safe state of the brake system. Continue?"/>
+                    <button name="action_open_reject" string="Reject" type="object"
+                            invisible="not can_validate"/>
+                    <button name="action_correct" string="Correct" type="object"
+                            invisible="state != 'validated'"
+                            groups="fieldservice_brake_test.group_brake_test_validator"
+                            confirm="A new, editable copy is made and this test is marked Replaced. Continue?"/>
+                    <button name="action_print" string="Print" type="object"/>
+                    <button name="action_print_preview" string="Print preview" type="object"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,progress,done,validated"/>
+                </header>
+                <sheet>
+                    <field name="can_validate" invisible="1"/>
+                    <field name="result_proposal" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="inspection_id" invisible="1"/>
+                    <div class="oe_button_box" name="button_box"/>
+                    <div class="alert alert-danger" role="alert" invisible="not reject_reason or state != 'progress'">
+                        <strong>Rejected: </strong><field name="reject_reason" nolabel="1" class="d-inline"/>
+                    </div>
+                    <div class="alert alert-info" role="alert" invisible="state != 'done'">
+                        Completed, waiting for validation by a brake test validator.
+                    </div>
+                    <div class="alert alert-info" role="alert" invisible="state != 'replaced'">
+                        This test was replaced by a correction:
+                        <field name="replaced_by_id" nolabel="1" class="d-inline"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="order_id"/>
+                            <field name="dossier_id"/>
+                            <field name="replaces_id" invisible="not replaces_id"/>
+                            <field name="form_id" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                        <group>
+                            <field name="equipment_id"/>
+                            <field name="lot_id"/>
+                            <field name="result" widget="badge" readonly="1" string="Result"
+                                   decoration-success="result == 'ok'"
+                                   decoration-danger="result == 'not_ok'"/>
+                        </group>
+                    </group>
+                    <group string="Wagon">
+                        <group>
+                            <field name="wagon_number" readonly="state in ('done', 'validated', 'replaced')"/>
+                            <field name="keeper_marking" readonly="state in ('done', 'validated', 'replaced')" placeholder="e.g. D-VTG"/>
+                            <field name="customer_reference" readonly="state in ('done', 'validated', 'replaced')"/>
+                            <field name="date" readonly="state in ('done', 'validated', 'replaced')" placeholder="Set on completion"/>
+                        </group>
+                        <group>
+                            <field name="uic" readonly="state in ('done', 'validated', 'replaced')" placeholder="e.g. Sgns"/>
+                            <field name="brake_inscription" readonly="state in ('done', 'validated', 'replaced')" placeholder="e.g. KE-GP-A"/>
+                            <field name="test_type_id" widget="radio" readonly="state in ('done', 'validated', 'replaced')"/>
+                            <field name="performer_id" readonly="state in ('done', 'validated', 'replaced')"
+                                   options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <separator string="Work carried out"/>
+                    <field name="work_line_ids" readonly="state in ('done', 'validated', 'replaced')" nolabel="1">
+                        <list editable="bottom" create="0" delete="0"
+                              decoration-danger="result == 'not_ok'" decoration-muted="result == 'not_done'">
+                            <field name="work_id" column_invisible="1"/>
+                            <field name="mobile_skip" column_invisible="1"/>
+                            <field name="name" readonly="1"/>
+                            <field name="result" widget="selection_badge" required="0"/>
+                            <field name="note" optional="show"/>
+                        </list>
+                        <kanban create="0" delete="0">
+                            <field name="result"/>
+                            <templates>
+                                <t t-name="card">
+                                    <div class="d-flex justify-content-between gap-2">
+                                        <field name="name" class="fw-bold"/>
+                                        <field name="result" widget="badge"
+                                               decoration-success="result == 'ok'"
+                                               decoration-danger="result == 'not_ok'"
+                                               decoration-muted="result == 'not_done'"/>
+                                    </div>
+                                    <field name="note" class="text-muted"/>
+                                </t>
+                            </templates>
+                        </kanban>
+                    </field>
+                    <div class="text-muted small mb-2">
+                        Not done (mobile) is only allowed for the items marked (M): sliding points greased, air reservoir drained and checked.
+                    </div>
+                    <separator string="Measurements"/>
+                    <div class="text-muted small mb-2">
+                        Fill in only the rows this wagon has: rows without a measured value are not printed.
+                        Minimum and maximum follow from the nominal value or the default of the row and can be changed.
+                        Nominal values are proposed from the previous brake test of the wagon.
+                    </div>
+                    <field name="measure_line_ids" readonly="state in ('done', 'validated', 'replaced')" nolabel="1">
+                        <list editable="bottom" create="0" delete="0"
+                              decoration-danger="out_of_range" decoration-muted="not measured">
+                            <field name="measure_type_id" column_invisible="1"/>
+                            <field name="out_of_range" column_invisible="1"/>
+                            <field name="name" readonly="1"/>
+                            <field name="nominal" optional="show"/>
+                            <field name="min_value" optional="show"/>
+                            <field name="max_value" optional="show"/>
+                            <field name="measured" decoration-bf="1"/>
+                            <field name="unit" readonly="1"/>
+                            <field name="note" optional="show"/>
+                        </list>
+                        <kanban create="0" delete="0">
+                            <field name="out_of_range"/>
+                            <field name="measured"/>
+                            <field name="min_value"/>
+                            <field name="nominal"/>
+                            <field name="max_value"/>
+                            <templates>
+                                <t t-name="card">
+                                    <div class="d-flex justify-content-between gap-2">
+                                        <field name="name" class="fw-bold"/>
+                                        <span t-att-class="record.out_of_range.raw_value ? 'text-danger fw-bold' : ''" t-if="record.measured.raw_value">
+                                            <field name="measured"/> <field name="unit"/>
+                                        </span>
+                                    </div>
+                                    <div class="text-muted small">
+                                        <span t-if="record.min_value.raw_value">Min. <field name="min_value"/>  </span>
+                                        <span t-if="record.nominal.raw_value">Nom. <field name="nominal"/>  </span>
+                                        <span t-if="record.max_value.raw_value">Max. <field name="max_value"/></span>
+                                    </div>
+                                    <field name="note" class="text-muted"/>
+                                </t>
+                            </templates>
+                        </kanban>
+                    </field>
+                    <group string="Measuring tools and components">
+                        <group>
+                            <field name="device_ids" widget="many2many_tags" options="{'no_create': True}"
+                                   readonly="state in ('done', 'validated', 'replaced')"/>
+                            <field name="instruments_note" readonly="state in ('done', 'validated', 'replaced')"/>
+                        </group>
+                        <group>
+                            <field name="removed_parts" readonly="state in ('done', 'validated', 'replaced')"/>
+                            <field name="mounted_parts" readonly="state in ('done', 'validated', 'replaced')"/>
+                        </group>
+                    </group>
+                    <field name="note" readonly="state in ('done', 'validated', 'replaced')" placeholder="Remarks"/>
+                    <group string="Result">
+                        <group>
+                            <field name="result_proposal" widget="badge" readonly="1"
+                                   decoration-success="result_proposal == 'ok'"
+                                   decoration-danger="result_proposal == 'not_ok'"/>
+                            <field name="deviation_text" readonly="1" invisible="not deviation_text"/>
+                            <field name="result" widget="radio" options="{'horizontal': true}"
+                                   readonly="state in ('done', 'validated', 'replaced')"/>
+                            <field name="result_note"
+                                   invisible="result != 'ok' or result_proposal != 'not_ok'"
+                                   required="result == 'ok' and result_proposal == 'not_ok' and state in ('draft', 'progress')"
+                                   readonly="state in ('done', 'validated', 'replaced')"/>
+                        </group>
+                        <group>
+                            <field name="completed_by_id" invisible="not completed_by_id" string="Completed by"/>
+                            <field name="completed_at" invisible="not completed_at" string="Completed on"/>
+                            <field name="validated_by_id" invisible="not validated_by_id"/>
+                            <field name="validated_at" invisible="not validated_at"/>
+                        </group>
+                    </group>
+                    <div class="mt-4 mb-2" invisible="state not in ('draft', 'progress')">
+                        <button name="action_complete" string="Complete" type="object"
+                                class="btn btn-primary btn-lg w-100"
+                                confirm="After completing, the brake test is locked and goes to validation. Continue?"/>
+                    </div>
+                    <div class="mt-4 mb-2 d-grid gap-2" invisible="not can_validate">
+                        <button name="action_validate" string="Validate" type="object"
+                                class="btn btn-success btn-lg"
+                                confirm="You confirm the correct execution of the work and the safe state of the brake system. Continue?"/>
+                        <button name="action_open_reject" string="Reject" type="object"
+                                class="btn btn-secondary btn-lg"/>
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="fsm_brake_test_list" model="ir.ui.view">
+        <field name="name">fsm.brake.test.list</field>
+        <field name="model">fsm.brake.test</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-muted="state == 'replaced'" decoration-warning="state == 'done'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="equipment_id"/>
+                <field name="lot_id" optional="hide"/>
+                <field name="order_id"/>
+                <field name="dossier_id"/>
+                <field name="test_type_id"/>
+                <field name="performer_id"/>
+                <field name="validated_by_id" optional="show"/>
+                <field name="result" widget="badge"
+                       decoration-success="result == 'ok'"
+                       decoration-danger="result == 'not_ok'"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'validated'"
+                       decoration-warning="state == 'done'"
+                       decoration-info="state == 'progress'"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="fsm_brake_test_search" model="ir.ui.view">
+        <field name="name">fsm.brake.test.search</field>
+        <field name="model">fsm.brake.test</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="equipment_id"/>
+                <field name="lot_id"/>
+                <field name="order_id"/>
+                <field name="dossier_id"/>
+                <field name="performer_id"/>
+                <filter name="to_validate" string="To validate" domain="[('state', '=', 'done')]"/>
+                <filter name="open" string="Open" domain="[('state', 'in', ('draft', 'progress'))]"/>
+                <filter name="validated" string="Validated" domain="[('state', '=', 'validated')]"/>
+                <filter name="not_replaced" string="Not replaced" domain="[('state', '!=', 'replaced')]"/>
+                <separator/>
+                <filter name="not_ok" string="Not OK" domain="[('result', '=', 'not_ok')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="g_equipment" string="Wagon" context="{'group_by': 'equipment_id'}"/>
+                    <filter name="g_type" string="Brake test type" context="{'group_by': 'test_type_id'}"/>
+                    <filter name="g_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_fsm_brake_test" model="ir.actions.act_window">
+        <field name="name">Brake tests</field>
+        <field name="res_model">fsm.brake.test</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_not_replaced': 1, 'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No brake tests yet</p>
+            <p>Add a Remtest line to a dossier, link a work order and click Brake test.</p>
+        </field>
+    </record>
+</odoo>

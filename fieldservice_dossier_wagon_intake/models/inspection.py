@@ -106,6 +106,7 @@ WAGON_FIELDS = {
     'revision_date': 'revision_date',
     'uic': 'uic_code',
     'tare_kg': 'tare',
+    'brake_inscription': 'brake_inscription',
 }
 
 # Fields the inspector must fill in before the inspection can be completed.
@@ -242,7 +243,10 @@ class Intake(models.Model):
         inverse='_inverse_wagon_properties', store=True, readonly=False,
         help="Filled in from the date in the revision frame. "
         "Shared with the wagon and its other forms.")
-    brake_inscription = fields.Char(string='Brake inscription')
+    brake_inscription = fields.Char(
+        string='Brake inscription', compute='_compute_wagon_data',
+        inverse='_inverse_wagon_properties', store=True, readonly=False,
+        help="Shared with the wagon's brake inscription and its other forms.")
     uic = fields.Char(
         string='UIC', compute='_compute_wagon_data',
         inverse='_inverse_wagon_properties', store=True, readonly=False,

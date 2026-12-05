@@ -1,0 +1,1650 @@
+#
+msgid ""
+msgstr ""
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+msgid "%(name)s: %(value)s %(unit)s is outside %(limits)s"
+msgstr "%(name)s: %(value)s %(unit)s liegt außerhalb %(limits)s"
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+msgid "'%s' cannot be skipped: choose OK or Not OK."
+msgstr "'%s' kann nicht übersprungen werden: wählen Sie i.O. oder nicht i.O."
+
+#. module: fieldservice_brake_test
+#: model:ir.actions.report,print_report_name:fieldservice_brake_test.action_report_brake_test_rsn
+msgid "'Remtest - %s' % (object.name)"
+msgstr "'Bremsprüfung - %s' % (object.name)"
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_work_line_form
+msgid ""
+"(M): may be \"Not done (mobile)\" when the work is done by the mobile team."
+msgstr ""
+"(M): darf „Nicht durchgeführt (mobil)“ sein, wenn die Arbeit vom mobilen "
+"Team ausgeführt wird."
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid "<strong>Rejected: </strong>"
+msgstr "<strong>Abgelehnt: </strong>"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_a1
+msgid "A dimension 1"
+msgstr "A-Maß 1"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_a2
+msgid "A dimension 2"
+msgstr "A-Maß 2"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_a3
+msgid "A dimension 3"
+msgstr "A-Maß 3"
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid ""
+"A new, editable copy is made and this test is marked Replaced. Continue?"
+msgstr ""
+"Eine neue, bearbeitbare Kopie wird erstellt und diese Prüfung als Ersetzt "
+"markiert. Fortfahren?"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__message_needaction
+msgid "Action Needed"
+msgstr "Aktion notwendig"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_device__active
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_form__active
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_type__active
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_type__active
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work__active
+msgid "Active"
+msgstr "Aktiv"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__activity_ids
+msgid "Activities"
+msgstr "Aktivitäten"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Aktivitätsausnahme-Dekoration"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__activity_state
+msgid "Activity State"
+msgstr "Status der Aktivität"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Symbol des Aktivitätstyps"
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.actions.act_window,help:fieldservice_brake_test.action_fsm_brake_test
+msgid ""
+"Add a Remtest line to a dossier, link a work order and click Brake test."
+msgstr ""
+"Fügen Sie einem Dossier eine Bremsprüfungs-Zeile hinzu, verknüpfen Sie einen"
+" Arbeitsauftrag und klicken Sie auf Bremsprüfung."
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid ""
+"After completing, the brake test is locked and goes to validation. Continue?"
+msgstr ""
+"Nach dem Abschließen ist die Bremsprüfung gesperrt und geht zur Validierung."
+" Fortfahren?"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.work,name:fieldservice_brake_test.brake_test_work_reservoir
+msgid "Air reservoir checked"
+msgstr "Druckluftbehälter geprüft"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.work,name:fieldservice_brake_test.brake_test_work_drained
+msgid "Air reservoir drained"
+msgstr "Druckbehälter entwässert"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__message_attachment_count
+msgid "Attachment Count"
+msgstr "Anzahl Anhänge"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.type,name:fieldservice_brake_test.brake_test_type_br0_st1
+msgid "Br0 St1"
+msgstr "Br0 St1"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.type,name:fieldservice_brake_test.brake_test_type_br0_st12
+msgid "Br0 St1+2"
+msgstr "Br0 St1+2"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.type,name:fieldservice_brake_test.brake_test_type_br2
+msgid "Br2"
+msgstr "Br2"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.type,name:fieldservice_brake_test.brake_test_type_br3
+msgid "Br3"
+msgstr "Br3"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_order__brake_test_count
+msgid "Brake Test Count"
+msgstr "Anzahl Bremsprüfungen"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.work,name:fieldservice_brake_test.brake_test_work_block_locks
+msgid "Brake block locking on the brake block holders"
+msgstr "Sicherung der Bremsklötze an den Bremsklotzhaltern"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.work,name:fieldservice_brake_test.brake_test_work_block_thickness
+msgid "Brake block thickness measured"
+msgstr "Stärke der Bremsklotzsohlen gemessen"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__brake_inscription
+msgid "Brake inscription"
+msgstr "Bremsanschrift"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.work,name:fieldservice_brake_test.brake_test_work_inscriptions
+msgid "Brake inscriptions checked"
+msgstr "Bremsanschriften geprüft"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.work,name:fieldservice_brake_test.brake_test_work_regulator
+msgid "Brake regulator checked / adjusted"
+msgstr "Gestängesteller geprüft / eingestellt"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.work,name:fieldservice_brake_test.brake_test_work_rigging
+msgid "Brake rigging moves freely"
+msgstr "Bremsgestänge beweglich"
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+#: model:ir.model,name:fieldservice_brake_test.model_fsm_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_dossier_inspection__brake_test_id
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_dossier_form_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_dossier_inspection_form_brake_test
+msgid "Brake test"
+msgstr "Bremsprüfung"
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+msgid "Brake test %s is completed and locked."
+msgstr "Bremsprüfung %s ist abgeschlossen und gesperrt."
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+msgid "Brake test %s is not waiting for validation."
+msgstr "Bremsprüfung %s wartet nicht auf Validierung."
+
+#. module: fieldservice_brake_test
+#: model:ir.actions.report,name:fieldservice_brake_test.action_report_brake_test_rsn
+msgid "Brake test - RSN FG04-01_03-03.01"
+msgstr "Bremsprüfung - RSN FG04-01_03-03.01"
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+msgid "Brake test completed (%s), waiting for validation."
+msgstr "Bremsprüfung abgeschlossen (%s), wartet auf Validierung."
+
+#. module: fieldservice_brake_test
+#: model:ir.model,name:fieldservice_brake_test.model_fsm_brake_test_device
+msgid "Brake test device"
+msgstr "Bremsprüfgerät"
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+msgid "Brake test device or other measuring tool"
+msgstr "Bremsprüfgerät oder anderes Messwerkzeug"
+
+#. module: fieldservice_brake_test
+#: model:ir.actions.act_window,name:fieldservice_brake_test.action_fsm_brake_test_device
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__device_ids
+#: model:ir.ui.menu,name:fieldservice_brake_test.menu_fsm_brake_test_device
+msgid "Brake test devices"
+msgstr "Bremsprüfgeräte"
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_order_form_brake_test
+msgid "Brake test done"
+msgstr "Bremsprüfung erledigt"
+
+#. module: fieldservice_brake_test
+#: model:ir.model,name:fieldservice_brake_test.model_fsm_brake_test_measure_type
+msgid "Brake test measurement"
+msgstr "Bremsprüfungsmessung"
+
+#. module: fieldservice_brake_test
+#: model:ir.model,name:fieldservice_brake_test.model_fsm_brake_test_measure_line
+msgid "Brake test measurement line"
+msgstr "Messzeile Bremsprüfung"
+
+#. module: fieldservice_brake_test
+#: model:ir.actions.act_window,name:fieldservice_brake_test.action_fsm_brake_test_measure_type
+#: model:ir.ui.menu,name:fieldservice_brake_test.menu_fsm_brake_test_measure_type
+msgid "Brake test measurements"
+msgstr "Bremsprüfungsmessungen"
+
+#. module: fieldservice_brake_test
+#: model:ir.model,name:fieldservice_brake_test.model_fsm_brake_test_form
+msgid "Brake test print layout"
+msgstr "Drucklayout Bremsprüfung"
+
+#. module: fieldservice_brake_test
+#: model:ir.actions.act_window,name:fieldservice_brake_test.action_fsm_brake_test_form
+#: model:ir.ui.menu,name:fieldservice_brake_test.menu_fsm_brake_test_form
+msgid "Brake test print layouts"
+msgstr "Drucklayouts Bremsprüfung"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_dossier_inspection__brake_test_form_id
+msgid "Brake test protocol"
+msgstr "Bremsprüfprotokoll"
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+msgid "Brake test rejected: %s"
+msgstr "Bremsprüfung abgelehnt: %s"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_order__brake_test_state
+msgid "Brake test status"
+msgstr "Status Bremsprüfung"
+
+#. module: fieldservice_brake_test
+#: model:ir.model,name:fieldservice_brake_test.model_fsm_brake_test_type
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__test_type_id
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_search
+msgid "Brake test type"
+msgstr "Art der Bremsprüfung"
+
+#. module: fieldservice_brake_test
+#: model:ir.actions.act_window,name:fieldservice_brake_test.action_fsm_brake_test_type
+#: model:ir.ui.menu,name:fieldservice_brake_test.menu_fsm_brake_test_type
+msgid "Brake test types"
+msgstr "Arten der Bremsprüfung"
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+msgid "Brake test validated (%s)."
+msgstr "Bremsprüfung validiert (%s)."
+
+#. module: fieldservice_brake_test
+#: model:res.groups,name:fieldservice_brake_test.group_brake_test_validator
+msgid "Brake test validator"
+msgstr "Bremsprüfungs-Validierer"
+
+#. module: fieldservice_brake_test
+#: model:ir.model,name:fieldservice_brake_test.model_fsm_brake_test_work
+msgid "Brake test work item"
+msgstr "Arbeit Bremsprüfung"
+
+#. module: fieldservice_brake_test
+#: model:ir.actions.act_window,name:fieldservice_brake_test.action_fsm_brake_test_work
+#: model:ir.ui.menu,name:fieldservice_brake_test.menu_fsm_brake_test_work
+msgid "Brake test work items"
+msgstr "Arbeiten Bremsprüfung"
+
+#. module: fieldservice_brake_test
+#: model:ir.model,name:fieldservice_brake_test.model_fsm_brake_test_work_line
+msgid "Brake test work line"
+msgstr "Arbeitszeile Bremsprüfung"
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/fsm_order.py:0
+#: model:ir.actions.act_window,name:fieldservice_brake_test.action_fsm_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_equipment__brake_test_ids
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_order__brake_test_ids
+#: model:ir.ui.menu,name:fieldservice_brake_test.menu_fsm_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_equipment_form_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_order_form_brake_test
+msgid "Brake tests"
+msgstr "Bremsprüfungen"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_c1e
+msgid "C1 pressure empty"
+msgstr "C1-Druck leer"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_c1l
+msgid "C1 pressure loaded"
+msgstr "C1-Druck beladen"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_c2e
+msgid "C2 pressure empty"
+msgstr "C2-Druck leer"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_c2l
+msgid "C2 pressure loaded"
+msgstr "C2-Druck beladen"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_c3e
+msgid "C3 pressure empty"
+msgstr "C3-Druck leer"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_c3l
+msgid "C3 pressure loaded"
+msgstr "C3-Druck beladen"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__can_validate
+msgid "Can Validate"
+msgstr "Kann validieren"
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_reject_form
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_form__code
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_type__code
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_type__code
+msgid "Code"
+msgstr "Code"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__company_id
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_device__company_id
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_line__company_id
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work_line__company_id
+msgid "Company"
+msgstr "Unternehmen"
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid "Complete"
+msgstr "Abschließen"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields.selection,name:fieldservice_brake_test.selection__fsm_order__brake_test_state__done
+msgid "Completed"
+msgstr "Abgeschlossen"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__completed_at
+msgid "Completed At"
+msgstr "Abgeschlossen am"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__completed_by_id
+msgid "Completed By"
+msgstr "Abgeschlossen von"
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid "Completed by"
+msgstr "Abgeschlossen von"
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid "Completed on"
+msgstr "Abgeschlossen am"
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid "Completed, waiting for validation by a brake test validator."
+msgstr ""
+"Abgeschlossen, wartet auf Validierung durch einen Bremsprüfungs-Validierer."
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid "Correct"
+msgstr "Korrigieren"
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+msgid "Correction of %s."
+msgstr "Korrektur von %s."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__create_uid
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_device__create_uid
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_form__create_uid
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_line__create_uid
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_type__create_uid
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_reject__create_uid
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_type__create_uid
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work__create_uid
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work_line__create_uid
+msgid "Created by"
+msgstr "Erstellt von"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__create_date
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_device__create_date
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_form__create_date
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_line__create_date
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_type__create_date
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_reject__create_date
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_type__create_date
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work__create_date
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work_line__create_date
+msgid "Created on"
+msgstr "Erstellt am"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__customer_reference
+msgid "Customer order reference"
+msgstr "Kundenauftragsnummer"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__date
+msgid "Date performed"
+msgstr "Ausführungsdatum"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_form__is_default
+msgid "Default layout"
+msgstr "Standardlayout"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_type__max_default
+msgid "Default maximum"
+msgstr "Standardmaximum"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_type__min_default
+msgid "Default minimum"
+msgstr "Standardminimum"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_type__nominal_default
+msgid "Default nominal value"
+msgstr "Standard-Sollwert"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__deviation_text
+msgid "Deviation Text"
+msgstr "Abweichungen"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__display_name
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_device__display_name
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_form__display_name
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_line__display_name
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_type__display_name
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_reject__display_name
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_type__display_name
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work__display_name
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work_line__display_name
+msgid "Display Name"
+msgstr "Anzeigename"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__dossier_id
+msgid "Dossier"
+msgstr "Dossier"
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+#: code:addons/fieldservice_brake_test/models/fsm_order.py:0
+msgid "Dossier %s is closed or cancelled."
+msgstr "Dossier %s ist abgeschlossen oder storniert."
+
+#. module: fieldservice_brake_test
+#: model:ir.model,name:fieldservice_brake_test.model_fsm_dossier_inspection
+msgid "Dossier Inspection Line"
+msgstr "Dossier-Inspektionszeile"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__inspection_id
+msgid "Dossier inspection line"
+msgstr "Inspektionszeile des Dossiers"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test__brake_inscription
+msgid "E.g. KE-GP-A. Shared with the wagon and its other forms."
+msgstr "Z. B. KE-GP-A. Mit dem Wagen und seinen anderen Formularen geteilt."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__lot_id
+msgid "EVN/UIC serial number"
+msgstr "EVN/UIC-Seriennummer"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__filled_by_id
+msgid "Entered by"
+msgstr "Erfasst von"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields.selection,name:fieldservice_brake_test.selection__fsm_brake_test_measure_type__limit_mode__free
+msgid "Entered per test"
+msgstr "Pro Prüfung eingegeben"
+
+#. module: fieldservice_brake_test
+#: model:ir.model,name:fieldservice_brake_test.model_fsm_equipment
+msgid "Field Service Equipment"
+msgstr "Field-Service-Ausrüstung"
+
+#. module: fieldservice_brake_test
+#: model:ir.model,name:fieldservice_brake_test.model_fsm_order
+msgid "Field Service Order"
+msgstr "Field-Service-Auftrag"
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_order_form_brake_test
+msgid "Fill in brake test"
+msgstr "Bremsprüfung ausfüllen"
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid ""
+"Fill in only the rows this wagon has: rows without a measured value are not printed.\n"
+"                        Minimum and maximum follow from the nominal value or the default of the row and can be changed.\n"
+"                        Nominal values are proposed from the previous brake test of the wagon."
+msgstr ""
+"Füllen Sie nur die Zeilen aus, die dieser Wagen hat: Zeilen ohne Messwert "
+"werden nicht gedruckt. Minimum und Maximum ergeben sich aus dem Sollwert "
+"oder dem Standard der Zeile und können geändert werden. Sollwerte werden aus"
+" der vorigen Bremsprüfung des Wagens vorgeschlagen."
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+msgid ""
+"Fill in these fields before completing the brake test:\n"
+"%s"
+msgstr ""
+"Füllen Sie diese Felder aus, bevor Sie die Bremsprüfung abschließen:\n"
+"%s"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_fill_g1
+msgid "Filling time G 1"
+msgstr "Füllzeit G 1"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_fill_g2
+msgid "Filling time G 2"
+msgstr "Füllzeit G 2"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_fill_p1
+msgid "Filling time P 1"
+msgstr "Füllzeit P 1"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_fill_p2
+msgid "Filling time P 2"
+msgstr "Füllzeit P 2"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__result
+msgid "Final result"
+msgstr "Endergebnis"
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/fsm_dossier_inspection.py:0
+msgid ""
+"First link a work order to the %s line (use the + button). The brake test is"
+" saved on that work order."
+msgstr ""
+"Verknüpfen Sie zuerst einen Arbeitsauftrag mit der Zeile %s (Schaltfläche "
+"+). Die Bremsprüfung wird in diesem Arbeitsauftrag gespeichert."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields.selection,name:fieldservice_brake_test.selection__fsm_brake_test_measure_type__limit_mode__fixed
+msgid "Fixed minimum / maximum"
+msgstr "Festes Minimum / Maximum"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__message_follower_ids
+msgid "Followers"
+msgstr "Follower"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Follower (Partner)"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "FontAwesome-Icon, z. B. fa-tasks"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields.selection,name:fieldservice_brake_test.selection__fsm_brake_test_measure_type__limit_mode__nominal
+msgid "From the nominal value"
+msgstr "Aus dem Sollwert"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test_measure_type__limit_mode
+msgid ""
+"From the nominal value: minimum = nominal - tolerance, maximum = nominal + tolerance, as soon as the nominal value is entered.\n"
+"Fixed: the default minimum and maximum below.\n"
+"Entered per test: no default.\n"
+"The values can always be changed on the test."
+msgstr ""
+"Aus dem Sollwert: Minimum = Sollwert - Toleranz, Maximum = Sollwert + Toleranz, sobald der Sollwert eingegeben ist.\n"
+"Fest: das Standardminimum und -maximum unten.\n"
+"Pro Prüfung eingegeben: kein Standard.\n"
+"Die Werte können in der Prüfung immer geändert werden."
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.type,name:fieldservice_brake_test.brake_test_type_function
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_type__is_function_test
+msgid "Function test"
+msgstr "Funktionsprüfung"
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_search
+msgid "Group By"
+msgstr "Gruppieren nach"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__has_message
+msgid "Has Message"
+msgstr "Hat eine Nachricht"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_order__has_brake_line
+msgid "Has brake test line"
+msgstr "Hat Bremsprüfungszeile"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__id
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_device__id
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_form__id
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_line__id
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_type__id
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_reject__id
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_type__id
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work__id
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__activity_exception_icon
+msgid "Icon"
+msgstr "Icon"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icon, um eine Ausnahmeaktivität anzuzeigen."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Falls markiert, erfordern neue Nachrichten Ihre Aufmerksamkeit."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test__message_has_error
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+"Falls markiert, weisen einige Nachrichten einen Zustellungsfehler auf."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields.selection,name:fieldservice_brake_test.selection__fsm_brake_test__state__progress
+msgid "In progress"
+msgstr "In Bearbeitung"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__message_is_follower
+msgid "Is Follower"
+msgstr "Ist Follower"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_dossier_inspection__is_brake_test
+msgid "Is brake test"
+msgstr "Ist Bremsprüfung"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test__keeper_marking
+msgid "Keeper / ECM marking on the wagon, e.g. D-VTG."
+msgstr "Halter- / ECM-Kennzeichnung am Wagen, z. B. D-VTG."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__keeper_marking
+msgid "Keeper marking"
+msgstr "Halterkennzeichnung"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__write_uid
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_device__write_uid
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_form__write_uid
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_line__write_uid
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_type__write_uid
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_reject__write_uid
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_type__write_uid
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work__write_uid
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work_line__write_uid
+msgid "Last Updated by"
+msgstr "Zuletzt aktualisiert von"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__write_date
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_device__write_date
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_form__write_date
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_line__write_date
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_type__write_date
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_reject__write_date
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_type__write_date
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work__write_date
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work_line__write_date
+msgid "Last Updated on"
+msgstr "Zuletzt aktualisiert am"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_dossier_inspection__brake_test_form_id
+msgid "Layout used for the print of the brake test."
+msgstr "Layout für den Druck der Bremsprüfung."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test_measure_line__measured
+msgid ""
+"Leave empty (0) when the wagon does not have this item: the row is then not "
+"printed."
+msgstr ""
+"Leer lassen (0), wenn der Wagen dieses Teil nicht hat: die Zeile wird dann "
+"nicht gedruckt."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test__date
+msgid "Left empty, it is set to the day the test is completed."
+msgstr "Leer gelassen, wird der Tag des Abschlusses der Prüfung eingetragen."
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_hl
+msgid "Main pipe pressure"
+msgstr "Druck Hauptluftleitung"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test_work__mobile_skip
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test_work_line__mobile_skip
+msgid ""
+"Marked (M) on the form: may get 'Not done (mobile)' instead of OK / Not OK "
+"when the work is done by the mobile team."
+msgstr ""
+"Auf dem Formular mit (M) markiert: darf „Nicht durchgeführt (mobil)“ statt "
+"i.O. / nicht i.O. erhalten, wenn die Arbeit vom mobilen Team ausgeführt "
+"wird."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_line__max_value
+msgid "Maximum"
+msgstr "Maximum"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work__mobile_skip
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work_line__mobile_skip
+msgid "May be skipped on mobile jobs"
+msgstr "Darf bei mobilen Einsätzen entfallen"
+
+#. module: fieldservice_brake_test
+#: model:res.groups,comment:fieldservice_brake_test.group_brake_test_validator
+msgid "May validate or reject completed brake tests (authorised person)."
+msgstr ""
+"Darf abgeschlossene Bremsprüfungen validieren oder ablehnen (befugte "
+"Person)."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_line__measured
+msgid "Measured"
+msgstr "Istwert"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_line__name
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_measure_line_form
+msgid "Measurement"
+msgstr "Messung"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_line__measure_type_id
+msgid "Measurement type"
+msgstr "Messart"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__measure_line_ids
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid "Measurements"
+msgstr "Messungen"
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid "Measuring tools and components"
+msgstr "Messwerkzeuge und Bauteile"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test__device_ids
+msgid "Measuring tools used. Managers add devices under Configuration."
+msgstr ""
+"Verwendete Messwerkzeuge. Manager fügen Geräte unter Konfiguration hinzu."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__message_has_error
+msgid "Message Delivery error"
+msgstr "Nachricht mit Zustellungsfehler"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__message_ids
+msgid "Messages"
+msgstr "Nachrichten"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_line__min_value
+msgid "Minimum"
+msgstr "Minimum"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_type__limit_mode
+msgid "Minimum / maximum"
+msgstr "Minimum / Maximum"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__mounted_parts
+msgid "Mounted pneumatic components (serial numbers)"
+msgstr "Eingebaute pneumatische Bauteile (Seriennummern)"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Frist für meine Aktivitäten"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_device__name
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_form__name
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_type__name
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_type__name
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work__name
+msgid "Name"
+msgstr "Name"
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+msgid "New"
+msgstr "Neu"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Nächste Aktivitätsfrist"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__activity_summary
+msgid "Next Activity Summary"
+msgstr "Zusammenfassung der nächsten Aktivität"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__activity_type_id
+msgid "Next Activity Type"
+msgstr "Nächster Aktivitätstyp"
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.actions.act_window,help:fieldservice_brake_test.action_fsm_brake_test
+msgid "No brake tests yet"
+msgstr "Noch keine Bremsprüfungen"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_line__nominal
+msgid "Nominal"
+msgstr "Sollwert"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields.selection,name:fieldservice_brake_test.selection__fsm_brake_test__result__not_ok
+#: model:ir.model.fields.selection,name:fieldservice_brake_test.selection__fsm_brake_test__result_proposal__not_ok
+#: model:ir.model.fields.selection,name:fieldservice_brake_test.selection__fsm_brake_test_work_line__result__not_ok
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_search
+msgid "Not OK"
+msgstr "Nicht OK"
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+msgid "Not OK: %s"
+msgstr "Nicht i.O.: %s"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields.selection,name:fieldservice_brake_test.selection__fsm_brake_test_work_line__result__not_done
+msgid "Not done (mobile)"
+msgstr "Nicht durchgeführt (mobil)"
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid ""
+"Not done (mobile) is only allowed for the items marked (M): sliding points "
+"greased, air reservoir drained and checked."
+msgstr ""
+"Nicht durchgeführt (mobil) ist nur für die mit (M) markierten Arbeiten "
+"erlaubt: Gleitstellen gefettet, Druckbehälter entwässert und geprüft."
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_search
+msgid "Not replaced"
+msgstr "Nicht ersetzt"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields.selection,name:fieldservice_brake_test.selection__fsm_brake_test__state__draft
+#: model:ir.model.fields.selection,name:fieldservice_brake_test.selection__fsm_order__brake_test_state__none
+msgid "Not started"
+msgstr "Nicht gestartet"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_device__note
+msgid "Note"
+msgstr "Notiz"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Anzahl der Aktionen"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__message_has_error_counter
+msgid "Number of errors"
+msgstr "Anzahl der Fehler"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Anzahl der Nachrichten, die eine Aktion erfordern"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Anzahl der Nachrichten mit Zustellungsfehler."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields.selection,name:fieldservice_brake_test.selection__fsm_brake_test__result__ok
+#: model:ir.model.fields.selection,name:fieldservice_brake_test.selection__fsm_brake_test__result_proposal__ok
+#: model:ir.model.fields.selection,name:fieldservice_brake_test.selection__fsm_brake_test_work_line__result__ok
+msgid "OK"
+msgstr "OK"
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+msgid "Only a brake test validator can validate or reject a brake test."
+msgstr ""
+"Nur ein Bremsprüfungs-Validierer kann eine Bremsprüfung validieren oder "
+"ablehnen."
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+msgid "Only a validated brake test can be corrected."
+msgstr "Nur eine validierte Bremsprüfung kann korrigiert werden."
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+msgid "Only brake tests that are not started can be deleted."
+msgstr "Nur nicht begonnene Bremsprüfungen können gelöscht werden."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields.selection,name:fieldservice_brake_test.selection__fsm_order__brake_test_state__open
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_search
+msgid "Open"
+msgstr "Offen"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test__customer_reference
+msgid ""
+"Order reference of the customer for the repair of the wagon, if any. "
+"Proposed from the dossier."
+msgstr ""
+"Auftragsnummer des Kunden für die Reparatur des Wagens, falls vorhanden. Aus"
+" dem Dossier vorgeschlagen."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__instruments_note
+msgid "Other measuring tools"
+msgstr "Andere Messwerkzeuge"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_line__out_of_range
+msgid "Out of limits"
+msgstr "Außerhalb der Grenzen"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields.selection,name:fieldservice_brake_test.selection__fsm_brake_test__result_proposal__pending
+msgid "Pending"
+msgstr "Ausstehend"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__performer_id
+msgid "Performed by"
+msgstr "Durchgeführt von"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.work,name:fieldservice_brake_test.brake_test_work_pin_locks
+msgid "Pin locking in order"
+msgstr "Bolzensicherungen in Ordnung"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.work,name:fieldservice_brake_test.brake_test_work_pins
+msgid "Pins move freely"
+msgstr "Bolzen beweglich"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_stroke1e
+msgid "Piston stroke 1 empty"
+msgstr "Kolbenhub 1 leer"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_stroke1l
+msgid "Piston stroke 1 loaded"
+msgstr "Kolbenhub 1 beladen"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_stroke2e
+msgid "Piston stroke 2 empty"
+msgstr "Kolbenhub 2 leer"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_stroke2l
+msgid "Piston stroke 2 loaded"
+msgstr "Kolbenhub 2 beladen"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_stroke3e
+msgid "Piston stroke 3 empty"
+msgstr "Kolbenhub 3 leer"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_stroke3l
+msgid "Piston stroke 3 loaded"
+msgstr "Kolbenhub 3 beladen"
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid "Print"
+msgstr "Drucken"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__form_id
+msgid "Print layout"
+msgstr "Drucklayout"
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_dossier_inspection_form_brake_test
+msgid "Print preview"
+msgstr "Druckvorschau"
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_dossier_form_brake_test
+msgid "Print preview of the brake test"
+msgstr "Druckvorschau der Bremsprüfung"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_type__print_label
+msgid "Printed as"
+msgstr "Gedruckt als"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_type__print_hint
+msgid "Printed hint"
+msgstr "Gedruckter Hinweis"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test_type__is_function_test
+msgid "Printed in the Function test box instead of the brake revision boxes."
+msgstr "Im Feld Funktionsprüfung statt in den Feldern Bremsrevision gedruckt."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_type__print_nl
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work__print_nl
+msgid "Printed text (Dutch)"
+msgstr "Gedruckter Text (Niederländisch)"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_type__print_de
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work__print_de
+msgid "Printed text (German)"
+msgstr "Gedruckter Text (Deutsch)"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test__result
+msgid ""
+"Proposed from the work and the measurements. OK despite a deviation needs a "
+"reason."
+msgstr ""
+"Aus den Arbeiten und Messungen vorgeschlagen. i.O. trotz Abweichung "
+"erfordert eine Begründung."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__result_proposal
+msgid "Proposed result"
+msgstr "Vorgeschlagenes Ergebnis"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__rating_ids
+msgid "Ratings"
+msgstr "Bewertungen"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_reject__reason
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_reject_form
+msgid "Reason"
+msgstr "Grund"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__result_note
+msgid "Reason for OK"
+msgstr "Begründung für i.O."
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+msgid "Reason for OK: the result is OK while there are deviations"
+msgstr ""
+"Begründung für i.O.: das Ergebnis ist i.O., obwohl es Abweichungen gibt"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__name
+msgid "Reference"
+msgstr "Referenz"
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_reject_form
+msgid "Reject"
+msgstr "Ablehnen"
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+#: model:ir.model,name:fieldservice_brake_test.model_fsm_brake_test_reject
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_reject_form
+msgid "Reject brake test"
+msgstr "Bremsprüfung ablehnen"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__reject_reason
+msgid "Rejection reason"
+msgstr "Ablehnungsgrund"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_release_g1
+msgid "Release time G 1"
+msgstr "Lösezeit G 1"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_release_g2
+msgid "Release time G 2"
+msgstr "Lösezeit G 2"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_release_p1
+msgid "Release time P 1"
+msgstr "Lösezeit P 1"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_release_p2
+msgid "Release time P 2"
+msgstr "Lösezeit P 2"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_line__note
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work_line__note
+msgid "Remark"
+msgstr "Bemerkung"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__note
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid "Remarks"
+msgstr "Bemerkungen"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__removed_parts
+msgid "Removed pneumatic components (serial numbers)"
+msgstr "Ausgebaute pneumatische Bauteile (Seriennummern)"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields.selection,name:fieldservice_brake_test.selection__fsm_brake_test__state__replaced
+msgid "Replaced"
+msgstr "Ersetzt"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__replaced_by_id
+msgid "Replaced by"
+msgstr "Ersetzt durch"
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+msgid "Replaced by %s for a correction."
+msgstr "Durch %s zur Korrektur ersetzt."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__replaces_id
+msgid "Replaces"
+msgstr "Ersetzt"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_form__report_id
+msgid "Report"
+msgstr "Bericht"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test__result_note
+msgid ""
+"Required when the result is OK while a work item is Not OK or a measurement "
+"is out of its limits."
+msgstr ""
+"Pflicht, wenn das Ergebnis i.O. ist, obwohl eine Arbeit nicht i.O. ist oder "
+"eine Messung außerhalb der Grenzen liegt."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__activity_user_id
+msgid "Responsible User"
+msgstr "Verantwortlicher Benutzer"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work_line__result
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid "Result"
+msgstr "Ergebnis"
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+msgid "Result of: %s"
+msgstr "Ergebnis von: %s"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS-Zustellungsfehler"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.work,name:fieldservice_brake_test.brake_test_work_safety_loops
+msgid "Safety loops of the brake beam in order"
+msgstr "Bremsfangschlingen in Ordnung"
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+msgid "Select a wagon on work order %s before entering the brake test."
+msgstr ""
+"Wählen Sie einen Wagen im Arbeitsauftrag %s, bevor Sie die Bremsprüfung "
+"eingeben."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_form__sequence
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_line__sequence
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_type__sequence
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_type__sequence
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work__sequence
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work_line__sequence
+msgid "Sequence"
+msgstr "Reihenfolge"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_device__serial_number
+msgid "Serial Number"
+msgstr "Seriennummer"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test_measure_line__max_value
+msgid ""
+"Set from the nominal value or the default of the measurement; can be "
+"changed. 0 = no maximum."
+msgstr ""
+"Aus dem Sollwert oder dem Standard der Messung gesetzt; änderbar. 0 = kein "
+"Maximum."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test_measure_line__min_value
+msgid ""
+"Set from the nominal value or the default of the measurement; can be "
+"changed. 0 = no minimum."
+msgstr ""
+"Aus dem Sollwert oder dem Standard der Messung gesetzt; änderbar. 0 = kein "
+"Minimum."
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid "Set on completion"
+msgstr "Beim Abschließen gesetzt"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.work,name:fieldservice_brake_test.brake_test_work_greased
+msgid "Sliding points greased"
+msgstr "Gleitstellen gefettet"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test_measure_type__print_hint
+msgid "Small text under the name, e.g. the tolerance."
+msgstr "Kleiner Text unter dem Namen, z. B. die Toleranz."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_form__reference
+msgid "Source document"
+msgstr "Quelldokument"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__state
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_line__state
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work_line__state
+msgid "State"
+msgstr "Status"
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_search
+msgid "Status"
+msgstr "Status"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status basierend auf Aktivitäten\n"
+"Überfällig: Fälligkeitsdatum bereits überschritten\n"
+"Heute: Aktivität ist für heute geplant\n"
+"Geplant: zukünftige Aktivitäten."
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_t1
+msgid "T1 pressure empty"
+msgstr "T1-Druck leer"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_t2
+msgid "T2 pressure empty"
+msgstr "T2-Druck leer"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_t3
+msgid "T3 pressure empty"
+msgstr "T3-Druck leer"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.measure.type,name:fieldservice_brake_test.brake_test_measure_t4
+msgid "T4 pressure empty"
+msgstr "T4-Druck leer"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test__performer_id
+msgid "Technician who carried out the test. Proposed from the work order."
+msgstr ""
+"Techniker, der die Prüfung durchgeführt hat. Aus dem Arbeitsauftrag "
+"vorgeschlagen."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_line__test_id
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_reject__test_id
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work_line__test_id
+msgid "Test"
+msgstr "Prüfung"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test_type__print_label
+msgid "Text of the tick box on the printed form, e.g. Br0 St1."
+msgstr "Text des Ankreuzfelds auf dem gedruckten Formular, z. B. Br0 St1."
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_reject_form
+msgid ""
+"The brake test goes back to the technician. Explain what has to be "
+"corrected."
+msgstr ""
+"Die Bremsprüfung geht zurück an den Techniker. Erklären Sie, was korrigiert "
+"werden muss."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.constraint,message:fieldservice_brake_test.constraint_fsm_brake_test_form_code_uniq
+msgid "The code of a brake test layout must be unique."
+msgstr "Der Code eines Drucklayouts der Bremsprüfung muss eindeutig sein."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.constraint,message:fieldservice_brake_test.constraint_fsm_brake_test_measure_type_code_uniq
+msgid "The code of a brake test measurement must be unique."
+msgstr "Der Code einer Bremsprüfungsmessung muss eindeutig sein."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.constraint,message:fieldservice_brake_test.constraint_fsm_brake_test_type_code_uniq
+msgid "The code of a brake test type must be unique."
+msgstr "Der Code einer Bremsprüfungsart muss eindeutig sein."
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_measure_line_form
+msgid "The measured value is outside the minimum / maximum."
+msgstr "Der Messwert liegt außerhalb von Minimum / Maximum."
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+msgid ""
+"The validator cannot be the technician who performed the brake test (%s)."
+msgstr ""
+"Der Validierer darf nicht der Techniker sein, der die Bremsprüfung "
+"durchgeführt hat (%s)."
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/fsm_dossier_inspection.py:0
+msgid "There is no brake test yet. Click 'Brake test' to enter it first."
+msgstr ""
+"Es gibt noch keine Bremsprüfung. Klicken Sie zuerst auf 'Bremsprüfung', um "
+"sie einzugeben."
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/fsm_dossier_inspection.py:0
+msgid "This form is only for the brake test."
+msgstr "Dieses Formular ist nur für die Bremsprüfung."
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid "This test was replaced by a correction:"
+msgstr "Diese Prüfung wurde durch eine Korrektur ersetzt:"
+
+#. module: fieldservice_brake_test
+#: model:fsm.brake.test.work,name:fieldservice_brake_test.brake_test_work_tightness
+msgid "Tightness of main pipe and brake system checked"
+msgstr "Dichtheit HL und Bremsanlage geprüft"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields.selection,name:fieldservice_brake_test.selection__fsm_brake_test__state__done
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_search
+msgid "To validate"
+msgstr "Zu validieren"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_type__tolerance_plus
+msgid "Tolerance +"
+msgstr "Toleranz +"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_type__tolerance_minus
+msgid "Tolerance -"
+msgstr "Toleranz -"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Typ der Ausnahmeaktivität im Datensatz."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__uic
+msgid "UIC code"
+msgstr "UIC-Code"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_line__unit
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_measure_type__unit
+msgid "Unit"
+msgstr "Einheit"
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+msgid "Use the workflow buttons."
+msgstr "Verwenden Sie die Workflow-Schaltflächen."
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+msgid ""
+"Use the workflow buttons; the work order and wagon of a brake test cannot be"
+" changed."
+msgstr ""
+"Verwenden Sie die Workflow-Schaltflächen; Arbeitsauftrag und Wagen einer "
+"Bremsprüfung können nicht geändert werden."
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid "Validate"
+msgstr "Validieren"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields.selection,name:fieldservice_brake_test.selection__fsm_brake_test__state__validated
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_search
+msgid "Validated"
+msgstr "Validiert"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__validated_by_id
+msgid "Validated by"
+msgstr "Validiert von"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__validated_at
+msgid "Validated on"
+msgstr "Validiert am"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__equipment_id
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_search
+msgid "Wagon"
+msgstr "Wagen"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__wagon_number
+msgid "Wagon number"
+msgstr "Wagennummer"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test__uic
+msgid "Wagon type, e.g. Sgns. Shared with the wagon and its other forms."
+msgstr ""
+"Wagentyp, z. B. Sgns. Mit dem Wagen und seinen anderen Formularen geteilt."
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__website_message_ids
+msgid "Website Messages"
+msgstr "Website-Nachrichten"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test__website_message_ids
+msgid "Website communication history"
+msgstr "Website-Kommunikationsverlauf"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work_line__work_id
+msgid "Work"
+msgstr "Arbeiten"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__order_id
+msgid "Work Order"
+msgstr "Arbeitsauftrag"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test__work_line_ids
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid "Work carried out"
+msgstr "Durchgeführte Arbeiten"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,field_description:fieldservice_brake_test.field_fsm_brake_test_work_line__name
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_work_line_form
+msgid "Work item"
+msgstr "Arbeit"
+
+#. module: fieldservice_brake_test
+#. odoo-python
+#: code:addons/fieldservice_brake_test/models/brake_test.py:0
+msgid "Work order %s already has a brake test."
+msgstr "Arbeitsauftrag %s hat bereits eine Bremsprüfung."
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid ""
+"You confirm the correct execution of the work and the safe state of the "
+"brake system. Continue?"
+msgstr ""
+"Sie bestätigen die ordnungsgemäße Ausführung der Arbeiten und den "
+"betriebssicheren Zustand des Bremssystems. Fortfahren?"
+
+#. module: fieldservice_brake_test
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test_measure_line__unit
+#: model:ir.model.fields,help:fieldservice_brake_test.field_fsm_brake_test_measure_type__unit
+msgid "bar, mm, s, ..."
+msgstr "bar, mm, s, ..."
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid "e.g. D-VTG"
+msgstr "z. B. D-VTG"
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid "e.g. KE-GP-A"
+msgstr "z. B. KE-GP-A"
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid "e.g. Sgns"
+msgstr "z. B. Sgns"
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid "Max."
+msgstr "Max."
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid "Min."
+msgstr "Min."
+
+#. module: fieldservice_brake_test
+#: model_terms:ir.ui.view,arch_db:fieldservice_brake_test.fsm_brake_test_form
+msgid "Nom."
+msgstr "Soll"

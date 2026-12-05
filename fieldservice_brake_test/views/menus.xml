@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_fsm_brake_test" name="Brake tests"
+              parent="fieldservice_dossier.menu_fsm_dossier_root"
+              action="action_fsm_brake_test" sequence="27"/>
+    <menuitem id="menu_fsm_brake_test_type" name="Brake test types"
+              parent="fieldservice_dossier.menu_fsm_dossier_config"
+              action="action_fsm_brake_test_type" sequence="70"/>
+    <menuitem id="menu_fsm_brake_test_work" name="Brake test work items"
+              parent="fieldservice_dossier.menu_fsm_dossier_config"
+              action="action_fsm_brake_test_work" sequence="71"/>
+    <menuitem id="menu_fsm_brake_test_measure_type" name="Brake test measurements"
+              parent="fieldservice_dossier.menu_fsm_dossier_config"
+              action="action_fsm_brake_test_measure_type" sequence="72"/>
+    <menuitem id="menu_fsm_brake_test_device" name="Brake test devices"
+              parent="fieldservice_dossier.menu_fsm_dossier_config"
+              action="action_fsm_brake_test_device" sequence="73"/>
+    <menuitem id="menu_fsm_brake_test_form" name="Brake test print layouts"
+              parent="fieldservice_dossier.menu_fsm_dossier_config"
+              action="action_fsm_brake_test_form" sequence="74"/>
+</odoo>
