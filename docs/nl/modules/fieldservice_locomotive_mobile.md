@@ -12,14 +12,14 @@ Vereenvoudigde weergave van de werkorder op telefoon en tablet voor leden van ee
 - Activiteiten (naam, hoeveelheid, Voltooien en regel toevoegen),
 - Uitvoering met de knoppen **Start** (groen) en **Stop** (rood),
 - het blok Vrijgave wagon,
-- het blok voorraad/materiaal (voorraadaanvragen).
+- het blok voorraad/materiaal (voorraadaanvragen): product en hoeveelheid, daaronder **Status aanvraag** en de knop **Indienen** (alleen zichtbaar als er een aanvraag in Concept is).
 
 Klantreferentie, sjabloon, team, voertuig, dossier, tags, motief codes en de afdrukknoppen zijn op de telefoon verborgen (niet verwijderd). Correcties gebeuren in de gewone, volledige weergave.
 
 ## Workflow
 
 1. **Start**: bewaart het starttijdstip (servertijd) en zet de werkorder in de status 'Status bij start' van het team; leeg = de status met de naam 'In uitvoering'. Bestaat die niet, dan volgt een fout en wordt niets bewaard.
-2. Werk uitvoeren, activiteiten voltooien, materiaal aanvragen, formulieren invullen.
+2. Werk uitvoeren, activiteiten voltooien, materiaal aanvragen en op **Indienen** drukken als de lijst compleet is, formulieren invullen.
 3. **Stop**: bewaart het eindtijdstip en zet de werkorder in de 'Status bij stop' van het team. Leeg of Voltooid: de werkorder wordt normaal voltooid, met alle controles (verplichte activiteiten, urenstaten, inspectielijnen, e-mail bij voltooiing). Lukt een controle niet, dan wordt de stoptijd niet bewaard en kan Stop opnieuw.
 
 Een internetverbinding is nodig. Bestaande tijdstippen worden niet overschreven.
@@ -38,7 +38,7 @@ Een internetverbinding is nodig. Bestaande tijdstippen worden niet overschreven.
 ## Technische gegevens
 
 - Technische naam: `fieldservice_locomotive_mobile`
-- Versie: 18.0.1.4.0
+- Versie: 18.0.1.4.1
 - Hangt af van: `web`, `fieldservice`, `fieldservice_release`
 - Menu's:
   - Instellingen mobiele werkorders (alleen voor: Beheer / Instellingen)

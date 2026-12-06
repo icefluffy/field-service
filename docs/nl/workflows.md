@@ -91,7 +91,7 @@ Dossier **Afsluiten** (vraagt Goedgekeurd als de goedkeuringslijn verplicht is),
 | Werkorders plannen en verwijderen | Dispatcher | Buitendienst / Dispatcher |
 | Start/Stop, formulieren, activiteiten | Technieker | Buitendienst / Gebruiker, Urenstaten |
 | Materiaal aanvragen | Technieker | Gebruiker voorraadaanvragen, Voorraad / Gebruiker |
-| Indienen | Dispatcher of magazijnier | Dispatcher of Beheerder voorraadaanvragen |
+| Indienen | Technieker (of dispatcher of magazijnier) | Gebruiker voorraadaanvragen (eigen aanvragen), Dispatcher of Beheerder voorraadaanvragen |
 | Bevestigen en leveren | Magazijn | Voorraad / Gebruiker, Beheerder voorraadaanvragen, Buitendienst / Gebruiker (alleen eigen documenten) |
 | Vrijgaveconcept | Technieker | Voorbereider vrijgaveconcept |
 | Remtest valideren | Validator | Remtest-validator |

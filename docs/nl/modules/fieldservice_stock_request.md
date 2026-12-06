@@ -9,7 +9,7 @@ Materiaal aanvragen vanuit de werkorder via voorraadaanvragen (modules van icefl
 ## Workflow
 
 1. Op de werkorder (ook in het voorraadblok op de telefoon) materiaal toevoegen: product en hoeveelheid. De aanvraag staat in Concept; alle lijnen van één werkorder komen in één voorraadaanvraagorder (SRO).
-2. **Indienen** (op het tabblad Voorraad van de werkorder of op de aanvraag; op de telefoon is die knop er niet): status Ingediend.
+2. **Indienen** als de lijst compleet is, door de technieker (op de telefoon onder de materiaallijst) of door dispatcher of magazijnier (tabblad Voorraad van de werkorder of op de aanvraag): status Ingediend. Een product dat daarna nog wordt toegevoegd, komt in een nieuwe aanvraag in Concept, die opnieuw ingediend moet worden.
 3. Het magazijn drukt **Bevestigen** op de aanvraag (status Bezig, er komt een levering WH/OUT) en daarna **Bevestigen** op de levering. De aanvraag gaat naar Klaar en de geleverde materialen komen automatisch op het tabblad Boekhouding van de werkorder.
 4. **Annuleren** of **Terug naar concept** zolang nodig.
 

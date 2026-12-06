@@ -107,12 +107,31 @@ def _adapt_stock_page(page):
                     field.attrib.pop("groups", None)
                 elif field.get("name") == "product_id":
                     field.set("options", "{'no_create': True, 'no_open': True}")
-    # Hide everything else of the tab (request buttons and stage,
-    # warehouse, stock moves); still loaded, not removed.
+    # The technician submits his own list when it is complete: keep the
+    # Submit button (already translated) and the request state, under the
+    # material lines.
+    submit = page.xpath(".//button[@name='action_request_submit']")
+    has_stage = bool(page.xpath(".//field[@name='request_stage']"))
+    # Hide everything else of the tab (other request buttons, warehouse,
+    # stock moves); still loaded, not removed.
     for child in list(page):
         if child.tag == "field" and child.get("name") == "stock_request_ids":
             continue
         child.set("invisible", "True")
+    if submit:
+        box = etree.SubElement(page, "div", attrib={"class": "o_fsm_mobile_request"})
+        if has_stage:
+            etree.SubElement(box, "label", attrib={"for": "request_stage"})
+            etree.SubElement(
+                box, "field", name="request_stage", readonly="1", widget="badge",
+                attrib={"class": "ms-2"},
+            )
+        button = submit[0]
+        button.getparent().remove(button)
+        # No button while there is nothing to submit.
+        button.set("invisible", "request_stage != 'draft' or not stock_request_ids")
+        button.set("class", "btn-primary w-100 mt-2")
+        box.append(button)
 
 
 def scroll_arch(arch, labels=None):

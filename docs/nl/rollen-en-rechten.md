@@ -46,11 +46,11 @@ Groepen buiten de buitendienst die het proces nodig heeft:
 - Technieker (beperkt menu) (categorie Buitendienst technieker): toont alleen Agenda, Buitendienst, Chat, Dashboards, Onderhoud, Productie, To-do, Urenstaten, Voorraad en Werknemers
 - Voorbereider vrijgaveconcept (als hij het vrijgaveconcept invult en tekent; hij ziet dan alleen werkorders waarop hij staat)
 - Urenstaten / Gebruiker: alleen eigen urenstaten
-- Stock Request User (als hij zelf materiaal aanvraagt)
+- Stock Request User en Voorraad / Gebruiker (als hij zelf materiaal aanvraagt en indient; zonder Voorraad / Gebruiker krijgt hij een toegangsfout bij het openen van een werkorder)
 - Koppelingen: medewerker en werknemer gekoppeld aan zijn gebruiker, lid van zijn team, bedrijf van de wagons toegestaan.
 - Niet: Beheer / Instellingen. Een technieker met beheerdersrechten ziet Instellingen en kan zijn eigen rechten wijzigen.
 
-Kan: werkorder aanmaken (hij wordt er zelf medewerker op), wagons aanmaken, werkorder starten en stoppen, activiteiten voltooien, ingangskeuring, opname wielstellen, JNS-controle en remtest invullen en voltooien, materiaal aanvragen, vrijgaveconcept invullen en tekenen.
+Kan: werkorder aanmaken (hij wordt er zelf medewerker op), wagons aanmaken, werkorder starten en stoppen, activiteiten voltooien, ingangskeuring, opname wielstellen, JNS-controle en remtest invullen en voltooien, materiaal aanvragen en de aanvraag indienen, vrijgaveconcept invullen en tekenen.
 
 ### Remtest-validator
 

@@ -67,6 +67,12 @@ class TestMobileView(TransactionCase):
         self.assertIn("outbound", lines.get("context"))
         # Stop comes after the material lines.
         self.assertTrue(section[0].xpath(".//button[@name='action_mobile_record_stop']"))
+        # The technician can submit his list; the button is not hidden.
+        submit = section[0].xpath(".//button[@name='action_request_submit']")
+        self.assertEqual(len(submit), 1)
+        self.assertFalse(submit[0].xpath("ancestor::*[@invisible='True']"))
+        self.assertIn("request_stage != 'draft'", submit[0].get("invisible"))
+        self.assertTrue(submit[0].xpath("../field[@name='request_stage']"))
 
     def test_add_material_line(self):
         if not self.has_membership or "stock_request_ids" not in self.env["fsm.order"]._fields:
@@ -92,3 +98,63 @@ class TestMobileView(TransactionCase):
         self.assertEqual(request.product_uom_qty, 3)
         self.assertEqual(request.product_uom_id, product.uom_id)
         self.assertGreaterEqual(request.expected_date, before)
+
+    def test_technician_submits_own_list(self):
+        if not self.has_membership or "stock_request_ids" not in self.env["fsm.order"]._fields:
+            self.skipTest("fieldservice_stock_request not installed")
+        # Technician rights only (no dispatcher, no stock manager).
+        groups = [
+            self.env.ref(xmlid, raise_if_not_found=False)
+            for xmlid in (
+                "base.group_user",
+                "fieldservice.group_fsm_user",
+                "stock.group_stock_user",
+                "fieldservice_technician.group_fsm_technician",
+                "hr_timesheet.group_hr_timesheet_user",
+                "stock_request.group_stock_request_user",
+            )
+        ]
+        groups = [g for g in groups if g]
+        tech = self.env["res.users"].create(
+            {
+                "name": "Mobile test technician",
+                "login": "mobile_test_tech",
+                "groups_id": [(6, 0, [g.id for g in groups])],
+            }
+        )
+        # The phone view applies to members of a team with the scroll view.
+        self.env["fsm.person"].create(
+            {
+                "name": tech.name,
+                "partner_id": tech.partner_id.id,
+                "membership_team_ids": [(4, self.team.id)],
+            }
+        )
+        product = self.env["product.product"].create(
+            {"name": "Mobile test nut", "is_storable": True}
+        )
+        order = self.env["fsm.order"].create(
+            {"location_id": self.location.id, "team_id": self.team.id}
+        )
+        if not order.warehouse_id:
+            order.warehouse_id = self.env["stock.warehouse"].search(
+                [("company_id", "=", self.env.company.id)], limit=1
+            )
+        # No warehouse notifications (other module) in this test.
+        order = order.with_user(tech).with_context(
+            fsm_mobile_scroll=True, fsm_stock_request_no_notify=True
+        )
+        with Form(order) as form:
+            with form.stock_request_ids.new() as line:
+                line.product_id = product
+                line.product_uom_qty = 2
+        order.action_request_submit()
+        self.assertEqual(order.request_stage, "submitted")
+        self.assertEqual(order.stock_request_ids.state, "submitted")
+        self.assertEqual(order.stock_request_ids.order_id.state, "submitted")
+        # A line added later starts a new draft request to submit again.
+        with Form(order) as form:
+            with form.stock_request_ids.new() as line:
+                line.product_id = product
+                line.product_uom_qty = 1
+        self.assertEqual(order.request_stage, "draft")

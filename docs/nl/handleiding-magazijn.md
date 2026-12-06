@@ -9,7 +9,7 @@ Bron: de code in icefluffy/field-service en icefluffy/stock-logistics-request (b
 ## Het proces in één oogopslag
 
 1. **Technieker** voegt op de werkorder materiaal toe (op de telefoon in het blok Voorraad: product en hoeveelheid). Er ontstaat een **voorraadaanvraag** (SR/xxxxx) in status **Concept**. Alle lijnen van dezelfde werkorder komen samen in één **voorraadaanvraagorder** (SRO/xxxxx).
-2. **Dispatcher of magazijnier** drukt op **Indienen**. Status: **Ingediend**. Op de telefoon is die knop er niet: wat de technieker invoert, blijft Concept tot iemand op kantoor of in het magazijn indient.
+2. **Technieker** drukt op **Indienen** als zijn lijst compleet is (op de telefoon onder de materiaallijst). Status: **Ingediend**. Vergeet hij het, dan kan de dispatcher of magazijnier ook indienen. Voegt hij daarna nog een product toe, dan komt dat in een nieuwe aanvraag in Concept en drukt hij opnieuw Indienen.
 3. **Magazijnier** drukt op **Bevestigen**. Status: **Bezig**. Odoo maakt nu een levering (WH/OUT/xxxxx) aan, gekoppeld aan de werkorder.
 4. **Magazijnier** neemt het materiaal uit het rek, controleert de hoeveelheid (en eventueel het serienummer) en drukt in de levering op **Bevestigen**. De levering is **Voltooid**, de voorraadaanvraag gaat naar **Klaar**.
 5. **Automatisch**: op de werkorder verschijnt op het tabblad Boekhouding, onder Kosten onderaannemers, een lijn per product met **Materiaal** aangevinkt, de geleverde hoeveelheid en de kostprijs van het product.
@@ -19,7 +19,7 @@ Bron: de code in icefluffy/field-service en icefluffy/stock-logistics-request (b
 | Stap | Wie | Waar | Knop | Resultaat |
 |---|---|---|---|---|
 | Materiaal aanvragen | Technieker (of dispatcher) | Werkorder, blok/tabblad Voorraad | lijn toevoegen | aanvraag Concept |
-| Indienen | Dispatcher of magazijnier | Werkorder, tabblad Voorraad, of de aanvraag zelf | Indienen | Ingediend |
+| Indienen | Technieker (of dispatcher of magazijnier) | Werkorder, blok/tabblad Voorraad, of de aanvraag zelf | Indienen | Ingediend |
 | Goedkeuren | Magazijnier | Voorraadaanvraag | Bevestigen | Bezig + levering WH/OUT |
 | Leveren | Magazijnier | Levering WH/OUT | Bevestigen | Voltooid; aanvraag Klaar; materiaallijn op werkorder |
 | Terugnemen | Magazijnier | Voltooide levering | Retour, daarna Bevestigen | ontvangst WH/IN; materiaallijn verlaagd |
@@ -31,7 +31,7 @@ Bron: de code in icefluffy/field-service en icefluffy/stock-logistics-request (b
 
 | Status | Betekenis | Wat nu |
 |---|---|---|
-| Concept | aangemaakt door de technieker, nog niet doorgestuurd | Indienen (dispatcher of magazijnier) |
+| Concept | aangemaakt door de technieker, lijst nog niet klaar | Indienen (technieker, of dispatcher of magazijnier) |
 | Ingediend | doorgestuurd naar het magazijn | magazijnier drukt Bevestigen |
 | Bezig | goedgekeurd, levering is aangemaakt | levering klaarzetten en bevestigen |
 | Klaar | volledig geleverd | niets meer; eventueel retour |
@@ -64,7 +64,7 @@ Op het tabblad Voorraad van de werkorder staat een statusbalk **Status aanvraag*
 ### Een aanvraag behandelen
 
 1. Open de aanvraag (SR/...) of de aanvraagorder (SRO/...).
-2. Staat ze in **Concept**? Druk op **Indienen**. (Dat mag ook de dispatcher doen; zie [Wie dient in](#wie-dient-in-dispatcher-of-magazijnier).)
+2. Staat ze in **Concept**? Normaal dient de technieker zelf in als zijn lijst klaar is. Is het dringend, druk dan zelf op **Indienen** (zie [Wie dient in](#wie-dient-in-technieker-dispatcher-of-magazijnier)).
 3. Staat ze in **Ingediend**? Druk op **Bevestigen**. Bovenaan verschijnt de knop **Leveringen** met het aantal leveringen.
 4. Druk niet op de knop **Klaar** bovenaan de aanvraag. Die zet de aanvraag op Klaar zonder levering: er gaat dan geen voorraad af en er komt geen materiaallijn op de werkorder. Gebruik altijd de levering.
 
@@ -110,7 +110,7 @@ De prijs is de **kostprijs** van het product op het moment van overnemen. Wil RS
 
 | Wat je ziet | Oorzaak | Oplossing |
 |---|---|---|
-| Aanvraag blijft Concept | de technieker heeft op de telefoon geen knop Indienen | dispatcher of magazijnier drukt Indienen |
+| Aanvraag blijft Concept | de technieker heeft niet op Indienen gedrukt, of voegde later nog een product toe (nieuwe aanvraag) | technieker drukt Indienen; dringend: dispatcher of magazijnier drukt Indienen |
 | Magazijnier krijgt geen to-do of melding | veld Magazijniers op het magazijn is leeg, of module Meldingen voor voorraadaanvragen niet geïnstalleerd | Magazijniers invullen (Voorraad > Configuratie > Magazijnen) |
 | Melding komt alleen per e-mail, niet in Odoo | voorkeur Notificatie staat op Per e-mail | Mijn profiel > Voorkeuren > Notificatie: In Odoo |
 | Magazijnier ziet de aanvraag niet in de lijst | standaardfilter Concept of Bezig verbergt Ingediend | filter weghalen of Ingediend toevoegen |
@@ -119,9 +119,11 @@ De prijs is de **kostprijs** van het product op het moment van overnemen. Wil RS
 | Levering blijft In afwachting | te weinig voorraad | ontvangen, Controleer beschikbaarheid, of gedeeltelijk leveren met backorder |
 | Geen materiaallijn op de werkorder | aanvraag op Klaar gezet zonder levering, of werkorder al gefactureerd | altijd via de levering bevestigen; Geleverde materialen overnemen |
 
-### Wie dient in: dispatcher of magazijnier
+### Wie dient in: technieker, dispatcher of magazijnier
 
-Beide kan, ook door elkaar. Indienen kan op de werkorder (tabblad Voorraad) en op de aanvraag zelf; wie het eerst doet, zet de aanvraag op Ingediend en bij de ander verdwijnt de knop.
+Normaal dient de **technieker** zelf in: hij voegt zijn materiaal toe en drukt op **Indienen** als zijn lijst compleet is (op de telefoon staat de knop onder de materiaallijst, met de **Status aanvraag**). Het magazijn ziet elke toegevoegde lijn al meteen (zie Meldingen) en weet bij Ingediend dat de lijst af is.
+
+Dispatcher en magazijnier kunnen ook indienen, bijvoorbeeld als de technieker het vergat of als het dringend is. Beide kan, ook door elkaar. Indienen kan op de werkorder (tabblad Voorraad) en op de aanvraag zelf; wie het eerst doet, zet de aanvraag op Ingediend en bij de ander verdwijnt de knop.
 
 - **Dispatcher controleert eerst**: hij kijkt de aanvraag na (product, hoeveelheid), past aan of annuleert, en drukt Indienen. Het magazijn bevestigt daarna.
 - **Magazijnier pakt zelf op**: is het dringend of is de dispatcher er niet, dan drukt de magazijnier Indienen en meteen Bevestigen.
