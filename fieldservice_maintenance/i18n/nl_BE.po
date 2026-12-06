@@ -68,6 +68,7 @@ msgid "Last Modified on"
 msgstr "Laatst gewijzigd op"
 
 #. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__maintenance_ids
 #: model:ir.model.fields.selection,name:fieldservice_maintenance.selection__fsm_order_type__internal_type__maintenance
 #: model_terms:ir.ui.view,arch_db:fieldservice_maintenance.fsm_equipment_form_view_maintenance
 msgid "Maintenance"
@@ -90,8 +91,8 @@ msgid "Order"
 msgstr "Werkorder"
 
 #. module: fieldservice_maintenance
+#. odoo-python
 #: code:addons/fieldservice_maintenance/models/maintenance_request.py:0
-#, python-format
 msgid "Order was not created because the equipment's location is not set"
 msgstr ""
 "De werkorder is niet aangemaakt omdat de locatie van de apparatuur niet is "
@@ -106,3 +107,173 @@ msgstr "Overige"
 #: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__maintenance_equipment_id
 msgid "Related Maintenance Equipment"
 msgstr "Gekoppelde onderhoudsapparatuur"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__active
+msgid "Active"
+msgstr "Actief"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__assign_date
+msgid "Assigned Date"
+msgstr "Datum toewijzing"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__department_id
+msgid "Assigned Department"
+msgstr "Toegewezen afdeling"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__employee_id
+msgid "Assigned Employee"
+msgstr "Toegewezen werknemer"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,help:fieldservice_maintenance.field_fsm_equipment__estimated_next_failure
+msgid "Computed as Latest Failure Date + MTBF"
+msgstr "Berekend als laatste storingsdatum + MTBF"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__cost
+msgid "Cost"
+msgstr "Kostprijs"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__maintenance_open_count
+msgid "Current Maintenance"
+msgstr "Huidig onderhoud"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__effective_date
+msgid "Effective Date"
+msgstr "Boekdatum"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__category_id
+msgid "Equipment Category"
+msgstr "Apparatuurcategorie"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__estimated_next_failure
+msgid "Estimated time before next failure (in days)"
+msgstr "Verwachte tijd tot volgende storing (in dagen)"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__expected_mtbf
+msgid "Expected MTBF"
+msgstr "Verwachte MTBF"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,help:fieldservice_maintenance.field_fsm_equipment__expected_mtbf
+msgid "Expected Mean Time Between Failure"
+msgstr "Verwachte tijd tussen storingen"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__latest_failure_date
+msgid "Latest Failure Date"
+msgstr "Laatste datum mislukt"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__location
+msgid "Location"
+msgstr "Locatie"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__mtbf
+msgid "MTBF"
+msgstr "MTBF"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__mttr
+msgid "MTTR"
+msgstr "MTTR"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__maintenance_count
+msgid "Maintenance Count"
+msgstr "Aantal onderhoud"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__maintenance_team_id
+msgid "Maintenance Team"
+msgstr "Onderhoudsteam"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__match_serial
+msgid "Match Serial"
+msgstr "Seriële wedstrijd"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,help:fieldservice_maintenance.field_fsm_equipment__mtbf
+msgid ""
+"Mean Time Between Failure, computed based on done corrective maintenances."
+msgstr ""
+"Gemiddelde tijd tussen storingen, berekend op basis van uitgevoerde "
+"correctief onderhoud."
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,help:fieldservice_maintenance.field_fsm_equipment__mttr
+msgid "Mean Time To Repair"
+msgstr "Gemiddelde tijd tot herstel"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__model
+msgid "Model"
+msgstr "Model"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__note
+msgid "Note"
+msgstr "Notitie"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__owner_user_id
+msgid "Owner"
+msgstr "Eigenaar"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__equipment_properties
+msgid "Properties"
+msgstr "Eigenschappen"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__scrap_date
+msgid "Scrap Date"
+msgstr "Afkeurdatum"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__serial_no
+msgid "Serial Number"
+msgstr "Serienummer"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__technician_user_id
+msgid "Technician"
+msgstr "Technisch persoon"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,help:fieldservice_maintenance.field_fsm_equipment__effective_date
+msgid "This date will be used to compute the Mean Time Between Failure."
+msgstr ""
+"Deze datum wordt gebruikt om de gemiddelde tijd tussen storingen te "
+"berekenen."
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__equipment_assign_to
+msgid "Used By"
+msgstr "Gebruikt door"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__partner_id
+msgid "Vendor"
+msgstr "Leverancier"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__partner_ref
+msgid "Vendor Reference"
+msgstr "Leveranciersreferentie"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__warranty_date
+msgid "Warranty Expiration Date"
+msgstr "Garantie vervaldatum"

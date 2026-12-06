@@ -68,6 +68,7 @@ msgid "Last Modified on"
 msgstr "Dernière modification le"
 
 #. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__maintenance_ids
 #: model:ir.model.fields.selection,name:fieldservice_maintenance.selection__fsm_order_type__internal_type__maintenance
 #: model_terms:ir.ui.view,arch_db:fieldservice_maintenance.fsm_equipment_form_view_maintenance
 msgid "Maintenance"
@@ -90,8 +91,8 @@ msgid "Order"
 msgstr "Commande"
 
 #. module: fieldservice_maintenance
+#. odoo-python
 #: code:addons/fieldservice_maintenance/models/maintenance_request.py:0
-#, python-format
 msgid "Order was not created because the equipment's location is not set"
 msgstr ""
 "La commande n'a pas été créée car le lieu de l'équipement n'est pas défini"
@@ -105,3 +106,172 @@ msgstr "Autres"
 #: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__maintenance_equipment_id
 msgid "Related Maintenance Equipment"
 msgstr "Équipement de maintenance associé"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__active
+msgid "Active"
+msgstr "Actif"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__assign_date
+msgid "Assigned Date"
+msgstr "Date d'assignation"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__department_id
+msgid "Assigned Department"
+msgstr "Département attribué"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__employee_id
+msgid "Assigned Employee"
+msgstr "Employé attribué"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,help:fieldservice_maintenance.field_fsm_equipment__estimated_next_failure
+msgid "Computed as Latest Failure Date + MTBF"
+msgstr "Calculé comme Date de la dernière défaillance+ MTBF"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__cost
+msgid "Cost"
+msgstr "Coût"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__maintenance_open_count
+msgid "Current Maintenance"
+msgstr "Maintenance en cours"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__effective_date
+msgid "Effective Date"
+msgstr "Date d'effet"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__category_id
+msgid "Equipment Category"
+msgstr "Catégorie d'équipement"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__estimated_next_failure
+msgid "Estimated time before next failure (in days)"
+msgstr "Estimation de temps avant la prochaine défaillance (en jours)"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__expected_mtbf
+msgid "Expected MTBF"
+msgstr "MTBF attendu"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,help:fieldservice_maintenance.field_fsm_equipment__expected_mtbf
+msgid "Expected Mean Time Between Failure"
+msgstr "Temps moyen entre défaillances attendu"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__latest_failure_date
+msgid "Latest Failure Date"
+msgstr "Date de la dernière défaillance"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__location
+msgid "Location"
+msgstr "Emplacement"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__mtbf
+msgid "MTBF"
+msgstr "MTBF"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__mttr
+msgid "MTTR"
+msgstr "MTTR"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__maintenance_count
+msgid "Maintenance Count"
+msgstr "Nombre de maintenances"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__maintenance_team_id
+msgid "Maintenance Team"
+msgstr "Équipe de maintenance"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__match_serial
+msgid "Match Serial"
+msgstr "Faire correspondre la série"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,help:fieldservice_maintenance.field_fsm_equipment__mtbf
+msgid ""
+"Mean Time Between Failure, computed based on done corrective maintenances."
+msgstr ""
+"Temps moyen entre défaillances, calculé en fonction des maintenances "
+"correctives terminées."
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,help:fieldservice_maintenance.field_fsm_equipment__mttr
+msgid "Mean Time To Repair"
+msgstr "Temps moyen de réparation"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__model
+msgid "Model"
+msgstr "Modèle"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__note
+msgid "Note"
+msgstr "Note"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__owner_user_id
+msgid "Owner"
+msgstr "Détenteur"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__equipment_properties
+msgid "Properties"
+msgstr "Propriétés"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__scrap_date
+msgid "Scrap Date"
+msgstr "Date de mise au rebut"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__serial_no
+msgid "Serial Number"
+msgstr "Numéro de série"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__technician_user_id
+msgid "Technician"
+msgstr "Technicien"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,help:fieldservice_maintenance.field_fsm_equipment__effective_date
+msgid "This date will be used to compute the Mean Time Between Failure."
+msgstr ""
+"Cette date sera utilisée pour calculer le temps moyen entre défaillances."
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__equipment_assign_to
+msgid "Used By"
+msgstr "Utilisé par"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__partner_id
+msgid "Vendor"
+msgstr "Fournisseur"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__partner_ref
+msgid "Vendor Reference"
+msgstr "Référence fournisseur"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__warranty_date
+msgid "Warranty Expiration Date"
+msgstr "Date d'expiration de garantie"
