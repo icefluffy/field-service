@@ -7,6 +7,7 @@ Deze pagina geeft eerst per rol welke groepen nodig zijn, daarna welke groepen e
 - **Bedrijven**: dossiers, klantorders, ingangskeuringen, wielstelformulieren, JNS-controles, remtesten en vrijgaves zijn per bedrijf afgeschermd. Een gebruiker moet het bedrijf van de wagon/werkorder bij zijn toegestane bedrijven hebben en het ook actief geselecteerd hebben (bedrijfskiezer rechtsboven). Anders krijgt hij een toegangsfout, ook op de telefoon.
 - **Medewerker koppelen**: elke technieker heeft een buitendienstmedewerker (Buitendienst > Stamgegevens > Medewerkers) en een werknemer (Werknemers). De contactpersoon van de medewerker moet dezelfde zijn als die van zijn login-gebruiker, en de werknemer moet aan de gebruiker gekoppeld zijn in het bedrijf van de werkorder. Zonder die koppelingen werken de telefoonweergave, de activiteiten (urenregel) en de vrijgave niet.
 - **Onderhoud**: elke wagon is ook apparatuur in de app Onderhoud. Sinds `fieldservice_maintenance` 18.0.1.0.6 hoeft een technieker de wagon niet meer te volgen; Buitendienst / Gebruiker volstaat. Op een oudere versie geeft elke wagon die hij niet volgt een toegangsfout.
+- **Bedrijfswissel en herladen**: als een technieker een record van een ander bedrijf opent, schakelde Odoo vroeger automatisch van bedrijf en herlaadde de pagina, soms zonder einde (een 'herlaadlus' bij het openen van een dossier of werkorder). Sinds `fieldservice_release` 18.0.1.1.23 gebeurt dat niet meer; hij krijgt dan een gewone toegangsfout.
 - **Teams**: de technieker moet lid zijn van zijn team (Teamleden). Voor de telefoonweergave moet dat team 'Vereenvoudigde werkorders op telefoon/tablet' aan hebben.
 - **'Alleen eigen documenten'** filtert in deze fork niet op eigen werkorders, alleen op bedrijf. De beperking tot toegewezen werkorders komt van de groep Voorbereider vrijgaveconcept.
 
@@ -14,12 +15,13 @@ Deze pagina geeft eerst per rol welke groepen nodig zijn, daarna welke groepen e
 
 | Groep | Bevat | Gebruik |
 |---|---|---|
-| Buitendienst / Gebruiker (alleen eigen documenten) | Interne gebruiker | minimum voor het menu Buitendienst; werkorders lezen en wijzigen, wagons en wielstellen lezen/wijzigen/aanmaken |
+| Buitendienst / Gebruiker (alleen eigen documenten) | Interne gebruiker | minimum voor het menu Buitendienst; werkorders lezen, wijzigen en aanmaken (met `fieldservice_technician`), wagons en wielstellen lezen/wijzigen/aanmaken |
 | Buitendienst / Gebruiker | vorige + Voertuigen beheren | dossiers, klantorders, formulieren, menu Dossiers |
-| Buitendienst / Dispatcher | Gebruiker | werkorders aanmaken en verwijderen, Rapportering, boekhoudkundig Bevestigen, vrijgave afronden, voorraadaanvragen beheren |
+| Buitendienst / Dispatcher | Gebruiker | werkorders verwijderen, Rapportering, boekhoudkundig Bevestigen, vrijgave afronden, voorraadaanvragen beheren |
 | Buitendienst / Manager | Dispatcher | Configuratie (buitendienst en dossiers), alle keuzelijsten, verwijderen |
 | Dossiergoedkeurder | Buitendienst / Gebruiker | dossiers goedkeuren en afwijzen |
 | Remtest-validator | Buitendienst / Gebruiker | remtesten valideren, afwijzen en corrigeren (niet de eigen test) |
+| Technieker (beperkt menu) | - | verbergt de apps die een technieker niet gebruikt (Apps, Contacten, CRM, Dossiers, Inkoop, Link Tracker, Project, Reparaties, Verkoop, Voorraadaanvragen); rechten blijven dezelfde |
 | Voorbereider vrijgaveconcept | Interne gebruiker | vrijgaveconcept voorbereiden en tekenen als technieker; ziet dan alleen eigen toegewezen werkorders |
 | Buitendienstapparatuur beheren | - | menu's Apparatuur (wagons) |
 | Buitendienstteams beheren, Buitendiensttags beheren, Categorieën Buitendienstmedewerkers beheren, Gebieden beheren | - | beheer van teams, tags, categorieën, gebieden |
@@ -41,12 +43,14 @@ Groepen buiten de buitendienst die het proces nodig heeft:
 ### Technieker (telefoon of tablet)
 
 - Buitendienst / Gebruiker
+- Technieker (beperkt menu) (categorie Buitendienst technieker): toont alleen Agenda, Buitendienst, Chat, Dashboards, Onderhoud, Productie, To-do, Urenstaten, Voorraad en Werknemers
 - Voorbereider vrijgaveconcept (als hij het vrijgaveconcept invult en tekent; hij ziet dan alleen werkorders waarop hij staat)
 - Urenstaten / Gebruiker: alleen eigen urenstaten
 - Stock Request User (als hij zelf materiaal aanvraagt)
 - Koppelingen: medewerker en werknemer gekoppeld aan zijn gebruiker, lid van zijn team, bedrijf van de wagons toegestaan.
+- Niet: Beheer / Instellingen. Een technieker met beheerdersrechten ziet Instellingen en kan zijn eigen rechten wijzigen.
 
-Kan: werkorder starten en stoppen, activiteiten voltooien, ingangskeuring, opname wielstellen, JNS-controle en remtest invullen en voltooien, materiaal aanvragen, vrijgaveconcept invullen en tekenen.
+Kan: werkorder aanmaken (hij wordt er zelf medewerker op), wagons aanmaken, werkorder starten en stoppen, activiteiten voltooien, ingangskeuring, opname wielstellen, JNS-controle en remtest invullen en voltooien, materiaal aanvragen, vrijgaveconcept invullen en tekenen.
 
 ### Remtest-validator
 
@@ -89,8 +93,9 @@ Beheert: statussen, teams, sjablonen, inspectietypes, revisiewerkplaatsen, JNS- 
 
 | Actie | Technieker | Validator | Dispatcher | Kwaliteit | Boekhouding | Beheerder |
 |---|---|---|---|---|---|---|
-| Klantorder / dossier aanmaken | ja | ja | ja | ja | ja | ja |
-| Werkorder aanmaken | - | - | ja | - | - | ja |
+| Klantorder / dossier aanmaken | ja (geen menu met Technieker (beperkt menu)) | ja | ja | ja | ja | ja |
+| Werkorder aanmaken | ja | ja | ja | ja | - | ja |
+| Werkorder verwijderen | - | - | ja | - | - | ja |
 | Werkorder Start / Stop, activiteiten | ja | ja | ja | ja | - | ja |
 | Formulieren invullen en voltooien | ja | ja | ja | ja | - | ja |
 | Remtest valideren | - | ja | - | - | - | - |
@@ -133,5 +138,7 @@ Beheert: statussen, teams, sjablonen, inspectietypes, revisiewerkplaatsen, JNS- 
 - **[Verkooporder vanuit buitendienst](modules/fieldservice_sale_order_create_wizard.md)**: gebruikt Buitendienst / Gebruiker (alleen eigen documenten)
 - **[CRM-koppeling](modules/fieldservice_crm.md)**: gebruikt Buitendienst / Gebruiker, Interne gebruiker
 - **[Project-koppeling](modules/fieldservice_project.md)**: gebruikt Interne gebruiker
+- **[Technieker: beperkt menu en werkorders aanmaken](modules/fieldservice_technician.md)**: gebruikt Buitendienst / Gebruiker (alleen eigen documenten), Buitendienst / Dispatcher, Buitendienst / Manager; nieuwe groep(en): Technieker (beperkt menu)
+- **[Menu's verbergen per groep](modules/base_menu_visibility_restriction.md)**: veld Uitgesloten groepen op menu's; geen eigen groep
 
 De exacte rechten per model (lezen, schrijven, aanmaken, verwijderen) en de recordregels staan onderaan elke modulepagina.

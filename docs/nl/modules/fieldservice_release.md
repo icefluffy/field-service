@@ -32,7 +32,7 @@ Belangrijk: een gebruiker met **Voorbereider vrijgaveconcept** die geen Dispatch
 ## Technische gegevens
 
 - Technische naam: `fieldservice_release`
-- Versie: 18.0.1.1.22
+- Versie: 18.0.1.1.23
 - Hangt af van: `fieldservice_isp_account`, `fieldservice_equipment_stock`, `fieldservice_crm`, `fieldservice_size`
 - Nieuwe gebruikersgroepen:
   - Voorbereider vrijgaveconcept (`fieldservice_release.group_release_draft_preparer`)
@@ -56,12 +56,13 @@ Belangrijk: een gebruiker met **Voorbereider vrijgaveconcept** die geen Dispatch
 
 ### Recordregels
 
-- fsm.release: assigned worker release access: alleen records van werkorders waarop de gebruiker als medewerker staat (binnen de eigen bedrijven); geldt voor Voorbereider vrijgaveconcept.
+- fsm.release: assigned worker release access: alleen records van werkorders waarop de gebruiker als medewerker staat; geldt voor Voorbereider vrijgaveconcept.
 - fsm.release: preserve dispatcher/manager release access: alle records (heft een beperkende regel op); geldt voor Buitendienst / Dispatcher, Buitendienst / Manager.
-- fsm.release.equipment: assigned worker release access: alleen records van werkorders waarop de gebruiker als medewerker staat (binnen de eigen bedrijven); geldt voor Voorbereider vrijgaveconcept.
+- fsm.release.equipment: assigned worker release access: alleen records van werkorders waarop de gebruiker als medewerker staat; geldt voor Voorbereider vrijgaveconcept.
 - fsm.release.equipment: preserve dispatcher/manager release access: alle records (heft een beperkende regel op); geldt voor Buitendienst / Dispatcher, Buitendienst / Manager.
-- fsm.release.contractor.cost: assigned worker release access: alleen records van werkorders waarop de gebruiker als medewerker staat (binnen de eigen bedrijven); geldt voor Voorbereider vrijgaveconcept.
+- fsm.release.contractor.cost: assigned worker release access: alleen records van werkorders waarop de gebruiker als medewerker staat; geldt voor Voorbereider vrijgaveconcept.
 - fsm.release.contractor.cost: preserve dispatcher/manager release access: alle records (heft een beperkende regel op); geldt voor Buitendienst / Dispatcher, Buitendienst / Manager.
-- fsm.release.timesheet: assigned worker release access: alleen records van werkorders waarop de gebruiker als medewerker staat (binnen de eigen bedrijven); geldt voor Voorbereider vrijgaveconcept.
+- fsm.release.timesheet: assigned worker release access: alleen records van werkorders waarop de gebruiker als medewerker staat; geldt voor Voorbereider vrijgaveconcept.
 - fsm.release.timesheet: preserve dispatcher/manager release access: alle records (heft een beperkende regel op); geldt voor Buitendienst / Dispatcher, Buitendienst / Manager.
+- fsm.release, fsm.release.equipment, fsm.release.contractor.cost, fsm.release.timesheet: multi-company: alleen records van de eigen bedrijven (globale regel). Sinds 18.0.1.1.23 staat de bedrijfsvoorwaarde in deze aparte regels en niet meer in de regels voor de toegewezen medewerker. Anders schakelde Odoo bij een toegangsfout automatisch van bedrijf en herlaadde het de pagina zonder einde.
 - Worker release preparers: read assigned orders only: voor een Voorbereider vrijgaveconcept die geen Dispatcher of Manager is: alleen werkorders waarop hij/zij als medewerker staat; voor alle andere gebruikers geen extra beperking; geldt voor alle gebruikers (globale regel).
