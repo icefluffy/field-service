@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Runs on every install and upgrade: menus of modules that are not
+         installed are skipped. -->
+    <function model="res.groups" name="_fsm_technician_apply_menu_exclusions" />
+</odoo>

@@ -1,0 +1,42 @@
+#
+msgid ""
+msgstr "Language: fr_BE\n"
+
+#. module: fieldservice_technician
+#: model:ir.model,name:fieldservice_technician.model_res_groups
+msgid "Access Groups"
+msgstr "Groupes d'accès"
+
+#. module: fieldservice_technician
+#: model:ir.model,name:fieldservice_technician.model_fsm_order
+msgid "Field Service Order"
+msgstr "Commande de service sur site"
+
+#. module: fieldservice_technician
+#: model:ir.module.category,name:fieldservice_technician.category_fsm_technician
+msgid "Field Service Technician"
+msgstr "Technicien service sur site"
+
+#. module: fieldservice_technician
+#: model:res.groups,comment:fieldservice_technician.group_fsm_technician
+msgid ""
+"Hides the apps a technician does not use (Contacts, CRM, Dossiers, Purchase,"
+" Link Tracker, Project, Repairs, Sales, Stock Requests, Apps). Rights are "
+"unchanged."
+msgstr ""
+"Masque les applications qu'un technicien n'utilise pas (Contacts, CRM, "
+"Dossiers, Achats, Link Tracker, Projet, Réparations, Ventes, Demandes de "
+"stock, Applications). Les droits restent inchangés."
+
+#. module: fieldservice_technician
+#. odoo-python
+#: code:addons/fieldservice_technician/models/fsm_order.py:0
+msgid "Only dispatchers and managers can delete work orders."
+msgstr ""
+"Seuls les répartiteurs et les responsables peuvent supprimer des ordres de "
+"travail."
+
+#. module: fieldservice_technician
+#: model:res.groups,name:fieldservice_technician.group_fsm_technician
+msgid "Technician (restricted menu)"
+msgstr "Technicien (menu restreint)"

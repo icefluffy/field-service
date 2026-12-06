@@ -1,0 +1,13 @@
+#
+msgid ""
+msgstr "Language: fr_FR\n"
+
+#. module: base_menu_visibility_restriction
+#: model:ir.model.fields,field_description:base_menu_visibility_restriction.field_ir_ui_menu__excluded_group_ids
+msgid "Excluded Groups"
+msgstr "Groupes exclus"
+
+#. module: base_menu_visibility_restriction
+#: model:ir.model,name:base_menu_visibility_restriction.model_ir_ui_menu
+msgid "Menu"
+msgstr "Menu"

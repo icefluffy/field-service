@@ -1,0 +1,40 @@
+#
+msgid ""
+msgstr "Language: nl_BE\n"
+
+#. module: fieldservice_technician
+#: model:ir.model,name:fieldservice_technician.model_res_groups
+msgid "Access Groups"
+msgstr "Toegangsgroepen"
+
+#. module: fieldservice_technician
+#: model:ir.model,name:fieldservice_technician.model_fsm_order
+msgid "Field Service Order"
+msgstr "Buitendienstwerkorder"
+
+#. module: fieldservice_technician
+#: model:ir.module.category,name:fieldservice_technician.category_fsm_technician
+msgid "Field Service Technician"
+msgstr "Buitendienst technieker"
+
+#. module: fieldservice_technician
+#: model:res.groups,comment:fieldservice_technician.group_fsm_technician
+msgid ""
+"Hides the apps a technician does not use (Contacts, CRM, Dossiers, Purchase,"
+" Link Tracker, Project, Repairs, Sales, Stock Requests, Apps). Rights are "
+"unchanged."
+msgstr ""
+"Verbergt de apps die een technieker niet gebruikt (Contacten, CRM, Dossiers,"
+" Inkoop, Link Tracker, Project, Reparaties, Verkoop, Voorraadaanvragen, "
+"Apps). De rechten blijven dezelfde."
+
+#. module: fieldservice_technician
+#. odoo-python
+#: code:addons/fieldservice_technician/models/fsm_order.py:0
+msgid "Only dispatchers and managers can delete work orders."
+msgstr "Alleen dispatchers en managers kunnen werkorders verwijderen."
+
+#. module: fieldservice_technician
+#: model:res.groups,name:fieldservice_technician.group_fsm_technician
+msgid "Technician (restricted menu)"
+msgstr "Technieker (beperkt menu)"

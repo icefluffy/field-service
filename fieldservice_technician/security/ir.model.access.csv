@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fsm_order_technician_create,fsm.order technician create,fieldservice.model_fsm_order,fieldservice.group_fsm_user_own,1,1,1,0

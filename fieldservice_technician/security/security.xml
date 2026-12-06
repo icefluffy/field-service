@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="category_fsm_technician" model="ir.module.category">
+        <field name="name">Field Service Technician</field>
+        <field name="sequence">36</field>
+    </record>
+    <record id="group_fsm_technician" model="res.groups">
+        <field name="name">Technician (restricted menu)</field>
+        <field name="category_id" ref="category_fsm_technician" />
+        <field name="comment">Hides the apps a technician does not use (Contacts, CRM, Dossiers, Purchase, Link Tracker, Project, Repairs, Sales, Stock Requests, Apps). Rights are unchanged.</field>
+    </record>
+</odoo>

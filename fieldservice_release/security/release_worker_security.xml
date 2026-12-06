@@ -10,11 +10,41 @@
     <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
     <field name="comment">Prepare and sign assigned-order drafts; no approval or snapshot modifications.</field>
   </record>
+  <!-- RSN: the assigned-worker rules below do not test the company. Odoo
+       treats a failing rule that mentions company_id as a company problem;
+       the form view then switches company and reloads, which looped forever
+       when the company was already active. Company separation comes from
+       the global multi-company rules (fsm.order: fieldservice; releases:
+       below). -->
+  <record id="fsm_release_comp_rule" model="ir.rule">
+    <field name="name">fsm.release: multi-company</field>
+    <field name="model_id" ref="model_fsm_release"/>
+    <field name="global" eval="True"/>
+    <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+  </record>
+  <record id="fsm_release_equipment_comp_rule" model="ir.rule">
+    <field name="name">fsm.release.equipment: multi-company</field>
+    <field name="model_id" ref="model_fsm_release_equipment"/>
+    <field name="global" eval="True"/>
+    <field name="domain_force">[('release_id.company_id', 'in', company_ids + [False])]</field>
+  </record>
+  <record id="fsm_release_contractor_cost_comp_rule" model="ir.rule">
+    <field name="name">fsm.release.contractor.cost: multi-company</field>
+    <field name="model_id" ref="model_fsm_release_contractor_cost"/>
+    <field name="global" eval="True"/>
+    <field name="domain_force">[('release_id.company_id', 'in', company_ids + [False])]</field>
+  </record>
+  <record id="fsm_release_timesheet_comp_rule" model="ir.rule">
+    <field name="name">fsm.release.timesheet: multi-company</field>
+    <field name="model_id" ref="model_fsm_release_timesheet"/>
+    <field name="global" eval="True"/>
+    <field name="domain_force">[('release_id.company_id', 'in', company_ids + [False])]</field>
+  </record>
   <record id="rule_worker_drafts_fsm_release_worker" model="ir.rule">
     <field name="name">fsm.release: assigned worker release access</field>
     <field name="model_id" ref="model_fsm_release"/>
     <field name="groups" eval="[(4, ref('group_release_draft_preparer'))]"/>
-    <field name="domain_force">['&amp;', ('company_id', 'in', company_ids), '|', ('fsm_order_id.person_id.partner_id', '=', user.partner_id.id), ('fsm_order_id.person_ids.partner_id', '=', user.partner_id.id)]</field>
+    <field name="domain_force">['|', ('fsm_order_id.person_id.partner_id', '=', user.partner_id.id), ('fsm_order_id.person_ids.partner_id', '=', user.partner_id.id)]</field>
     <field name="perm_read" eval="True"/>
     <field name="perm_write" eval="True"/>
     <field name="perm_create" eval="True"/>
@@ -34,7 +64,7 @@
     <field name="name">fsm.release.equipment: assigned worker release access</field>
     <field name="model_id" ref="model_fsm_release_equipment"/>
     <field name="groups" eval="[(4, ref('group_release_draft_preparer'))]"/>
-    <field name="domain_force">['&amp;', ('release_id.company_id', 'in', company_ids), '|', ('release_id.fsm_order_id.person_id.partner_id', '=', user.partner_id.id), ('release_id.fsm_order_id.person_ids.partner_id', '=', user.partner_id.id)]</field>
+    <field name="domain_force">['|', ('release_id.fsm_order_id.person_id.partner_id', '=', user.partner_id.id), ('release_id.fsm_order_id.person_ids.partner_id', '=', user.partner_id.id)]</field>
     <field name="perm_read" eval="True"/>
     <field name="perm_write" eval="True"/>
     <field name="perm_create" eval="True"/>
@@ -54,7 +84,7 @@
     <field name="name">fsm.release.contractor.cost: assigned worker release access</field>
     <field name="model_id" ref="model_fsm_release_contractor_cost"/>
     <field name="groups" eval="[(4, ref('group_release_draft_preparer'))]"/>
-    <field name="domain_force">['&amp;', ('release_id.company_id', 'in', company_ids), '|', ('release_id.fsm_order_id.person_id.partner_id', '=', user.partner_id.id), ('release_id.fsm_order_id.person_ids.partner_id', '=', user.partner_id.id)]</field>
+    <field name="domain_force">['|', ('release_id.fsm_order_id.person_id.partner_id', '=', user.partner_id.id), ('release_id.fsm_order_id.person_ids.partner_id', '=', user.partner_id.id)]</field>
     <field name="perm_read" eval="True"/>
     <field name="perm_write" eval="True"/>
     <field name="perm_create" eval="True"/>
@@ -74,7 +104,7 @@
     <field name="name">fsm.release.timesheet: assigned worker release access</field>
     <field name="model_id" ref="model_fsm_release_timesheet"/>
     <field name="groups" eval="[(4, ref('group_release_draft_preparer'))]"/>
-    <field name="domain_force">['&amp;', ('release_id.company_id', 'in', company_ids), '|', ('release_id.fsm_order_id.person_id.partner_id', '=', user.partner_id.id), ('release_id.fsm_order_id.person_ids.partner_id', '=', user.partner_id.id)]</field>
+    <field name="domain_force">['|', ('release_id.fsm_order_id.person_id.partner_id', '=', user.partner_id.id), ('release_id.fsm_order_id.person_ids.partner_id', '=', user.partner_id.id)]</field>
     <field name="perm_read" eval="True"/>
     <field name="perm_write" eval="True"/>
     <field name="perm_create" eval="True"/>
@@ -100,8 +130,6 @@
         <field name="domain_force">
             (
                 [
-                    '&amp;',
-                    ('company_id', 'in', company_ids),
                     '|',
                     ('person_id.partner_id', '=', user.partner_id.id),
                     ('person_ids.partner_id', '=', user.partner_id.id)
