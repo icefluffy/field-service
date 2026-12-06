@@ -64,7 +64,7 @@ Op het tabblad Voorraad van de werkorder staat een statusbalk **Status aanvraag*
 ### Een aanvraag behandelen
 
 1. Open de aanvraag (SR/...) of de aanvraagorder (SRO/...).
-2. Staat ze in **Concept**? Druk op **Indienen**. (Spreek binnen RSN af wie dat doet; zie [Open afspraak](#open-afspraak-wie-dient-in).)
+2. Staat ze in **Concept**? Druk op **Indienen**. (Dat mag ook de dispatcher doen; zie [Wie dient in](#wie-dient-in-dispatcher-of-magazijnier).)
 3. Staat ze in **Ingediend**? Druk op **Bevestigen**. Bovenaan verschijnt de knop **Leveringen** met het aantal leveringen.
 4. Druk niet op de knop **Klaar** bovenaan de aanvraag. Die zet de aanvraag op Klaar zonder levering: er gaat dan geen voorraad af en er komt geen materiaallijn op de werkorder. Gebruik altijd de levering.
 
@@ -111,18 +111,31 @@ De prijs is de **kostprijs** van het product op het moment van overnemen. Wil RS
 | Wat je ziet | Oorzaak | Oplossing |
 |---|---|---|
 | Aanvraag blijft Concept | de technieker heeft op de telefoon geen knop Indienen | dispatcher of magazijnier drukt Indienen |
+| Niemand weet dat er een aanvraag is | er gaat geen melding naar magazijn of dispatcher | lijst Voorraadaanvragen regelmatig nakijken (zie Meldingen) |
 | Magazijnier ziet de aanvraag niet in de lijst | standaardfilter Concept of Bezig verbergt Ingediend | filter weghalen of Ingediend toevoegen |
 | Magazijnier ziet alleen zijn eigen aanvragen | hij heeft alleen Gebruiker voorraadaanvragen | groep **Beheerder voorraadaanvragen** geven |
 | Fout "geen toegang tot Field Service Location" bij Bevestigen | magazijnier heeft geen buitendienstrechten | groep **Buitendienst / Gebruiker (alleen eigen documenten)** geven |
 | Levering blijft In afwachting | te weinig voorraad | ontvangen, Controleer beschikbaarheid, of gedeeltelijk leveren met backorder |
 | Geen materiaallijn op de werkorder | aanvraag op Klaar gezet zonder levering, of werkorder al gefactureerd | altijd via de levering bevestigen; Geleverde materialen overnemen |
 
-### Open afspraak: wie dient in
+### Wie dient in: dispatcher of magazijnier
 
-De code laat twee manieren toe. RSN moet er één kiezen en die aan iedereen meedelen.
+Beide kan, ook door elkaar. Indienen kan op de werkorder (tabblad Voorraad) en op de aanvraag zelf; wie het eerst doet, zet de aanvraag op Ingediend en bij de ander verdwijnt de knop.
 
-- **Voorstel (standaard)**: de **magazijnier** pakt de aanvragen in Concept zelf op, drukt Indienen en meteen Bevestigen. Voordeel: geen wachttijd op kantoor; de technieker hoeft niemand te bellen.
-- Alternatief: de **dispatcher** controleert eerst en dient in via het tabblad Voorraad van de werkorder; het magazijn werkt alleen wat Ingediend is. Voordeel: controle op wat er gevraagd wordt.
+- **Dispatcher controleert eerst**: hij kijkt de aanvraag na (product, hoeveelheid), past aan of annuleert, en drukt Indienen. Het magazijn bevestigt daarna.
+- **Magazijnier pakt zelf op**: is het dringend of is de dispatcher er niet, dan drukt de magazijnier Indienen en meteen Bevestigen.
+
+Afspraak die RSN kan maken: wat Ingediend is, levert het magazijn meteen; wat na een afgesproken tijd nog in Concept staat, pakt het magazijn zelf op.
+
+### Meldingen: hoe weet je dat er iets klaar moet
+
+Stand vandaag (nagekeken in de proef): er gaat **geen melding** naar het magazijn of de dispatcher als een technieker materiaal aanvraagt of als een aanvraag wordt ingediend. Alleen de technieker volgt zijn aanvraag; hij krijgt een bericht (standaard per e-mail) als de levering bevestigd is.
+
+Tot er een meldingsfunctie is:
+
+- de magazijnier houdt de lijst Voorraadaanvragen open met een eigen favoriet (Concept, Ingediend en Bezig) en ververst die regelmatig;
+- de dispatcher kijkt in de werkorders naar Status aanvraag;
+- dringende aanvragen meldt de technieker nog mondeling of telefonisch.
 
 ## Rechten
 
