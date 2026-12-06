@@ -13,7 +13,7 @@ Wie: dispatcher / werkvoorbereider (Buitendienst / Gebruiker; voor offertes ook 
 ## 2. Dossier plannen
 
 1. Dossier openen, inspectielijnen controleren (bv. Ingangskeuring, Opname Wielstellen; JNS-controle en Remtest toevoegen als nodig).
-2. Per lijn een **werkorder koppelen** (+): een bestaande of een nieuwe. Werkorders aanmaken vraagt Dispatcher.
+2. Per lijn een **werkorder koppelen** (+): een bestaande of een nieuwe. Werkorders aanmaken kan met Buitendienst / Gebruiker (`fieldservice_technician`); verwijderen alleen met Dispatcher of Manager.
 3. **Plannen**: dossier Gepland. [Dossiers](modules/fieldservice_dossier.md)
 
 ## 3. Werkorder uitvoeren (technieker)
@@ -23,6 +23,8 @@ Gepland --Start--> In uitvoering
 In uitvoering: werk, formulieren, materiaal
 In uitvoering --Stop--> Voltooid
 ```
+
+Een technieker kan ook zelf een werkorder aanmaken (Buitendienst > Werkorders > Nieuw, locatie kiezen). Hij wordt er automatisch medewerker op; een dossier is niet verplicht. [Technieker](modules/fieldservice_technician.md)
 
 1. Technieker opent de werkorder op telefoon of tablet (vereenvoudigde weergave voor zijn team). [Mobiele werkorders](modules/fieldservice_locomotive_mobile.md)
 2. **Start**: starttijd en status 'Status bij start' (standaard In uitvoering). Het dossier en de klantorder gaan automatisch naar In uitvoering.
@@ -85,7 +87,8 @@ Dossier **Afsluiten** (vraagt Goedgekeurd als de goedkeuringslijn verplicht is),
 | Stap | Rol | Nodige groep |
 |---|---|---|
 | Klantorder, dossiers, offerte | Werkvoorbereider | Buitendienst / Gebruiker (+ Verkoop) |
-| Werkorders aanmaken en plannen | Dispatcher | Buitendienst / Dispatcher |
+| Werkorders aanmaken | Dispatcher of technieker | Buitendienst / Gebruiker |
+| Werkorders plannen en verwijderen | Dispatcher | Buitendienst / Dispatcher |
 | Start/Stop, formulieren, activiteiten | Technieker | Buitendienst / Gebruiker, Urenstaten |
 | Materiaal aanvragen | Technieker | Stock Request User |
 | Leveren | Magazijn | Voorraad / Gebruiker |

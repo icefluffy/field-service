@@ -31,7 +31,7 @@ De recordregel 'FSM Orders Entry (only own)' filtert in deze fork alleen op bedr
 ## Rechten
 
 - Menu Buitendienst: minstens Buitendienst / Gebruiker (alleen eigen documenten).
-- Werkorders aanmaken en verwijderen: Buitendienst / Dispatcher.
+- Werkorders aanmaken: Buitendienst / Gebruiker (alleen eigen documenten) en hoger (recht uit `fieldservice_technician`; deze module zelf geeft het alleen aan Dispatcher). Verwijderen: Buitendienst / Dispatcher of Manager.
 - Rapportering: Dispatcher. Configuratie: Manager.
 - Menu's Apparatuur: extra groep Buitendienstapparatuur beheren. Teams en tags: Buitendienstteams beheren, Buitendiensttags beheren. Sjablonen: Sjablonen Buitendienstwerkorders beheren.
 
