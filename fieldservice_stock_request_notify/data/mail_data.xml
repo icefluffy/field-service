@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="channel_warehouse" model="discuss.channel" forcecreate="True">
+        <field name="name">Magazijn</field>
+        <field name="description">Materiaalaanvragen op werkorders</field>
+        <field name="channel_type">channel</field>
+    </record>
+    <record id="activity_type_prepare_material" model="mail.activity.type">
+        <field name="name">Prepare material</field>
+        <field name="summary">Prepare material</field>
+        <field name="icon">fa-cubes</field>
+        <field name="res_model">stock.request.order</field>
+        <field name="delay_count">0</field>
+        <field name="category">default</field>
+    </record>
+</odoo>

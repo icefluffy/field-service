@@ -1,0 +1,99 @@
+#
+msgid ""
+msgstr "Language: fr_FR\n"
+
+#. module: fieldservice_stock_request_notify
+#. odoo-python
+#: code:addons/fieldservice_stock_request_notify/models/stock_request.py:0
+msgid "Client order"
+msgstr "Commande client"
+
+#. module: fieldservice_stock_request_notify
+#. odoo-python
+#: code:addons/fieldservice_stock_request_notify/models/stock_request.py:0
+msgid "Dossier"
+msgstr "Dossier"
+
+#. module: fieldservice_stock_request_notify
+#. odoo-python
+#: code:addons/fieldservice_stock_request_notify/models/stock_picking.py:0
+msgid "Material delivered: %s"
+msgstr "Matériel livré : %s"
+
+#. module: fieldservice_stock_request_notify
+#. odoo-python
+#: code:addons/fieldservice_stock_request_notify/models/stock_request.py:0
+msgid "Material requested"
+msgstr "Matériel demandé"
+
+#. module: fieldservice_stock_request_notify
+#. odoo-python
+#: code:addons/fieldservice_stock_request_notify/models/stock_request.py:0
+msgid "Material return announced"
+msgstr "Retour de matériel annoncé"
+
+#. module: fieldservice_stock_request_notify
+#. odoo-python
+#: code:addons/fieldservice_stock_request_notify/models/stock_picking.py:0
+msgid "Material returned to the warehouse: %s"
+msgstr "Matériel retourné à l'entrepôt : %s"
+
+#. module: fieldservice_stock_request_notify
+#. odoo-python
+#: code:addons/fieldservice_stock_request_notify/models/stock_request.py:0
+msgid "Open in Odoo"
+msgstr "Ouvrir dans Odoo"
+
+#. module: fieldservice_stock_request_notify
+#: model:mail.activity.type,name:fieldservice_stock_request_notify.activity_type_prepare_material
+#: model:mail.activity.type,summary:fieldservice_stock_request_notify.activity_type_prepare_material
+msgid "Prepare material"
+msgstr "Préparer le matériel"
+
+#. module: fieldservice_stock_request_notify
+#. odoo-python
+#: code:addons/fieldservice_stock_request_notify/models/stock_request.py:0
+msgid "Requested by"
+msgstr "Demandé par"
+
+#. module: fieldservice_stock_request_notify
+#: model:ir.model,name:fieldservice_stock_request_notify.model_stock_request
+msgid "Stock Request"
+msgstr "Demande de stock"
+
+#. module: fieldservice_stock_request_notify
+#: model:ir.model,name:fieldservice_stock_request_notify.model_stock_request_order
+msgid "Stock Request Order"
+msgstr "Commande de demande de stock"
+
+#. module: fieldservice_stock_request_notify
+#: model:ir.model,name:fieldservice_stock_request_notify.model_stock_picking
+msgid "Transfer"
+msgstr "Transfert"
+
+#. module: fieldservice_stock_request_notify
+#: model:ir.model.fields,help:fieldservice_stock_request_notify.field_stock_warehouse__fsm_notify_user_ids
+msgid ""
+"Users who get a to-do, an e-mail and a notification for every product "
+"requested on a work order of this warehouse. They are also added to the "
+"Magazijn channel."
+msgstr ""
+"Utilisateurs qui reçoivent une tâche, un e-mail et une notification pour "
+"chaque produit demandé sur un ordre de travail de cet entrepôt. Ils sont "
+"aussi ajoutés au canal Magazijn."
+
+#. module: fieldservice_stock_request_notify
+#: model:ir.model,name:fieldservice_stock_request_notify.model_stock_warehouse
+msgid "Warehouse"
+msgstr "Entrepôt"
+
+#. module: fieldservice_stock_request_notify
+#: model:ir.model.fields,field_description:fieldservice_stock_request_notify.field_stock_warehouse__fsm_notify_user_ids
+msgid "Warehouse Staff"
+msgstr "Magasiniers"
+
+#. module: fieldservice_stock_request_notify
+#. odoo-python
+#: code:addons/fieldservice_stock_request_notify/models/stock_request.py:0
+msgid "Work order"
+msgstr "Ordre de travail"

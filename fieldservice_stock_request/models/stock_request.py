@@ -84,6 +84,11 @@ class StockRequest(models.Model):
             # the column is hidden) are needed now.
             if not vals.get("expected_date"):
                 vals["expected_date"] = fields.Datetime.now()
+            # The unit field is limited to the Units of Measure group, so it
+            # is not in the view (and not sent) for users without that group.
+            if not vals.get("product_uom_id") and vals.get("product_id"):
+                product = self.env["product.product"].browse(vals["product_id"])
+                vals["product_uom_id"] = product.uom_id.id
             fsm_order = self.env["fsm.order"].browse(vals["fsm_order_id"])
             fsm_order.request_stage = "draft"
             vals["warehouse_id"] = fsm_order.warehouse_id.id

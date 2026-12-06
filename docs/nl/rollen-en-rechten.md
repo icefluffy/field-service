@@ -83,7 +83,7 @@ Kan: factuurconcept per werkorder, per dossier of per klantorder, Geen factuur.
 - Voorraadaanvraag / Beheerder voorraadaanvragen (met alleen Gebruiker voorraadaanvragen ziet hij enkel zijn eigen aanvragen, niet die van de techniekers)
 - Buitendienst / Gebruiker (alleen eigen documenten) (zonder deze groep mislukt Bevestigen met een toegangsfout op de buitendienstlocatie)
 
-Kan: aanvragen indienen en bevestigen, leveringen en retours bevestigen. Zie [Handleiding magazijn](handleiding-magazijn.md).
+Kan: aanvragen indienen en bevestigen, leveringen en retours bevestigen. Krijgt een to-do en melding per aangevraagd product als hij bij het magazijn als **Magazijnier** staat ([Meldingen voor voorraadaanvragen](modules/fieldservice_stock_request_notify.md)). Zie [Handleiding magazijn](handleiding-magazijn.md).
 
 ### Beheerder
 
@@ -130,6 +130,7 @@ Beheert: statussen, teams, sjablonen, inspectietypes, revisiewerkplaatsen, JNS- 
 - **[Remtest](modules/fieldservice_brake_test.md)**: gebruikt Buitendienst / Gebruiker, Buitendienst / Manager; nieuwe groep(en): Remtest-validator
 - **[Activiteiten](modules/fieldservice_activity.md)**: gebruikt Buitendienst / Gebruiker, Buitendienst / Manager
 - **[Voorraadaanvragen op werkorders](modules/fieldservice_stock_request.md)**: gebruikt Buitendienst / Dispatcher, Buitendienst / Gebruiker, Interne gebruiker
+- **[Meldingen voor voorraadaanvragen](modules/fieldservice_stock_request_notify.md)**: geen eigen groepen; Magazijniers invullen vraagt Voorraad / Beheerder
 - **[Voertuigen](modules/fieldservice_vehicle.md)**: gebruikt Buitendienst / Gebruiker, Buitendienst / Manager; nieuwe groep(en): Voertuigen beheren
 - **[Voorraad in voertuigen](modules/fieldservice_vehicle_stock.md)**: gebruikt Buitendienst / Gebruiker
 - **[Routes en dagroutes](modules/fieldservice_route.md)**: gebruikt Buitendienst / Dispatcher, Buitendienst / Gebruiker, Buitendienst / Manager

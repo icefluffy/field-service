@@ -111,7 +111,8 @@ De prijs is de **kostprijs** van het product op het moment van overnemen. Wil RS
 | Wat je ziet | Oorzaak | Oplossing |
 |---|---|---|
 | Aanvraag blijft Concept | de technieker heeft op de telefoon geen knop Indienen | dispatcher of magazijnier drukt Indienen |
-| Niemand weet dat er een aanvraag is | er gaat geen melding naar magazijn of dispatcher | lijst Voorraadaanvragen regelmatig nakijken (zie Meldingen) |
+| Magazijnier krijgt geen to-do of melding | veld Magazijniers op het magazijn is leeg, of module Meldingen voor voorraadaanvragen niet geïnstalleerd | Magazijniers invullen (Voorraad > Configuratie > Magazijnen) |
+| Melding komt alleen per e-mail, niet in Odoo | voorkeur Notificatie staat op Per e-mail | Mijn profiel > Voorkeuren > Notificatie: In Odoo |
 | Magazijnier ziet de aanvraag niet in de lijst | standaardfilter Concept of Bezig verbergt Ingediend | filter weghalen of Ingediend toevoegen |
 | Magazijnier ziet alleen zijn eigen aanvragen | hij heeft alleen Gebruiker voorraadaanvragen | groep **Beheerder voorraadaanvragen** geven |
 | Fout "geen toegang tot Field Service Location" bij Bevestigen | magazijnier heeft geen buitendienstrechten | groep **Buitendienst / Gebruiker (alleen eigen documenten)** geven |
@@ -129,13 +130,21 @@ Afspraak die RSN kan maken: wat Ingediend is, levert het magazijn meteen; wat na
 
 ### Meldingen: hoe weet je dat er iets klaar moet
 
-Stand vandaag (nagekeken in de proef): er gaat **geen melding** naar het magazijn of de dispatcher als een technieker materiaal aanvraagt of als een aanvraag wordt ingediend. Alleen de technieker volgt zijn aanvraag; hij krijgt een bericht (standaard per e-mail) als de levering bevestigd is.
+Met de module [Meldingen voor voorraadaanvragen](modules/fieldservice_stock_request_notify.md) gaat er een melding uit **telkens als er materiaal wordt toegevoegd** op een werkorder: één product, één melding. Bij Indienen komt er geen nieuwe melding.
 
-Tot er een meldingsfunctie is:
+| Wie | Wat hij krijgt |
+|---|---|
+| Magazijniers van dat magazijn | bericht in het kanaal **Magazijn**, to-do **Materiaal klaarzetten: FO...** en een e-mail |
+| Coördinator van het dossier | melding en e-mail |
+| Coördinator van de klantorder | melding en e-mail |
+| Dispatcher | bericht in het kanaal Magazijn, als hij lid is van het kanaal |
+| Technieker | bericht (standaard per e-mail) als de levering bevestigd is, zoals voorheen |
 
-- de magazijnier houdt de lijst Voorraadaanvragen open met een eigen favoriet (Concept, Ingediend en Bezig) en ververst die regelmatig;
-- de dispatcher kijkt in de werkorders naar Status aanvraag;
-- dringende aanvragen meldt de technieker nog mondeling of telefonisch.
+De magazijnier werkt vanuit zijn **to-do's** (klokje rechtsboven) of het kanaal Magazijn: klikken opent de aanvraag. De to-do sluit vanzelf als de aanvraag Klaar of Geannuleerd is. Na elke bevestigde levering of retour staat er een notitie op de werkorder.
+
+Wie de meldingen ook in Odoo wil zien (inbox, pushmelding op de telefoon), zet in **Mijn profiel > Voorkeuren** de **Notificatie** op **In Odoo** en staat op de telefoon **Meldingen inschakelen** toe. De e-mail komt in beide gevallen.
+
+Instellen: per magazijn de **Magazijniers** invullen (Voorraad > Configuratie > Magazijnen); zie de [module](modules/fieldservice_stock_request_notify.md).
 
 ## Rechten
 
@@ -162,11 +171,13 @@ Dit hangt af van de instellingen in de RSN-database en is in de proef niet nagek
 - **Bestemming van de levering**: de levering gaat naar de Voorraadlocatie van de buitendienstlocatie van de werkorder (standaard Partners/Klanten). Wil RSN materiaal eerst naar een werkplaats- of voertuiglocatie brengen, dan moet die Voorraadlocatie op de buitendienstlocatie anders staan.
 - **Voertuigen**: als de leveringssoort is ingesteld als laden in of lossen uit een voertuig (module Voorraad in voertuigen), moet de werkorder een voertuig hebben; anders weigert Odoo de levering.
 - **Kostprijs** van de producten: staat die op 0, dan komt het materiaal met prijs 0 op de factuur.
-- **Meeteenheden**: in een test op de computer kreeg een gebruiker zonder de groep Meeteenheden een fout bij het toevoegen van een aanvraaglijn (eenheid verplicht). Op de telefoon speelt dat niet. Komt de fout voor, geef de gebruiker de groep Meeteenheden of meld het.
+- **Meeteenheden**: gebruikers zonder de groep Meeteenheden kregen bij het toevoegen van een aanvraaglijn de fout dat de eenheid verplicht is, ook op de telefoon. Vanaf versie 18.0.1.0.5 van Voorraadaanvragen op werkorders neemt Odoo dan de eenheid van het product; na de update is de groep niet meer nodig.
+- **Magazijniers per magazijn**: zonder dit veld krijgt niemand een to-do of melding. Kijk ook na of de uitgaande mailserver werkt, anders komen de e-mails niet aan.
 
 ## Zie ook
 
 - [Voorraadaanvragen op werkorders](modules/fieldservice_stock_request.md)
+- [Meldingen voor voorraadaanvragen](modules/fieldservice_stock_request_notify.md)
 - [Voorraad op werkorders](modules/fieldservice_stock.md)
 - [Geleverde materialen naar boekhouding](modules/fieldservice_stock_account.md)
 - [Mobiele werkorders (telefoon/tablet)](modules/fieldservice_locomotive_mobile.md)

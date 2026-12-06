@@ -13,6 +13,8 @@ Materiaal aanvragen vanuit de werkorder via voorraadaanvragen (modules van icefl
 3. Het magazijn drukt **Bevestigen** op de aanvraag (status Bezig, er komt een levering WH/OUT) en daarna **Bevestigen** op de levering. De aanvraag gaat naar Klaar en de geleverde materialen komen automatisch op het tabblad Boekhouding van de werkorder.
 4. **Annuleren** of **Terug naar concept** zolang nodig.
 
+Meldingen naar het magazijn en de coördinatoren: [Meldingen voor voorraadaanvragen](fieldservice_stock_request_notify.md).
+
 Stap voor stap voor het magazijn: [Handleiding magazijn](../handleiding-magazijn.md).
 
 ## Rechten
@@ -24,7 +26,7 @@ Stap voor stap voor het magazijn: [Handleiding magazijn](../handleiding-magazijn
 ## Technische gegevens
 
 - Technische naam: `fieldservice_stock_request`
-- Versie: 18.0.1.0.4
+- Versie: 18.0.1.0.5 (vanaf 1.0.5 krijgt een lijn zonder eenheid de eenheid van het product; daarvoor mislukte materiaal toevoegen op de telefoon voor gebruikers zonder de groep Meeteenheden)
 - Hangt af van: `fieldservice_stock`, `stock_request_direction`, `stock_request_picking_type`, `stock_request_submit`
 - Menu's:
   - Buitendienst > Operaties > Voorraadaanvragen
