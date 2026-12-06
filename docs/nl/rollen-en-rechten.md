@@ -79,8 +79,11 @@ Kan: factuurconcept per werkorder, per dossier of per klantorder, Geen factuur.
 
 ### Magazijn
 
-- Voorraad / Gebruiker, Stock Request User of Stock Request Manager
-- Buitendienst / Gebruiker (alleen lezen van de werkorder is genoeg om de aanvraag te zien)
+- Voorraad / Gebruiker
+- Voorraadaanvraag / Beheerder voorraadaanvragen (met alleen Gebruiker voorraadaanvragen ziet hij enkel zijn eigen aanvragen, niet die van de techniekers)
+- Buitendienst / Gebruiker (alleen eigen documenten) (zonder deze groep mislukt Bevestigen met een toegangsfout op de buitendienstlocatie)
+
+Kan: aanvragen indienen en bevestigen, leveringen en retours bevestigen. Zie [Handleiding magazijn](handleiding-magazijn.md).
 
 ### Beheerder
 

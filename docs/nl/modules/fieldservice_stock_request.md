@@ -8,15 +8,18 @@ Materiaal aanvragen vanuit de werkorder via voorraadaanvragen (modules van icefl
 
 ## Workflow
 
-1. Op de werkorder (ook in het voorraadblok op de telefoon) materiaal toevoegen: product en hoeveelheid.
-2. **Indienen**: de aanvraag gaat naar het magazijn, dat een levering maakt.
-3. Het magazijn valideert de levering. Geleverde materialen kunnen daarna naar het tabblad Boekhouding worden overgenomen.
+1. Op de werkorder (ook in het voorraadblok op de telefoon) materiaal toevoegen: product en hoeveelheid. De aanvraag staat in Concept; alle lijnen van één werkorder komen in één voorraadaanvraagorder (SRO).
+2. **Indienen** (op het tabblad Voorraad van de werkorder of op de aanvraag; op de telefoon is die knop er niet): status Ingediend.
+3. Het magazijn drukt **Bevestigen** op de aanvraag (status Bezig, er komt een levering WH/OUT) en daarna **Bevestigen** op de levering. De aanvraag gaat naar Klaar en de geleverde materialen komen automatisch op het tabblad Boekhouding van de werkorder.
 4. **Annuleren** of **Terug naar concept** zolang nodig.
+
+Stap voor stap voor het magazijn: [Handleiding magazijn](../handleiding-magazijn.md).
 
 ## Rechten
 
 - Voorraadaanvragen: Buitendienst / Gebruiker alleen lezen, Dispatcher alles.
-- Een technieker die zelf lijnen toevoegt heeft daarnaast de groep **Stock Request User** (categorie Voorraadaanvraag) nodig.
+- Een technieker die zelf lijnen toevoegt heeft daarnaast de groep **Gebruiker voorraadaanvragen** (categorie Voorraadaanvraag) nodig.
+- De magazijnier heeft **Beheerder voorraadaanvragen** nodig (een gewone gebruiker voorraadaanvragen ziet alleen zijn eigen aanvragen) en **Buitendienst / Gebruiker (alleen eigen documenten)** (anders mislukt Bevestigen met een toegangsfout op de buitendienstlocatie).
 
 ## Technische gegevens
 

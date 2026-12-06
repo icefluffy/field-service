@@ -8,7 +8,8 @@ Bron: de code in icefluffy/field-service, branch 18.0 (stand 5 december 2026, co
 
 1. [Workflows](workflows.md): het volledige proces van klantaanvraag tot factuur.
 2. [Rollen en rechten](rollen-en-rechten.md): welke groepen elke rol nodig heeft, per module.
-3. Modules, per onderdeel:
+3. [Handleiding magazijn](handleiding-magazijn.md): materiaal voor werkorders aanvragen, leveren en terugnemen; ook voor dispatchers en managers.
+4. Modules, per onderdeel:
    - Basis en algemene werking: [Buitendienst (basis)](modules/fieldservice.md), [Gebieden](modules/base_territory.md), [Medewerkers in meerdere teams](modules/fieldservice_worker_teams.md), [Navigeren](modules/fieldservice_navigate.md), [Mobiele werkorders (telefoon/tablet)](modules/fieldservice_locomotive_mobile.md), [Keuzelijsten met één klik](modules/web_list_dropdown_one_click.md), [Technieker: beperkt menu en werkorders aanmaken](modules/fieldservice_technician.md), [Menu's verbergen per groep](modules/base_menu_visibility_restriction.md)
    - Wagons en wagongegevens: [Wagons als apparatuur en serienummer](modules/fieldservice_equipment_stock.md), [Wagons als onderhoudsapparatuur](modules/fieldservice_maintenance.md), [Uitrustingstypes](modules/fieldservice_equipment_type.md), [Wielstellen op de wagon](modules/fieldservice_vtg_wheelsets.md), [Motief codes (schadecodes)](modules/fieldservice_damage_codes.md), [Houdercodes](modules/fieldservice_keeper_code.md), [Revisiekader](modules/fieldservice_revision_frame.md)
    - Dossiers en klantorders: [Dossiers](modules/fieldservice_dossier.md), [Klantorders](modules/fieldservice_client_order.md), [Offertes per klantorder](modules/fieldservice_client_order_sale.md)
@@ -17,7 +18,7 @@ Bron: de code in icefluffy/field-service, branch 18.0 (stand 5 december 2026, co
    - Vrijgave en rapporten: [Vrijgave voor gebruik](modules/fieldservice_release.md), [Werkbon en rapport afdrukken](modules/fieldservice_print_workorder.md), [Instandsetzungsbericht](modules/rsn_repair_report.md)
    - Facturatie: [Geleverde materialen naar boekhouding](modules/fieldservice_stock_account.md), [Facturen op werkorders](modules/fieldservice_account.md), [Analytische rekeningen en factuuradres](modules/fieldservice_account_analytic.md), [Facturatie van werkorders](modules/fieldservice_isp_account.md), [Wagonnummers op de factuur](modules/fieldservice_add_wagon_to_invoice.md)
    - Verkoop, CRM en project: [Verkoop van buitendienst](modules/fieldservice_sale.md), [Verkoop met voorraad](modules/fieldservice_sale_stock.md), [Verkoop, voorraad en routes](modules/fieldservice_sale_stock_route.md), [Verkooporder vanuit buitendienst](modules/fieldservice_sale_order_create_wizard.md), [CRM-koppeling](modules/fieldservice_crm.md), [Project-koppeling](modules/fieldservice_project.md)
-4. [Bijlage: niet gebruikte modules](bijlage-niet-gebruikte-modules.md)
+5. [Bijlage: niet gebruikte modules](bijlage-niet-gebruikte-modules.md)
 
 ## Overzicht
 

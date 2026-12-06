@@ -34,7 +34,7 @@ Een technieker kan ook zelf een werkorder aanmaken (Buitendienst > Werkorders > 
    - JNS-controle: invullen, Afronden. [JNS-controle](modules/fieldservice_jns_check.md)
    - Remtest: invullen, Voltooien, daarna validatie. [Remtest](modules/fieldservice_brake_test.md)
 4. **Activiteiten** voltooien; factureerbare activiteiten maken een urenregel. [Activiteiten](modules/fieldservice_activity.md)
-5. **Materiaal** aanvragen, magazijn levert. [Voorraadaanvragen](modules/fieldservice_stock_request.md)
+5. **Materiaal** aanvragen, magazijn levert. [Voorraadaanvragen](modules/fieldservice_stock_request.md), [Handleiding magazijn](handleiding-magazijn.md)
 6. **Vrijgaveconcept** invullen en tekenen als technieker (met de groep Voorbereider vrijgaveconcept). [Vrijgave](modules/fieldservice_release.md)
 7. **Stop**: eindtijd, werkorder Voltooid. Controles: verplichte activiteiten klaar, urenstaten (eigen werknemer) of kosten (onderaannemer) aanwezig. Geleverde materialen worden naar het tabblad Boekhouding overgenomen; de boekhoudkundige status wordt Nakijken vereist. In de RSN-database stuurt een serveractie bij voltooiing een e-mail naar de coördinator van het dossier.
 
@@ -90,8 +90,9 @@ Dossier **Afsluiten** (vraagt Goedgekeurd als de goedkeuringslijn verplicht is),
 | Werkorders aanmaken | Dispatcher of technieker | Buitendienst / Gebruiker |
 | Werkorders plannen en verwijderen | Dispatcher | Buitendienst / Dispatcher |
 | Start/Stop, formulieren, activiteiten | Technieker | Buitendienst / Gebruiker, Urenstaten |
-| Materiaal aanvragen | Technieker | Stock Request User |
-| Leveren | Magazijn | Voorraad / Gebruiker |
+| Materiaal aanvragen | Technieker | Gebruiker voorraadaanvragen, Voorraad / Gebruiker |
+| Indienen | Dispatcher of magazijnier | Dispatcher of Beheerder voorraadaanvragen |
+| Bevestigen en leveren | Magazijn | Voorraad / Gebruiker, Beheerder voorraadaanvragen, Buitendienst / Gebruiker (alleen eigen documenten) |
 | Vrijgaveconcept | Technieker | Voorbereider vrijgaveconcept |
 | Remtest valideren | Validator | Remtest-validator |
 | Vrijgeven voor gebruik | Dispatcher | Buitendienst / Dispatcher |
