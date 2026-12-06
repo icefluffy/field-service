@@ -6,6 +6,7 @@ Deze pagina geeft eerst per rol welke groepen nodig zijn, daarna welke groepen e
 
 - **Bedrijven**: dossiers, klantorders, ingangskeuringen, wielstelformulieren, JNS-controles, remtesten en vrijgaves zijn per bedrijf afgeschermd. Een gebruiker moet het bedrijf van de wagon/werkorder bij zijn toegestane bedrijven hebben en het ook actief geselecteerd hebben (bedrijfskiezer rechtsboven). Anders krijgt hij een toegangsfout, ook op de telefoon.
 - **Medewerker koppelen**: elke technieker heeft een buitendienstmedewerker (Buitendienst > Stamgegevens > Medewerkers) en een werknemer (Werknemers). De contactpersoon van de medewerker moet dezelfde zijn als die van zijn login-gebruiker, en de werknemer moet aan de gebruiker gekoppeld zijn in het bedrijf van de werkorder. Zonder die koppelingen werken de telefoonweergave, de activiteiten (urenregel) en de vrijgave niet.
+- **Onderhoud**: elke wagon is ook apparatuur in de app Onderhoud. Sinds `fieldservice_maintenance` 18.0.1.0.6 hoeft een technieker de wagon niet meer te volgen; Buitendienst / Gebruiker volstaat. Op een oudere versie geeft elke wagon die hij niet volgt een toegangsfout.
 - **Teams**: de technieker moet lid zijn van zijn team (Teamleden). Voor de telefoonweergave moet dat team 'Vereenvoudigde werkorders op telefoon/tablet' aan hebben.
 - **'Alleen eigen documenten'** filtert in deze fork niet op eigen werkorders, alleen op bedrijf. De beperking tot toegewezen werkorders komt van de groep Voorbereider vrijgaveconcept.
 
@@ -108,6 +109,7 @@ Beheert: statussen, teams, sjablonen, inspectietypes, revisiewerkplaatsen, JNS- 
 - **[Buitendienst (basis)](modules/fieldservice.md)**: nieuwe groep(en): Buitendienst / Gebruiker (alleen eigen documenten), Buitendienst / Gebruiker, Buitendienst / Dispatcher, Buitendienst / Manager, Buitendienstteams beheren, Categorieën Buitendienstmedewerkers beheren, Buitendiensttags beheren, Buitendienstapparatuur beheren, Sjablonen Buitendienstwerkorders beheren, Gebieden beheren
 - **[Gebieden](modules/base_territory.md)**: gebruikt Interne gebruiker
 - **[Mobiele werkorders (telefoon/tablet)](modules/fieldservice_locomotive_mobile.md)**: gebruikt Beheer / Instellingen
+- **[Wagons als onderhoudsapparatuur](modules/fieldservice_maintenance.md)**: gebruikt Buitendienst / Gebruiker (alleen eigen documenten): alle onderhoudsapparatuur lezen, wijzigen en aanmaken
 - **[Uitrustingstypes](modules/fieldservice_equipment_type.md)**: gebruikt Buitendienst / Gebruiker (alleen eigen documenten), Buitendienst / Manager, Buitendienstapparatuur beheren
 - **[Motief codes (schadecodes)](modules/fieldservice_damage_codes.md)**: gebruikt Beheer / Instellingen, Buitendienst / Gebruiker
 - **[Houdercodes](modules/fieldservice_keeper_code.md)**: gebruikt Buitendienst / Gebruiker, Buitendienst / Manager

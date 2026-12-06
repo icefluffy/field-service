@@ -11,7 +11,6 @@ Deze modules staan in de repository maar zijn geen afhankelijkheid van de RSN-mo
 | `fieldservice_fleet` | Link Field Service vehicles with Odoo Fleet |
 | `fieldservice_geoengine` | Display Field Service locations on a map with Open Street Map |
 | `fieldservice_kanban_info` | Display key service information on Field Service Kanban cards. |
-| `fieldservice_maintenance` | Integrate Field Service orders with maintenance requests |
 | `fieldservice_portal` | 
     Bridge module between fieldservice and portal.
      |
