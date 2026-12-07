@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 TI-Consulting
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+    <t t-name="fieldservice_mobile_photo.FsmMobilePhoto">
+        <div class="o_fsm_mobile_photo">
+            <!-- No capture attribute: the phone offers camera or gallery. -->
+            <input
+                type="file"
+                accept="image/*"
+                multiple="multiple"
+                class="d-none"
+                t-ref="input"
+                t-on-change="onFilesChosen"
+            />
+            <button
+                type="button"
+                class="btn btn-primary btn-lg w-100"
+                t-att-disabled="state.busy or props.readonly"
+                t-on-click="openPicker"
+            >
+                <i t-attf-class="fa {{ state.busy ? 'fa-spinner fa-spin' : 'fa-camera' }} me-2"/>
+                <t t-out="label"/>
+            </button>
+        </div>
+    </t>
+</templates>

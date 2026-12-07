@@ -1,0 +1,64 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* fieldservice_mobile_photo
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 12:00+0000\n"
+"PO-Revision-Date: 2026-12-07 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: fieldservice_mobile_photo
+#: code:addons/fieldservice_mobile_photo/models/fsm_order.py:0
+#, python-format
+msgid "Add at most %s photos at once."
+msgstr "Ajoutez au maximum %s photos à la fois."
+
+#. module: fieldservice_mobile_photo
+#: code:addons/fieldservice_mobile_photo/static/src/mobile_photo.js:0
+msgid "Add photo"
+msgstr "Ajouter une photo"
+
+#. module: fieldservice_mobile_photo
+#: model:ir.model,name:fieldservice_mobile_photo.model_fsm_order
+msgid "Field Service Order"
+msgstr "Ordre de service sur site"
+
+#. module: fieldservice_mobile_photo
+#: code:addons/fieldservice_mobile_photo/models/fsm_order.py:0
+msgid "Only photos (JPEG, PNG or WEBP) can be added."
+msgstr "Seules des photos (JPEG, PNG ou WEBP) peuvent être ajoutées."
+
+#. module: fieldservice_mobile_photo
+#: code:addons/fieldservice_mobile_photo/static/src/mobile_photo.js:0
+msgid "Photo added to the solution."
+msgstr "Photo ajoutée à la solution."
+
+#. module: fieldservice_mobile_photo
+#: code:addons/fieldservice_mobile_photo/static/src/mobile_photo.js:0
+msgid "Photos added to the solution."
+msgstr "Photos ajoutées à la solution."
+
+#. module: fieldservice_mobile_photo
+#: code:addons/fieldservice_mobile_photo/models/fsm_order.py:0
+#: code:addons/fieldservice_mobile_photo/static/src/mobile_photo.js:0
+msgid "The photo could not be read."
+msgstr "La photo n'a pas pu être lue."
+
+#. module: fieldservice_mobile_photo
+#: code:addons/fieldservice_mobile_photo/models/fsm_order.py:0
+msgid "The photo is empty or too large."
+msgstr "La photo est vide ou trop volumineuse."
+
+#. module: fieldservice_mobile_photo
+#: code:addons/fieldservice_mobile_photo/static/src/mobile_photo.js:0
+msgid "Uploading photos..."
+msgstr "Envoi des photos..."
