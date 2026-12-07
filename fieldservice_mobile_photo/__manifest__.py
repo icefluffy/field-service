@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 {
     "name": "Field Service Mobile Photo",
-    "version": "18.0.1.0.1",
+    "version": "18.0.1.0.2",
     "author": "Icefluffy, TI-Consulting",
     "website": "https://github.com/icefluffy/field-service",
     "category": "Field Service",

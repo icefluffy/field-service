@@ -23,26 +23,20 @@
                 t-ref="gallery"
                 t-on-change="onFilesChosen"
             />
-            <t t-if="state.busy">
-                <button type="button" class="btn btn-primary btn-lg w-100" disabled="disabled">
-                    <i class="fa fa-spinner fa-spin me-2"/>
-                    <t t-out="busyLabel"/>
-                </button>
-            </t>
-            <div t-else="" class="o_fsm_mobile_photo_buttons">
+            <div class="o_fsm_mobile_photo_buttons">
                 <button
                     type="button"
                     class="btn btn-primary btn-lg"
-                    t-att-disabled="props.readonly"
+                    t-att-disabled="state.busy or props.readonly"
                     t-on-click="() => this.open('camera')"
                 >
-                    <i class="fa fa-camera me-2"/>
-                    <t t-out="cameraLabel"/>
+                    <i t-attf-class="fa {{ state.busy ? 'fa-spinner fa-spin' : 'fa-camera' }} me-2"/>
+                    <t t-out="state.busy ? busyLabel : cameraLabel"/>
                 </button>
                 <button
                     type="button"
                     class="btn btn-secondary btn-lg"
-                    t-att-disabled="props.readonly"
+                    t-att-disabled="state.busy or props.readonly"
                     t-on-click="() => this.open('gallery')"
                 >
                     <i class="fa fa-picture-o me-2"/>

@@ -16,6 +16,7 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: fieldservice_mobile_photo
+#. odoo-python
 #: code:addons/fieldservice_mobile_photo/models/fsm_order.py:0
 #, python-format
 msgid "Add at most %s photos at once."
@@ -27,42 +28,51 @@ msgid "Field Service Order"
 msgstr ""
 
 #. module: fieldservice_mobile_photo
+#. odoo-python
 #: code:addons/fieldservice_mobile_photo/models/fsm_order.py:0
 msgid "Only photos (JPEG, PNG or WEBP) can be added."
 msgstr ""
 
 #. module: fieldservice_mobile_photo
+#. odoo-javascript
 #: code:addons/fieldservice_mobile_photo/static/src/mobile_photo.js:0
 msgid "Photo added to the solution."
 msgstr ""
 
 #. module: fieldservice_mobile_photo
+#. odoo-javascript
 #: code:addons/fieldservice_mobile_photo/static/src/mobile_photo.js:0
 msgid "Photos added to the solution."
 msgstr ""
 
 #. module: fieldservice_mobile_photo
+#. odoo-python
+#. odoo-javascript
 #: code:addons/fieldservice_mobile_photo/models/fsm_order.py:0
 #: code:addons/fieldservice_mobile_photo/static/src/mobile_photo.js:0
 msgid "The photo could not be read."
 msgstr ""
 
 #. module: fieldservice_mobile_photo
+#. odoo-python
 #: code:addons/fieldservice_mobile_photo/models/fsm_order.py:0
 msgid "The photo is empty or too large."
 msgstr ""
 
 #. module: fieldservice_mobile_photo
+#. odoo-javascript
 #: code:addons/fieldservice_mobile_photo/static/src/mobile_photo.js:0
 msgid "Uploading photos..."
 msgstr ""
 
 #. module: fieldservice_mobile_photo
+#. odoo-javascript
 #: code:addons/fieldservice_mobile_photo/static/src/mobile_photo.js:0
 msgid "Choose photos"
 msgstr ""
 
 #. module: fieldservice_mobile_photo
+#. odoo-javascript
 #: code:addons/fieldservice_mobile_photo/static/src/mobile_photo.js:0
 msgid "Take photo"
 msgstr ""
