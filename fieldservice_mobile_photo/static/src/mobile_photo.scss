@@ -3,6 +3,11 @@
 .o_fsm_mobile_photo {
     width: 100%;
     margin: .75rem 0 1rem;
+    .o_fsm_mobile_photo_buttons {
+        display: flex;
+        gap: .75rem;
+        button { flex: 1 1 0; }
+    }
     button {
         min-height: 52px;
         font-size: 1.1rem;

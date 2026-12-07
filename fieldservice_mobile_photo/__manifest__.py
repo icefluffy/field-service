@@ -2,11 +2,11 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 {
     "name": "Field Service Mobile Photo",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "author": "Icefluffy, TI-Consulting",
     "website": "https://github.com/icefluffy/field-service",
     "category": "Field Service",
-    "summary": "Large Add photo button under Solution on phones and tablets",
+    "summary": "Take photo and Choose photos buttons under Solution on phones and tablets",
     "license": "AGPL-3",
     "depends": [
         "web",

@@ -1,11 +1,13 @@
 # Field Service Mobile Photo
 
-On phones and tablets a large **Add photo** button ("Foto toevoegen") is shown
-directly under the Solution field of a work order. The PC view is unchanged.
+On phones and tablets two large buttons are shown directly under the Solution
+field of a work order: **Take photo** ("Foto nemen") and **Choose photos**
+("Foto's kiezen"). The PC view is unchanged.
 
-- The button opens the phone's own chooser: take a photo with the camera or
-  pick existing pictures (several at once). No `capture` attribute is used,
-  so the gallery stays available.
+- Take photo opens the camera directly (`capture="environment"`); the phone
+  asks for camera permission the first time. Chrome on Android 14+ shows no
+  camera in its photo picker for `accept="image/*"`, hence a separate button.
+- Choose photos opens the gallery; several pictures can be selected at once.
 - Each photo is shrunk on the phone (longest side 1600 px, JPEG) before upload.
 - The order is saved first, then every photo is stored as an attachment of the
   order and added as an image at the end of the Solution text.

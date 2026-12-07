@@ -4,24 +4,51 @@
 <templates xml:space="preserve">
     <t t-name="fieldservice_mobile_photo.FsmMobilePhoto">
         <div class="o_fsm_mobile_photo">
-            <!-- No capture attribute: the phone offers camera or gallery. -->
+            <!-- Camera: capture opens the camera app directly (Chrome on
+                 Android 14+ shows no camera in its photo picker). -->
+            <input
+                type="file"
+                accept="image/*"
+                capture="environment"
+                class="d-none"
+                t-ref="camera"
+                t-on-change="onFilesChosen"
+            />
+            <!-- Gallery: existing pictures, several at once. -->
             <input
                 type="file"
                 accept="image/*"
                 multiple="multiple"
                 class="d-none"
-                t-ref="input"
+                t-ref="gallery"
                 t-on-change="onFilesChosen"
             />
-            <button
-                type="button"
-                class="btn btn-primary btn-lg w-100"
-                t-att-disabled="state.busy or props.readonly"
-                t-on-click="openPicker"
-            >
-                <i t-attf-class="fa {{ state.busy ? 'fa-spinner fa-spin' : 'fa-camera' }} me-2"/>
-                <t t-out="label"/>
-            </button>
+            <t t-if="state.busy">
+                <button type="button" class="btn btn-primary btn-lg w-100" disabled="disabled">
+                    <i class="fa fa-spinner fa-spin me-2"/>
+                    <t t-out="busyLabel"/>
+                </button>
+            </t>
+            <div t-else="" class="o_fsm_mobile_photo_buttons">
+                <button
+                    type="button"
+                    class="btn btn-primary btn-lg"
+                    t-att-disabled="props.readonly"
+                    t-on-click="() => this.open('camera')"
+                >
+                    <i class="fa fa-camera me-2"/>
+                    <t t-out="cameraLabel"/>
+                </button>
+                <button
+                    type="button"
+                    class="btn btn-secondary btn-lg"
+                    t-att-disabled="props.readonly"
+                    t-on-click="() => this.open('gallery')"
+                >
+                    <i class="fa fa-picture-o me-2"/>
+                    <t t-out="galleryLabel"/>
+                </button>
+            </div>
         </div>
     </t>
 </templates>

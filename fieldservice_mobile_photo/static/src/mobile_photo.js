@@ -53,17 +53,25 @@ export class FsmMobilePhoto extends Component {
     setup() {
         this.orm = useService("orm");
         this.notification = useService("notification");
-        this.input = useRef("input");
+        this.inputs = { camera: useRef("camera"), gallery: useRef("gallery") };
         this.state = useState({ busy: false });
     }
 
-    get label() {
-        return this.state.busy ? _t("Uploading photos...") : _t("Add photo");
+    get busyLabel() {
+        return _t("Uploading photos...");
     }
 
-    openPicker() {
+    get cameraLabel() {
+        return _t("Take photo");
+    }
+
+    get galleryLabel() {
+        return _t("Choose photos");
+    }
+
+    open(which) {
         if (!this.state.busy) {
-            this.input.el.click();
+            this.inputs[which].el.click();
         }
     }
 

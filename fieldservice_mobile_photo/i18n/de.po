@@ -23,11 +23,6 @@ msgid "Add at most %s photos at once."
 msgstr "Fügen Sie höchstens %s Fotos auf einmal hinzu."
 
 #. module: fieldservice_mobile_photo
-#: code:addons/fieldservice_mobile_photo/static/src/mobile_photo.js:0
-msgid "Add photo"
-msgstr "Foto hinzufügen"
-
-#. module: fieldservice_mobile_photo
 #: model:ir.model,name:fieldservice_mobile_photo.model_fsm_order
 msgid "Field Service Order"
 msgstr "Field-Service-Auftrag"
@@ -62,3 +57,13 @@ msgstr "Das Foto ist leer oder zu groß."
 #: code:addons/fieldservice_mobile_photo/static/src/mobile_photo.js:0
 msgid "Uploading photos..."
 msgstr "Fotos werden hochgeladen..."
+
+#. module: fieldservice_mobile_photo
+#: code:addons/fieldservice_mobile_photo/static/src/mobile_photo.js:0
+msgid "Choose photos"
+msgstr "Fotos auswählen"
+
+#. module: fieldservice_mobile_photo
+#: code:addons/fieldservice_mobile_photo/static/src/mobile_photo.js:0
+msgid "Take photo"
+msgstr "Foto aufnehmen"
