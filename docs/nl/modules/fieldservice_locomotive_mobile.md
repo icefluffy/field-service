@@ -20,7 +20,8 @@ Klantreferentie, sjabloon, team, voertuig, dossier, tags, motief codes en de afd
 
 1. **Start**: bewaart het starttijdstip (servertijd) en zet de werkorder in de status 'Status bij start' van het team; leeg = de status met de naam 'In uitvoering'. Bestaat die niet, dan volgt een fout en wordt niets bewaard.
 2. Werk uitvoeren, activiteiten voltooien, materiaal aanvragen en op **Indienen** drukken als de lijst compleet is, formulieren invullen.
-3. **Stop**: bewaart het eindtijdstip en zet de werkorder in de 'Status bij stop' van het team. Leeg of Voltooid: de werkorder wordt normaal voltooid, met alle controles (verplichte activiteiten, urenstaten, inspectielijnen, e-mail bij voltooiing). Lukt een controle niet, dan wordt de stoptijd niet bewaard en kan Stop opnieuw.
+3. **Pauze** (oranje, net boven Stop): noteert het begin van de pauze en meldt het in de chatter; de knop wordt dan **Hervatten**. Hervatten telt de pauze op bij 'Pauzetijd (min)' (tabblad Uitvoering). Stop tijdens een pauze sluit de pauze eerst af.
+4. **Stop**: bewaart het eindtijdstip en zet de werkorder in de 'Status bij stop' van het team. Leeg of Voltooid: de werkorder wordt normaal voltooid, met alle controles (verplichte activiteiten, urenstaten, inspectielijnen, e-mail bij voltooiing). Lukt een controle niet, dan wordt de stoptijd niet bewaard en kan Stop opnieuw.
 
 Een internetverbinding is nodig. Bestaande tijdstippen worden niet overschreven.
 

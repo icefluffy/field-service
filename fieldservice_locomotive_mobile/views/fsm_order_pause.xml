@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Pause fields in the Execution tab (also needed by the phone buttons). -->
+    <record id="fsm_order_form_mobile_pause" model="ir.ui.view">
+        <field name="name">fsm.order.form.mobile.pause</field>
+        <field name="model">fsm.order</field>
+        <field name="inherit_id" ref="fieldservice.fsm_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='date_end']" position="after">
+                <field name="mobile_pause_start" invisible="not mobile_pause_start"/>
+                <field name="mobile_pause_minutes" invisible="not mobile_pause_minutes"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

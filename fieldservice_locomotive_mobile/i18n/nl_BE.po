@@ -115,3 +115,50 @@ msgstr "Stop"
 #: code:addons/fieldservice_locomotive_mobile/models/mobile_order.py:0
 msgid "This action is for members of a configured mobile team."
 msgstr "Deze actie is voorbehouden aan leden van een ingesteld mobiel team."
+
+#. module: fieldservice_locomotive_mobile
+#: code:addons/fieldservice_locomotive_mobile/models/mobile_order.py:0
+msgid "Pause"
+msgstr "Pauze"
+
+#. module: fieldservice_locomotive_mobile
+#: code:addons/fieldservice_locomotive_mobile/models/mobile_order.py:0
+msgid "Resume"
+msgstr "Hervatten"
+
+#. module: fieldservice_locomotive_mobile
+#: code:addons/fieldservice_locomotive_mobile/models/mobile_order.py:0
+msgid "Pause is only possible while the work is running."
+msgstr "Pauzeren kan alleen terwijl het werk loopt."
+
+#. module: fieldservice_locomotive_mobile
+#: code:addons/fieldservice_locomotive_mobile/models/mobile_order.py:0
+#, python-format
+msgid "Work paused at %(time)s."
+msgstr "Werk gepauzeerd om %(time)s."
+
+#. module: fieldservice_locomotive_mobile
+#: code:addons/fieldservice_locomotive_mobile/models/mobile_order.py:0
+#, python-format
+msgid "Work resumed at %(time)s after %(minutes)s min pause."
+msgstr "Werk hervat om %(time)s na %(minutes)s min pauze."
+
+#. module: fieldservice_locomotive_mobile
+#: model:ir.model.fields,field_description:fieldservice_locomotive_mobile.field_fsm_order__mobile_pause_start
+msgid "Paused since"
+msgstr "Gepauzeerd sinds"
+
+#. module: fieldservice_locomotive_mobile
+#: model:ir.model.fields,field_description:fieldservice_locomotive_mobile.field_fsm_order__mobile_pause_minutes
+msgid "Pause time (min)"
+msgstr "Pauzetijd (min)"
+
+#. module: fieldservice_locomotive_mobile
+#: model:ir.model.fields,help:fieldservice_locomotive_mobile.field_fsm_order__mobile_pause_start
+msgid "Set while the technician has paused the work on a phone/tablet."
+msgstr "Ingevuld zolang de technieker het werk op gsm/tablet gepauzeerd heeft."
+
+#. module: fieldservice_locomotive_mobile
+#: model:ir.model.fields,help:fieldservice_locomotive_mobile.field_fsm_order__mobile_pause_minutes
+msgid "Total time paused with the Pause button, in minutes."
+msgstr "Totale pauzetijd met de Pauze-knop, in minuten."

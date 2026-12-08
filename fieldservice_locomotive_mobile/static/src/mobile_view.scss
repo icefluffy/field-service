@@ -16,6 +16,12 @@
     }
     button { min-height: 44px; }
     .o_fsm_mobile_time_buttons button { min-width: 110px; }
+    .o_fsm_mobile_pause { margin-bottom: .75rem; }
+    .o_fsm_mobile_pause .btn-warning {
+        background-color: #f57c00;
+        border-color: #f57c00;
+        color: #fff;
+    }
     .o_inner_group { max-width: 100%; }
     .o_field_widget { max-width: 100%; }
 }

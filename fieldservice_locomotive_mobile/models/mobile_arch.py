@@ -79,6 +79,32 @@ def _stop_button(parent, label="Stop"):
     )
 
 
+def _pause_box(parent, labels):
+    """Orange Pause (and Resume while paused), placed just above Stop."""
+    box = etree.SubElement(
+        parent, "div",
+        attrib={"class": "o_fsm_mobile_time_buttons o_fsm_mobile_pause"},
+    )
+    etree.SubElement(
+        box, "button", name="action_mobile_pause",
+        string=labels["pause"], type="object", attrib={"class": "btn-warning"},
+        invisible="not date_start or date_end or mobile_pause_start",
+    )
+    etree.SubElement(
+        box, "button", name="action_mobile_resume",
+        string=labels["resume"], type="object", attrib={"class": "btn-success"},
+        invisible="not mobile_pause_start or date_end",
+    )
+    return box
+
+
+def _stop_box(parent, labels):
+    _pause_box(parent, labels)
+    box = etree.SubElement(parent, "div", attrib={"class": "o_fsm_mobile_time_buttons"})
+    _stop_button(box, labels["stop"])
+    return box
+
+
 def _page_key(page):
     return page.get("name") or page.get("id") or ""
 
@@ -137,7 +163,10 @@ def _adapt_stock_page(page):
 def scroll_arch(arch, labels=None):
     # Labels are passed in already translated (the arch is built after
     # Odoo's own view translation step).
-    labels = {"start": "Start", "stop": "Stop", **(labels or {})}
+    labels = {
+        "start": "Start", "stop": "Stop", "pause": "Pause", "resume": "Resume",
+        **(labels or {}),
+    }
     root = etree.fromstring(arch.encode() if isinstance(arch, str) else arch)
     _adapt_header(root)
     notebooks = root.xpath(".//sheet//notebook[not(ancestor::field) and not(ancestor::notebook)]")
@@ -205,17 +234,11 @@ def scroll_arch(arch, labels=None):
                 # Stop comes after the Activities section (or after
                 # Inventory when that section follows).
                 if has_execution and not has_stock:
-                    stop_box = etree.SubElement(
-                        page, "div", attrib={"class": "o_fsm_mobile_time_buttons"}
-                    )
-                    _stop_button(stop_box, labels["stop"])
+                    _stop_box(page, labels)
             elif name == "stock":
                 _adapt_stock_page(page)
                 if has_execution:
-                    stop_box = etree.SubElement(
-                        page, "div", attrib={"class": "o_fsm_mobile_time_buttons"}
-                    )
-                    _stop_button(stop_box, labels["stop"])
+                    _stop_box(page, labels)
             elif name == "execution_page":
                 hidden = etree.Element("div", invisible="True")
                 for child in list(page):
@@ -226,11 +249,13 @@ def scroll_arch(arch, labels=None):
                     # Nothing left to show in this section.
                     page.set("invisible", "True")
                     continue
-                buttons = etree.SubElement(page, "div", attrib={"class": "o_fsm_mobile_time_buttons"})
                 if not start_on_top:
+                    buttons = etree.SubElement(
+                        page, "div", attrib={"class": "o_fsm_mobile_time_buttons"}
+                    )
                     _start_button(buttons, labels["start"])
                 if stop_here:
-                    _stop_button(buttons, labels["stop"])
+                    _stop_box(page, labels)
             if title:
                 heading = etree.Element("h2", attrib={"class": "o_fsm_mobile_heading"})
                 heading.text = title

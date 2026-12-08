@@ -39,6 +39,20 @@ START_STAGE_NAMES = ("In execution", "In uitvoering")
 class FsmOrder(models.Model):
     _inherit = "fsm.order"
 
+    mobile_pause_start = fields.Datetime(
+        string="Paused since",
+        copy=False,
+        readonly=True,
+        help="Set while the technician has paused the work on a phone/tablet.",
+    )
+    mobile_pause_minutes = fields.Float(
+        string="Pause time (min)",
+        copy=False,
+        readonly=True,
+        digits=(16, 0),
+        help="Total time paused with the Pause button, in minutes.",
+    )
+
     def _mobile_start_stage(self):
         self.ensure_one()
         # Sudo only to read the admin-only team setting / stage lookup.
@@ -97,7 +111,12 @@ class FsmOrder(models.Model):
             # may contain immutable frozendict objects.
             result = dict(result)
             result["arch"] = scroll_arch(
-                result["arch"], {"start": _("Start"), "stop": _("Stop")}
+                result["arch"], {
+                    "start": _("Start"),
+                    "stop": _("Stop"),
+                    "pause": _("Pause"),
+                    "resume": _("Resume"),
+                }
             )
 
         return result
@@ -113,6 +132,8 @@ class FsmOrder(models.Model):
         if stopping:
             if not self.date_start:
                 raise UserError(_("Record Actual Start before stopping."))
+            if self.mobile_pause_start and not self.date_end:
+                self._mobile_end_pause()
             if not self.date_end:
                 self.write({"date_end": fields.Datetime.now()})
             if not self.is_closed:
@@ -139,6 +160,52 @@ class FsmOrder(models.Model):
                 if stage != self.stage_id:
                     vals["stage_id"] = stage.id
             self.write(vals)
+        return True
+
+    def _mobile_check_pause_access(self):
+        self.ensure_one()
+        self.check_access("write")
+        if not self._mobile_scroll_member():
+            raise AccessError(_("This action is for members of a configured mobile team."))
+        self.flush_recordset(["date_start", "date_end", "mobile_pause_start"])
+        self.env.cr.execute("SELECT id FROM fsm_order WHERE id = %s FOR UPDATE", [self.id])
+        self.invalidate_recordset(
+            ["date_start", "date_end", "mobile_pause_start", "mobile_pause_minutes"]
+        )
+
+    def _mobile_local_time(self, value):
+        return fields.Datetime.context_timestamp(self, value).strftime("%H:%M")
+
+    def _mobile_end_pause(self):
+        """Close the running pause and add its duration to the total."""
+        self.ensure_one()
+        now = fields.Datetime.now()
+        minutes = max((now - self.mobile_pause_start).total_seconds() / 60.0, 0.0)
+        self.write({
+            "mobile_pause_start": False,
+            "mobile_pause_minutes": (self.mobile_pause_minutes or 0.0) + minutes,
+        })
+        self.message_post(body=_(
+            "Work resumed at %(time)s after %(minutes)s min pause.",
+            time=self._mobile_local_time(now), minutes=round(minutes),
+        ))
+
+    def action_mobile_pause(self):
+        self._mobile_check_pause_access()
+        if not self.date_start or self.date_end:
+            raise UserError(_("Pause is only possible while the work is running."))
+        if not self.mobile_pause_start:
+            now = fields.Datetime.now()
+            self.write({"mobile_pause_start": now})
+            self.message_post(body=_(
+                "Work paused at %(time)s.", time=self._mobile_local_time(now),
+            ))
+        return True
+
+    def action_mobile_resume(self):
+        self._mobile_check_pause_access()
+        if self.mobile_pause_start:
+            self._mobile_end_pause()
         return True
 
     def action_mobile_record_start(self):

@@ -120,3 +120,50 @@ msgstr "Stoppen"
 msgid "This action is for members of a configured mobile team."
 msgstr ""
 "Diese Aktion ist Mitgliedern eines konfigurierten mobilen Teams vorbehalten."
+
+#. module: fieldservice_locomotive_mobile
+#: code:addons/fieldservice_locomotive_mobile/models/mobile_order.py:0
+msgid "Pause"
+msgstr "Pause"
+
+#. module: fieldservice_locomotive_mobile
+#: code:addons/fieldservice_locomotive_mobile/models/mobile_order.py:0
+msgid "Resume"
+msgstr "Fortsetzen"
+
+#. module: fieldservice_locomotive_mobile
+#: code:addons/fieldservice_locomotive_mobile/models/mobile_order.py:0
+msgid "Pause is only possible while the work is running."
+msgstr "Eine Pause ist nur während der laufenden Arbeit möglich."
+
+#. module: fieldservice_locomotive_mobile
+#: code:addons/fieldservice_locomotive_mobile/models/mobile_order.py:0
+#, python-format
+msgid "Work paused at %(time)s."
+msgstr "Arbeit pausiert um %(time)s."
+
+#. module: fieldservice_locomotive_mobile
+#: code:addons/fieldservice_locomotive_mobile/models/mobile_order.py:0
+#, python-format
+msgid "Work resumed at %(time)s after %(minutes)s min pause."
+msgstr "Arbeit fortgesetzt um %(time)s nach %(minutes)s Min. Pause."
+
+#. module: fieldservice_locomotive_mobile
+#: model:ir.model.fields,field_description:fieldservice_locomotive_mobile.field_fsm_order__mobile_pause_start
+msgid "Paused since"
+msgstr "Pausiert seit"
+
+#. module: fieldservice_locomotive_mobile
+#: model:ir.model.fields,field_description:fieldservice_locomotive_mobile.field_fsm_order__mobile_pause_minutes
+msgid "Pause time (min)"
+msgstr "Pausenzeit (Min.)"
+
+#. module: fieldservice_locomotive_mobile
+#: model:ir.model.fields,help:fieldservice_locomotive_mobile.field_fsm_order__mobile_pause_start
+msgid "Set while the technician has paused the work on a phone/tablet."
+msgstr "Gesetzt, solange der Techniker die Arbeit auf Handy/Tablet pausiert hat."
+
+#. module: fieldservice_locomotive_mobile
+#: model:ir.model.fields,help:fieldservice_locomotive_mobile.field_fsm_order__mobile_pause_minutes
+msgid "Total time paused with the Pause button, in minutes."
+msgstr "Gesamte Pausenzeit mit der Pause-Taste, in Minuten."
