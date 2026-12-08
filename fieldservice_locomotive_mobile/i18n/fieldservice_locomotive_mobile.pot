@@ -110,27 +110,32 @@ msgid "This action is for members of a configured mobile team."
 msgstr ""
 
 #. module: fieldservice_locomotive_mobile
+#. odoo-python
 #: code:addons/fieldservice_locomotive_mobile/models/mobile_order.py:0
 msgid "Pause"
 msgstr ""
 
 #. module: fieldservice_locomotive_mobile
+#. odoo-python
 #: code:addons/fieldservice_locomotive_mobile/models/mobile_order.py:0
 msgid "Resume"
 msgstr ""
 
 #. module: fieldservice_locomotive_mobile
+#. odoo-python
 #: code:addons/fieldservice_locomotive_mobile/models/mobile_order.py:0
 msgid "Pause is only possible while the work is running."
 msgstr ""
 
 #. module: fieldservice_locomotive_mobile
+#. odoo-python
 #: code:addons/fieldservice_locomotive_mobile/models/mobile_order.py:0
 #, python-format
 msgid "Work paused at %(time)s."
 msgstr ""
 
 #. module: fieldservice_locomotive_mobile
+#. odoo-python
 #: code:addons/fieldservice_locomotive_mobile/models/mobile_order.py:0
 #, python-format
 msgid "Work resumed at %(time)s after %(minutes)s min pause."
