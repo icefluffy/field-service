@@ -223,11 +223,10 @@
                 <!-- Comment -->
                 <div class="nobreak">
                     <h2>Comment:</h2>
-                    <div t-if="resolution_html" class="text-block" t-att-style="'margin-bottom:6px;' if order.report_comment else None">
-                        <t t-out="resolution_html"/>
-                    </div>
+                    <t t-set="work_text" t-value="order._get_report_work_performed_text()"/>
+                    <div t-if="work_text" class="text-block" t-att-style="'white-space: pre-line; margin-bottom:6px;' if order.report_comment else 'white-space: pre-line;'" t-esc="work_text"/>
                     <div t-if="order.report_comment" class="text-block" style="white-space: pre-line;" t-esc="order.report_comment"/>
-                    <div t-if="not resolution_html and not order.report_comment" class="text-block">No comment specified.</div>
+                    <div t-if="not work_text and not order.report_comment" class="text-block">No comment specified.</div>
                 </div>
 
                 <!-- Images from the Resolution field: one per page -->

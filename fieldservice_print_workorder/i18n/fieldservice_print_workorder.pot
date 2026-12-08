@@ -197,6 +197,7 @@ msgstr ""
 #. module: fieldservice_print_workorder
 #. odoo-python
 #: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
+#: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.fsm_order_form_workorder_print
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
 msgid "Description"
 msgstr ""

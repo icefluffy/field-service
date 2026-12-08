@@ -267,13 +267,14 @@ class FSMOrder(models.Model):
 
         # Comment
         doc.heading(_("Comment:"))
-        if resolution:
-            doc.text(resolution)
+        work_text = self._get_report_work_performed_text()
+        if work_text:
+            doc.text(work_text)
         if self.report_comment:
-            if resolution:
+            if work_text:
                 doc.add(doc.para(space_after=60))
             doc.text(self.report_comment)
-        if not resolution and not self.report_comment:
+        if not work_text and not self.report_comment:
             doc.text(_("No comment specified."))
 
         # Photos from the Resolution field, one per page
@@ -334,12 +335,16 @@ class FSMOrder(models.Model):
     def _get_report_own_reference(self):
         """Keeper code - last four digits of the object number - order number.
 
-        E.g. 'RTX-0314-FO129'. Missing parts are left out.
+        E.g. 'RTX-0314-FO129'. A missing part is printed as XXX.
         """
         self.ensure_one()
         digits = re.sub(r"\D", "", self._get_report_equipment_number())
-        parts = [self._get_report_keeper_code(), digits[-4:], self.name or ""]
-        return "-".join(p for p in parts if p)
+        parts = [
+            self._get_report_keeper_code(),
+            digits[-4:] if len(digits) >= 4 else "",
+            self.name or "",
+        ]
+        return "-".join(p or "XXX" for p in parts)
 
     def _get_report_work_type(self):
         self.ensure_one()
@@ -376,6 +381,19 @@ class FSMOrder(models.Model):
             }
             for a in activities
         ]
+
+    def _get_report_work_performed_text(self):
+        """Work performed repeated in the Comment section: the Resolution
+        text, then one line per completed activity."""
+        self.ensure_one()
+        lines = []
+        resolution = self._report_html_to_text(self._get_report_resolution_html())
+        if resolution:
+            lines.append(resolution)
+        for act in self._get_report_activities():
+            label = " - ".join(p for p in (act["code"], act["name"]) if p)
+            lines.append("- %s: %s" % (label, self._format_report_qty(act["qty"])))
+        return "\n".join(lines)
 
     def _get_report_materials(self):
         """Products used from the Inventory tab.

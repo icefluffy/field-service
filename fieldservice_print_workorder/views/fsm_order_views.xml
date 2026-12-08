@@ -37,18 +37,18 @@
                 <attribute name="string"></attribute>
             </xpath>
             <xpath expr="//group[@name='description_grp']/field[@name='description']" position="before">
-                <div colspan="2" class="o_horizontal_separator mt-4 mb-3 text-uppercase fw-bolder small">
-                    <span>Description</span>
-                    <span class="fw-normal ms-1" style="text-transform: none; font-size: 0.85em;">(work to be performed)</span>
+                <div colspan="2" class="o_horizontal_separator mt-4 mb-3 text-uppercase fw-bolder small d-flex align-items-baseline">
+                    <div>Description</div>
+                    <div class="fw-normal ms-1" style="text-transform: none; font-size: 0.85em;">(work to be performed)</div>
                 </div>
             </xpath>
             <xpath expr="//group[@name='resolution_grp']" position="attributes">
                 <attribute name="string"></attribute>
             </xpath>
             <xpath expr="//group[@name='resolution_grp']/field[@name='resolution']" position="before">
-                <div colspan="2" class="o_horizontal_separator mt-4 mb-3 text-uppercase fw-bolder small">
-                    <span>Resolution</span>
-                    <span class="fw-normal ms-1" style="text-transform: none; font-size: 0.85em;">(work performed)</span>
+                <div colspan="2" class="o_horizontal_separator mt-4 mb-3 text-uppercase fw-bolder small d-flex align-items-baseline">
+                    <div>Resolution</div>
+                    <div class="fw-normal ms-1" style="text-transform: none; font-size: 0.85em;">(work performed)</div>
                 </div>
             </xpath>
             <xpath expr="//group[@name='resolution_grp']" position="after">
