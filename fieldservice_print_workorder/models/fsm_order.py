@@ -208,6 +208,7 @@ class FSMOrder(models.Model):
             [(_("Execution date:"), True), self._get_report_execution_date(), "", ""],
             [(_("Work order number:"), True), self.name or "", "", ""],
             [(_("Object number:"), True), self._get_report_equipment_number(), "", ""],
+            [(_("Own reference:"), True), self._get_report_own_reference(), "", ""],
         ])
 
         # Location / invoice address
@@ -266,7 +267,14 @@ class FSMOrder(models.Model):
 
         # Comment
         doc.heading(_("Comment:"))
-        doc.text(self.report_comment or _("No comment specified."))
+        if resolution:
+            doc.text(resolution)
+        if self.report_comment:
+            if resolution:
+                doc.add(doc.para(space_after=60))
+            doc.text(self.report_comment)
+        if not resolution and not self.report_comment:
+            doc.text(_("No comment specified."))
 
         # Photos from the Resolution field, one per page
         for src in self._get_report_images():
@@ -309,6 +317,29 @@ class FSMOrder(models.Model):
         if len(raw) == 12 and raw.isdigit():
             return " ".join((raw[0:2], raw[2:4], raw[4:8], raw[8:11], raw[11:]))
         return source.strip()
+
+    def _get_report_keeper_code(self):
+        """First keeper code of the customer, else the wagon's keeper code."""
+        self.ensure_one()
+        customer = self.customer_id if "customer_id" in self._fields else False
+        customer = customer or self.location_id.customer_id
+        partner = customer.commercial_partner_id if customer else False
+        if partner and "keeper_code_ids" in partner._fields and partner.keeper_code_ids:
+            return partner.keeper_code_ids[:1].name or ""
+        equipment = self.equipment_id or self.equipment_ids[:1]
+        if equipment and "keeper_code_id" in equipment._fields:
+            return equipment.keeper_code_id.name or ""
+        return ""
+
+    def _get_report_own_reference(self):
+        """Keeper code - last four digits of the object number - order number.
+
+        E.g. 'RTX-0314-FO129'. Missing parts are left out.
+        """
+        self.ensure_one()
+        digits = re.sub(r"\D", "", self._get_report_equipment_number())
+        parts = [self._get_report_keeper_code(), digits[-4:], self.name or ""]
+        return "-".join(p for p in parts if p)
 
     def _get_report_work_type(self):
         self.ensure_one()

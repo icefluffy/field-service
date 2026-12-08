@@ -33,6 +33,24 @@
                     invisible="not show_report_button"
                 />
             </xpath>
+            <xpath expr="//group[@name='description_grp']" position="attributes">
+                <attribute name="string"></attribute>
+            </xpath>
+            <xpath expr="//group[@name='description_grp']/field[@name='description']" position="before">
+                <div colspan="2" class="o_horizontal_separator mt-4 mb-3 text-uppercase fw-bolder small">
+                    <span>Description</span>
+                    <span class="fw-normal ms-1" style="text-transform: none; font-size: 0.85em;">(work to be performed)</span>
+                </div>
+            </xpath>
+            <xpath expr="//group[@name='resolution_grp']" position="attributes">
+                <attribute name="string"></attribute>
+            </xpath>
+            <xpath expr="//group[@name='resolution_grp']/field[@name='resolution']" position="before">
+                <div colspan="2" class="o_horizontal_separator mt-4 mb-3 text-uppercase fw-bolder small">
+                    <span>Resolution</span>
+                    <span class="fw-normal ms-1" style="text-transform: none; font-size: 0.85em;">(work performed)</span>
+                </div>
+            </xpath>
             <xpath expr="//group[@name='resolution_grp']" position="after">
                 <group string="Report Comment" name="report_comment_grp">
                     <field
