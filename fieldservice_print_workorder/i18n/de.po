@@ -371,8 +371,8 @@ msgstr "BERICHT"
 #. odoo-python
 #: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
-msgid "Reference:"
-msgstr "Referenz:"
+msgid "Customer reference:"
+msgstr "Kundenreferenz:"
 
 #. module: fieldservice_print_workorder
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.workorder_layout
@@ -570,8 +570,8 @@ msgstr "Tätigkeit"
 #. odoo-python
 #: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
-msgid "Own reference:"
-msgstr "Eigene Referenz:"
+msgid "RSN reference:"
+msgstr "Referenz RSN:"
 
 #. module: fieldservice_print_workorder
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.fsm_order_form_workorder_print

@@ -92,7 +92,7 @@
                         <tr>
                             <td style="width:24%;" class="lbl">Worker:</td>
                             <td style="width:36%;" t-esc="order._get_report_workers()"/>
-                            <td style="width:20%;" class="lbl">Reference:</td>
+                            <td style="width:20%;" class="lbl">Customer reference:</td>
                             <td style="width:20%;" t-esc="order._get_report_reference()"/>
                         </tr>
                         <tr>
@@ -114,7 +114,7 @@
                             <td/>
                         </tr>
                         <tr>
-                            <td class="lbl">Own reference:</td>
+                            <td class="lbl">RSN reference:</td>
                             <td t-esc="order._get_report_own_reference()"/>
                             <td/>
                             <td/>
@@ -175,28 +175,10 @@
                     </div>
                 </div>
 
-                <!-- Work performed: Resolution text (without images) + completed activities -->
+                <!-- Work performed: left empty; the work done is printed under Comment -->
                 <div class="nobreak">
                     <h2>Work performed:</h2>
-                    <div class="text-block" t-if="resolution_html" style="margin-bottom:6px;">
-                        <t t-out="resolution_html"/>
-                    </div>
-                    <table class="materials" t-if="activities">
-                        <thead>
-                            <tr>
-                                <th style="width:38%;">Activity</th>
-                                <th style="width:47%;">Description</th>
-                                <th style="width:15%;">Quantity</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr t-foreach="activities" t-as="line">
-                                <td t-esc="line['code']"/>
-                                <td t-esc="line['name']"/>
-                                <td t-esc="order._format_report_qty(line['qty'])"/>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <div class="text-block"/>
                 </div>
 
                 <!-- Materials used: products from the Inventory tab -->

@@ -376,7 +376,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
-msgid "Reference:"
+msgid "Customer reference:"
 msgstr ""
 
 #. module: fieldservice_print_workorder
@@ -532,7 +532,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/fieldservice_print_workorder/models/fsm_order.py:0
 #: model_terms:ir.ui.view,arch_db:fieldservice_print_workorder.report_rsn_order_page
-msgid "Own reference:"
+msgid "RSN reference:"
 msgstr ""
 
 #. module: fieldservice_print_workorder

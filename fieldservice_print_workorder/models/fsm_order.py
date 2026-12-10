@@ -204,11 +204,11 @@ class FSMOrder(models.Model):
         doc.heading(_("Info"))
         doc.table([24, 36, 20, 20], [
             [(_("Worker:"), True), self._get_report_workers(),
-             (_("Reference:"), True), self._get_report_reference()],
+             (_("Customer reference:"), True), self._get_report_reference()],
             [(_("Execution date:"), True), self._get_report_execution_date(), "", ""],
             [(_("Work order number:"), True), self.name or "", "", ""],
             [(_("Object number:"), True), self._get_report_equipment_number(), "", ""],
-            [(_("Own reference:"), True), self._get_report_own_reference(), "", ""],
+            [(_("RSN reference:"), True), self._get_report_own_reference(), "", ""],
         ])
 
         # Location / invoice address
@@ -239,20 +239,8 @@ class FSMOrder(models.Model):
         if description:
             doc.text(description)
 
-        # Work performed
+        # Work performed: left empty, the work done is printed under Comment
         doc.heading(_("Work performed:"))
-        resolution = self._report_html_to_text(self._get_report_resolution_html())
-        if resolution:
-            doc.text(resolution)
-            doc.add(doc.para(space_after=60))
-        activities = self._get_report_activities()
-        if activities:
-            doc.table(
-                [38, 47, 15],
-                [[a["code"], a["name"], self._format_report_qty(a["qty"])]
-                 for a in activities],
-                header=[_("Activity"), _("Description"), _("Quantity")],
-            )
 
         # Materials used
         doc.heading(_("Materials used:"))
